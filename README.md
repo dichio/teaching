@@ -1,73 +1,55 @@
-<h1 align="center">🎓 Teaching materials</h1>
+<h1 align="center">🎓 Teaching</h1>
 
 <p align="center">
-  Slides, exercises and notes for the courses I teach.<br>
-  <i>Public, open, and free to reuse.</i>
+  <b>Slides, notebooks and exercises from the courses I teach in Paris.</b><br>
+  <i>Machine learning, deep learning and their applications to the brain and the mind — open and free to reuse.</i>
 </p>
 
 <p align="center">
-  <a href="LICENSE-CONTENT"><img alt="Slides and notes: CC BY-NC-SA 4.0" src="https://img.shields.io/badge/Slides%20%26%20notes-CC%20BY--NC--SA%204.0-lightgrey?style=flat-square"></a>
+  <a href="https://www.vitodichio.eu"><img alt="Vito Dichio" src="https://img.shields.io/badge/Vito%20Dichio-vitodichio.eu-1f2937?style=flat-square"></a>
+  <a href="https://www.prairie-psai.fr"><img alt="PR[AI]RIE-PSL" src="https://img.shields.io/badge/AI%20Fellow-PR%5BAI%5DRIE--PSL-002F5F?style=flat-square"></a>
+  <a href="LICENSE-CONTENT"><img alt="Content: CC BY-NC-SA 4.0" src="https://img.shields.io/badge/Content-CC%20BY--NC--SA%204.0-lightgrey?style=flat-square"></a>
   <a href="LICENSE-CODE"><img alt="Code: MIT" src="https://img.shields.io/badge/Code-MIT-green?style=flat-square"></a>
-  <img alt="Slides: PDF" src="https://img.shields.io/badge/Slides-PDF-red?style=flat-square">
-  <img alt="Notebooks: Google Colab" src="https://img.shields.io/badge/Notebooks-Google%20Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white">
-</p>
-
-<p align="center">
-  <a href="https://www.vitodichio.eu">Vito Dichio</a> · AI Fellow at <a href="https://www.prairie-psai.fr">PSL-PSAI</a>
 </p>
 
 ---
-
-Everything here is public and free to reuse under the licenses listed below.
-
-> [!TIP]
-> Found a typo, or have a comment or suggestion? Get in touch!
 
 ## 📚 Courses
 
-| Course | Type | Since | Contents |
-|--------|:----:|:-----:|----------|
-| **[Machine Learning for Neuroscience](courses/machine-learning-for-neuroscience/)** | 💻 Practical | 2025 | Colab notebooks |
-| **[Introduction to Machine Learning](courses/introduction-to-machine-learning/)** | 📐 Theoretical | 2026 | Slides & materials |
-| **[Introduction to Deep Learning](courses/introduction-to-deep-learning/)** | 📐 Theoretical | 2025 | Slides & materials |
-| **[Practical Deep Learning](courses/practical-deep-learning/)** | 💻 Practical | 🚧 2026 (upcoming) | Slides & Colab notebooks |
+| | Course | Taught | Status |
+|:-:|--------|:------:|:------:|
+| 🧠 | **[Machine Learning for Cognitive Sciences](courses/machine-learning-for-cognitive-sciences/)** — Six hands-on tutorials on real neural and behavioural data<br><img alt="Practical" src="https://img.shields.io/badge/-Practical-0E7C86?style=flat-square"> <img alt="Colab notebooks" src="https://img.shields.io/badge/-Colab%20notebooks-F9AB00?style=flat-square&logo=googlecolab&logoColor=white"> <img alt="M2 · Cognitive Sciences, ENS-PSL" src="https://img.shields.io/badge/-M2%20%C2%B7%20Cognitive%20Sciences%2C%20ENS--PSL-002F5F?style=flat-square"> | 2025–2027 | <img alt="Completed" src="https://img.shields.io/badge/-Completed-2EA043?style=flat-square"> |
+| 🤖 | **[Introduction to Deep Learning](courses/introduction-to-deep-learning/)** — From statistical learning to CNNs and Transformers<br><img alt="Theory" src="https://img.shields.io/badge/-Theory-6F42C1?style=flat-square"> <img alt="Slides" src="https://img.shields.io/badge/-Slides-E5252A?style=flat-square"> <img alt="M1 · AI &amp; Society, PSAI-PSL" src="https://img.shields.io/badge/-M1%20%C2%B7%20AI%20%26%20Society%2C%20PSAI--PSL-002F5F?style=flat-square"> | 2025– | <img alt="Ongoing" src="https://img.shields.io/badge/-Ongoing-1F6FEB?style=flat-square"> |
+| 📐 | **[Introduction to Machine Learning](courses/introduction-to-machine-learning/)** — The theoretical foundations of machine learning<br><img alt="Theory" src="https://img.shields.io/badge/-Theory-6F42C1?style=flat-square"> <img alt="Slides" src="https://img.shields.io/badge/-Slides-E5252A?style=flat-square"> <img alt="M1 · AI &amp; Society, PSAI-PSL" src="https://img.shields.io/badge/-M1%20%C2%B7%20AI%20%26%20Society%2C%20PSAI--PSL-002F5F?style=flat-square"> | 2026– | <img alt="Ongoing" src="https://img.shields.io/badge/-Ongoing-1F6FEB?style=flat-square"> |
+| 🛠️ | **[Practical Deep Learning](courses/practical-deep-learning/)** — Building and training deep learning models, hands-on<br><img alt="Practical" src="https://img.shields.io/badge/-Practical-0E7C86?style=flat-square"> <img alt="Colab notebooks" src="https://img.shields.io/badge/-Colab%20notebooks-F9AB00?style=flat-square&logo=googlecolab&logoColor=white"> <img alt="M1 · AI &amp; Society, PSAI-PSL" src="https://img.shields.io/badge/-M1%20%C2%B7%20AI%20%26%20Society%2C%20PSAI--PSL-002F5F?style=flat-square"> | 2026 | <img alt="Upcoming" src="https://img.shields.io/badge/-Upcoming-BF8700?style=flat-square"> |
 
-Each course folder has its own README with the syllabus, details and links to every lecture.
+Each course has its own page with the syllabus and a link to every lecture and notebook.
 
----
+## 🚀 How to use
 
-## 🗂️ Repository layout
+- **Notebooks** run in your browser on Google Colab: click a <img alt="Colab" src="https://img.shields.io/badge/-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white"> button on a course page. Nothing to install, and the data download themselves.
+- **Slides** are PDFs, numbered in teaching order.
+- **Reuse** is welcome: teach with it, adapt it, share it. Just credit the source.
+
+<details>
+<summary>🗂️ Repository layout</summary>
 
 ```
 courses/<course-name>/
-├── README.md      # course documentation: structure, details, contact
+├── README.md      # course page: syllabus, details, links
 ├── slides/        # lecture slides (PDF), numbered in teaching order
-├── notebooks/     # starter notebooks (practical courses only)
-└── materials/     # optional extras: reading lists, problem sheets (theoretical courses)
+├── notebooks/     # Colab notebooks (practical courses)
+└── materials/     # extras: reading lists, problem sheets (theoretical courses)
 shared/            # resources reused across courses
 ```
-
-Files are numbered in teaching order (`01_introduction.pdf`, `02_...`). In the practical courses, a notebook shares its number with the matching lecture.
-
----
-
-## 🚀 Using the notebooks
-
-Practical-course notebooks are self-contained and run on Google Colab: click the ![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg) badge in each course README. Nothing needs to be installed locally.
-
----
+</details>
 
 ## ⚖️ License
 
-- **Slides, notes and other written material:** [CC BY-NC-SA 4.0](LICENSE-CONTENT)
-- **Code and notebooks:** [MIT](LICENSE-CODE)
-
-Third-party figures are credited on the slides where they appear and remain under their original licenses.
-
----
+Slides, notes and written material: [CC BY-NC-SA 4.0](LICENSE-CONTENT) · Code and notebooks: [MIT](LICENSE-CODE) · Third-party figures and datasets keep their original licenses and are credited where they appear.
 
 ## ✉️ Contact
 
-[Vito Dichio](https://www.vitodichio.eu), AI Fellow at [PSL-PSAI](https://www.prairie-psai.fr)
+Found a typo, or have a comment or suggestion? Get in touch!
 
-vito_dot_dichio_at_psl_dot_eu
+[Vito Dichio](https://www.vitodichio.eu), AI Fellow at [PR[AI]RIE-PSL](https://www.prairie-psai.fr) · vito_dot_dichio_at_psl_dot_eu

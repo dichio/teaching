@@ -1,9 +1,9 @@
 # Introduction to Deep Learning (2025–)
 
-An incremental introduction to deep learning, from the fundamentals of statistical learning to modern architectures such as CNNs and Transformers. Taught as the *Foundations of Deep Learning* module of the [Master's Degree in Artificial Intelligence & Society](https://psl.eu/en/education/master-s-degree-artificial-intelligence-and-society) (PSL-PSAI) in Paris.
+An incremental introduction to deep learning, from the fundamentals of statistical learning to modern architectures such as CNNs and Transformers. Taught as the *Foundations of Deep Learning* module of the [Master's Degree in Artificial Intelligence & Society](https://psl.eu/en/education/master-s-degree-artificial-intelligence-and-society) (PR[AI]RIE-PSL) in Paris.
 
 ## Details
-- **Institution / programme:** Master's Degree in Artificial Intelligence & Society (PSL-PSAI), Paris
+- **Institution / programme:** Master's Degree in Artificial Intelligence & Society (PR[AI]RIE-PSL), Paris
 - **Level and prerequisites:** Master's level. Prerequisites: Machine Learning, Probability & Statistics
 - **Format and duration:** 12 lectures, including one session of group oral presentations (latest edition: Spring 2026). Hours per session: 1h45
 
