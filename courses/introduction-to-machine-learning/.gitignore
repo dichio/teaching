@@ -1,0 +1,7 @@
+# The Paris tree inventory (about 109 MB): download it as described in
+# materials/paris_trees/README.md
+materials/paris_trees/data/les-arbres.json
+.venv/
+__pycache__/
+*.pyc
+.DS_Store

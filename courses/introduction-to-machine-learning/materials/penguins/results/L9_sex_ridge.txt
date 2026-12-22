@@ -1,0 +1,100 @@
+======================================================================
+L9_sex_ridge: penalised logistic regression for the sex of a penguin (Lecture 9, slide 31)
+======================================================================
+  data and folds : those of L9_sex_basis.py (n = 333, folds sizes [67, 67, 67, 66, 66], default_rng([19112026, 9, 2]))
+  basis          : polynomial, degree 10, M = 65 columns, standardised
+  objective      : -log L + lambda ||beta||^2 (sum of the cross-entropy; intercept not penalised); scikit-learn C = 1 / (2 lambda)
+  penalty grid   : 41 values, log-spaced from 1e-06 to 10000, plus lambda = 0 apart
+
+----------------------------------------------------------------------
+1. Training and 5-fold CV against lambda
+----------------------------------------------------------------------
+     lambda  train CE  train err     CV CE       SE   CV err      SE  max |beta|  converged
+      1e-06    0.2559     0.1201   23.3530  22.0458   0.1742  0.0077         575  NO (5 fold fits not)
+   1.78e-06    0.2596     0.1231   18.3415  17.3414   0.1742  0.0063       378.8  NO (1 fold fits not)
+   3.16e-06    0.2630     0.1201   14.0483  13.2836   0.1742  0.0063       245.8  yes (0 fold fits not)
+   5.62e-06    0.2662     0.1201   10.3737   9.7867   0.1742  0.0063       187.9  yes (0 fold fits not)
+      1e-05    0.2694     0.1171    7.3473   6.8117   0.1742  0.0063       150.7  yes (0 fold fits not)
+   1.78e-05    0.2729     0.1201    4.9262   4.4158   0.1713  0.0106         114  yes (0 fold fits not)
+   3.16e-05    0.2765     0.1141    3.1715   2.6158   0.1743  0.0117       81.47  yes (0 fold fits not)
+   5.62e-05    0.2799     0.1171    1.9670   1.3836   0.1593  0.0135        55.7  yes (0 fold fits not)
+     0.0001    0.2829     0.1231    1.2249   0.6328   0.1623  0.0114       40.87  yes (0 fold fits not)
+   0.000178    0.2855     0.1231    0.8401   0.2402   0.1653  0.0073       32.45  yes (0 fold fits not)
+   0.000316    0.2882     0.1231    0.6299   0.1392   0.1562  0.0064        26.9  yes (0 fold fits not)
+   0.000562    0.2909     0.1201    0.6292   0.1885   0.1502  0.0136        21.8  yes (0 fold fits not)
+      0.001    0.2937     0.1261    0.6365   0.2063   0.1652  0.0125       17.12  yes (0 fold fits not)
+    0.00178    0.2967     0.1291    0.6451   0.1860   0.1711  0.0145       12.96  yes (0 fold fits not)
+    0.00316    0.2999     0.1321    0.5015   0.0842   0.1742  0.0154       9.437  yes (0 fold fits not)
+    0.00562    0.3030     0.1321    0.5085   0.1058   0.1712  0.0147       7.755  yes (0 fold fits not)
+       0.01    0.3060     0.1351    0.5022   0.1226   0.1592  0.0187       6.556  yes (0 fold fits not)
+     0.0178    0.3090     0.1381    0.4935   0.1306   0.1562  0.0193       5.425  yes (0 fold fits not)
+     0.0316    0.3124     0.1411    0.4887   0.1305   0.1592  0.0204       4.838  yes (0 fold fits not)
+     0.0562    0.3169     0.1441    0.5336   0.1219   0.1622  0.0160       4.295  yes (0 fold fits not)
+        0.1    0.3230     0.1502    0.5132   0.1130   0.1622  0.0160       3.761  yes (0 fold fits not)
+      0.178    0.3316     0.1502    0.4662   0.1054   0.1561  0.0180       3.207  yes (0 fold fits not)
+      0.316    0.3436     0.1411    0.4602   0.0904   0.1502  0.0158        2.64  yes (0 fold fits not)
+      0.562    0.3598     0.1411    0.4586   0.0739   0.1502  0.0229       2.079  yes (0 fold fits not)  <- minimum CV CE
+          1    0.3804     0.1381    0.4623   0.0575   0.1561  0.0210       1.558  yes (0 fold fits not)
+       1.78    0.4048     0.1441    0.4708   0.0425   0.1592  0.0187       1.112  yes (0 fold fits not)
+       3.16    0.4312     0.1622    0.4832   0.0304   0.1981  0.0268      0.8265  yes (0 fold fits not)
+       5.62    0.4579     0.2072    0.4981   0.0216   0.2433  0.0220      0.6135  yes (0 fold fits not)
+         10    0.4835     0.2492    0.5141   0.0159   0.2913  0.0387      0.4308  yes (0 fold fits not)
+       17.8    0.5072     0.3093    0.5301   0.0123   0.3124  0.0325      0.3184  yes (0 fold fits not)  <- one-SE choice
+       31.6    0.5287     0.3363    0.5460   0.0096   0.3424  0.0334      0.2383  yes (0 fold fits not)
+       56.2    0.5489     0.3634    0.5626   0.0073   0.3604  0.0300      0.1773  yes (0 fold fits not)
+        100    0.5690     0.3664    0.5807   0.0051   0.3574  0.0328      0.1298  yes (0 fold fits not)
+        178    0.5899     0.3604    0.6003   0.0034   0.3515  0.0290     0.09274  yes (0 fold fits not)
+        316    0.6111     0.3483    0.6205   0.0027   0.3545  0.0274     0.06473  yes (0 fold fits not)
+        562    0.6313     0.3544    0.6393   0.0027   0.3724  0.0263     0.04329  yes (0 fold fits not)
+      1e+03    0.6489     0.3574    0.6551   0.0028   0.3844  0.0288     0.02761  yes (0 fold fits not)
+   1.78e+03    0.6630     0.3544    0.6674   0.0028   0.3934  0.0205     0.01695  yes (0 fold fits not)
+   3.16e+03    0.6734     0.3634    0.6763   0.0026   0.3813  0.0249     0.01021  yes (0 fold fits not)
+   5.62e+03    0.6806     0.3724    0.6824   0.0023   0.4175  0.0298     0.00602  yes (0 fold fits not)
+      1e+04    0.6855     0.3273    0.6865   0.0020   0.4239  0.0426    0.003492  yes (0 fold fits not)
+  lambda = 0: train CE 0.2343, train err 0.1081, CV CE 79.0622 (SE 77.0481), CV err 0.1742, max |beta| 3128, converged NO (5 fold fits not)
+  lambda_hat (minimum CV CE) = 0.5623: CV CE 0.4586 (SE 0.0739), CV error rate 0.1502 (SE 0.0229)
+  one-SE rule: threshold 0.5326; 15 penalties within one SE (from 0.00316 to 17.8); the choice (the largest) is lambda = 17.78: CV CE 0.5301, CV error rate 0.3124 (SE 0.0325)
+  flexible arm: CV CE at the smallest lambda (1e-06) 23.3530, 50.9 times the minimum; at lambda = 0 79.06
+  CE axis 0 to 1.6: 8 of 41 CV values above it, lambda = 0 above it too (triangles on the top edge)
+
+----------------------------------------------------------------------
+2. The four maps
+----------------------------------------------------------------------
+    lam0: no maximum-likelihood fit: optimiser stopped (lbfgs failed to converge after 13761 iteration(s) (status=1):); the map shows where it stopped
+    lam0: lambda = 0; train err 0.1081, CV err 0.1742, CV CE 79.0622, max |beta| 3128, converged NO; regions: male: 3 region(s), 1 without any penguin (1.9 % of the plot area); female: 2 region(s), 0 without any penguin
+   small: lambda = 0.0001; train err 0.1231, CV err 0.1623, CV CE 1.2249, max |beta| 40.87, converged yes; regions: male: 2 region(s), 0 without any penguin; female: 2 region(s), 0 without any penguin
+  lamhat: lambda = 0.5623; train err 0.1411, CV err 0.1502, CV CE 0.4586, max |beta| 2.079, converged yes; regions: male: 1 region(s), 0 without any penguin; female: 1 region(s), 0 without any penguin
+   large: lambda = 100; train err 0.3664, CV err 0.3574, CV CE 0.5807, max |beta| 0.1298, converged yes; regions: male: 1 region(s), 0 without any penguin; female: 2 region(s), 1 without any penguin (2.1 % of the plot area)
+  mask: map points farther than 0.8 (standardised units) from every penguin, 17.5 % of the map, white at opacity 0.85, no boundary there
+  log-odds at lambda_hat: over the unmasked map from -72.3 to 146, 35.4 % beyond +- 6 (clipped; over the whole map -85 to 146, 40.7 %)
+
+----------------------------------------------------------------------
+3. Coefficient path
+----------------------------------------------------------------------
+  beta axis -15 to 15; max |beta_j| inside it for 28 of 41 penalties (lambda >= 0.00178); max |beta| per lambda in the table; at lambda = 0 3128
+
+----------------------------------------------------------------------
+4. Comparison (slide text): linear logistic regression with the species
+----------------------------------------------------------------------
+  bill length, body mass and the species (2 dummies), no basis, lambda = 0, same folds: CV error rate 0.1081 (SE 0.0057), CV CE 0.2574 (SE 0.0130); converged yes
+  against the degree-10 basis at lambda_hat (species NOT an input): CV error rate 0.1502, CV CE 0.4586
+
+----------------------------------------------------------------------
+5. Figures
+----------------------------------------------------------------------
+  4 PDF(s) (minimal):
+    L9_sex_ridge_map-lam0-proba-boundary-mask_minimal.pdf
+    L9_sex_ridge_map-lamhat-proba-boundary-mask_minimal.pdf
+    L9_sex_ridge_map-large-proba-boundary-mask_minimal.pdf
+    L9_sex_ridge_path_minimal.pdf
+  overlay check (one axes rectangle and the same limits per family):
+  map: 3 PDF(s), one axes rectangle and the same limits: PASS; axes (x0, y0, w, h) cm, xlim, ylim, scales = ((2.3, 1.6, 10.0, 10.0), (30.725, 60.975), (2520.0, 6480.0), 'linear', 'linear')
+  path: 1 PDF(s), one axes rectangle and the same limits: PASS
+  clipping warnings: none
+
+----------------------------------------------------------------------
+6. To look at
+----------------------------------------------------------------------
+  - some fits did not converge (see the table)
+  - map lam0 (lambda = 0) has region(s) without any penguin (islands)
+  - map large (lambda = 100) has region(s) without any penguin (islands)

@@ -1,0 +1,18 @@
+=== L11 penguin hierarchical clustering: L11_penguin_hierarchical_steps_minimal ===
+  data           : penguins_raw.csv, cleaned (load_penguins), n = 342 (0 more dropped); bill length (x) and flipper length (y), standardised with 1/n; Euclidean distance; species never used
+  subsample      : 40 penguins, np.random.default_rng([5122026, 40]).choice without replacement, sorted; numbered 1..40 in that order; species (checked, not shown): Adelie 23, Chinstrap 7, Gentoo 10
+  rows           : 1: 6, 2: 9, 3: 12, 4: 13, 5: 23, 6: 27, 7: 29, 8: 31, 9: 35, 10: 43, 11: 50, 12: 63, 13: 64, 14: 67, 15: 73, 16: 75, 17: 88, 18: 97, 19: 98, 20: 99, 21: 107, 22: 113, 23: 137, 24: 158, 25: 162, 26: 163, 27: 164, 28: 195, 29: 210, 30: 225, 31: 227, 32: 243, 33: 251, 34: 288, 35: 298, 36: 305, 37: 316, 38: 321, 39: 328, 40: 341
+  steps points   : 9 of the 40, np.random.default_rng([5122026, 9, t]).choice without replacement, the first t whose points are all at least 0.3 apart: t = 4; numbers [6, 11, 12, 21, 30, 32, 33, 35, 36]; smallest distance 0.3293; species (not shown): Adelie 4, Chinstrap 2, Gentoo 3
+  linkage        : complete; fusions (groups by point number, height):
+    1: [30] + [32] at 0.3293
+    2: [12] + [21] at 0.3780
+    3: [11] + [12, 21] at 0.7361
+    4: [33] + [30, 32] at 0.7425
+    5: [6] + [11, 12, 21] at 1.2089
+    6: [35] + [36] at 1.4406
+    7: [30, 32, 33] + [35, 36] at 1.7856
+    8: [6, 11, 12, 21] + [30, 32, 33, 35, 36] at 3.8711
+  brute force    : the first 3 fusions from all pairwise distances (complete: the largest distance between the groups) = scipy's, groups and heights within 1e-12: PASS
+  layers         : s = 0..8 fusions; scatter zoomed to the points (-1.77..2.28 x -2.41..1.64), dendrogram on its final axes
+  figure         : PDF, minimal
+  figure warnings: none

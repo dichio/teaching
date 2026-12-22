@@ -1,0 +1,32 @@
+=== L5 classifier explorer: linear discriminant analysis (LDA) ===
+  classes        : Adelie (k = 0), Chinstrap (k = 1), Gentoo (k = 2)
+  features       : x_1 = bill_length_mm, x_2 = bill_depth_mm
+  method         : lda
+  priors         : empirical
+  threshold      : none (largest posterior)
+  train_fraction : 1
+  random_seed    : 24092026  (not used: no split)
+  n train / test : 342 / 0
+  minimal        : on (no axis labels, no legend)
+  drawn          : training penguins (points)
+  note           : map_mode = 'confidence' has no effect without show_regions
+  note           : show_posterior_curves has no effect at p = 2
+  figure         : PDF, 13.6 x 11.25 cm canvas, plot area 10 x 10 cm
+  --- fitted parameters ---
+  priors (empirical): Adelie 0.4415, Chinstrap 0.1988, Gentoo 0.3596
+  covariance normalisation: 1/(n - K): one pooled covariance, the within-class scatter summed over classes
+  covariance: shared; features in the order bill_length_mm, bill_depth_mm
+  Adelie: mean 38.7914, 18.3464
+  Chinstrap: mean 48.8338, 18.4206
+  Gentoo: mean 47.5049, 14.9821
+  shared covariance:
+            8.7607        1.7512
+            1.7512        1.2562
+  --- errors ---
+  train (n = 342): error rate 0.0380   [baseline, always Adelie: 0.5585]
+    confusion matrix (rows = true, columns = predicted):
+                      Adelie  Chinstrap     Gentoo
+           Adelie        149          2          0
+        Chinstrap          5         59          4
+           Gentoo          0          2        121
+  test: no test set (train_fraction = 1.0)

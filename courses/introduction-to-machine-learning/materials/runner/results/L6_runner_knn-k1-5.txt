@@ -1,0 +1,9 @@
+=== L6_runner_knn-k1-5 ===
+  data           : runner_pace.csv (12 train, 88 test), pace (min/km) vs. distance (km)
+  model          : k-NN regression on distance (Euclidean, uniform weights); distance not standardised (one feature: the neighbours would not change)
+  k              : 1, 5, fixed values, NOT tuned (choosing k is Lecture 7)
+  drawn          : training points, k-NN k = 1, k-NN k = 5
+  layout         : the Lecture 2 figure of L2_runner_fits.py (16 x 10 cm, tight_layout, limits from the training points), no labels
+  k-NN, k = 1        : train MSE 0.0000 (RMSE 0.0000, R^2 1.0000); test MSE 0.0826 (RMSE 0.2874, R^2 0.7197)
+  k-NN, k = 5        : train MSE 0.0742 (RMSE 0.2725, R^2 0.5220); test MSE 0.1287 (RMSE 0.3588, R^2 0.5632)
+  note           : with k = 1 each training runner is its own nearest neighbour, so the training MSE is 0

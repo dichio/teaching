@@ -1,0 +1,4 @@
+dataset,source,n_points,intercept_min_per_km,slope_min_per_km_per_km,slope_s_per_km2,train_mse,x_star_km,y_star_min_per_km,f_hat_at_x_star,squared_error_new_pair,oracle_error_grid
+D,"training split of runner/data/runner_pace.csv (read only; preset runner_pace, seed 24092026; sha256 1b5ee7d69c0e1d87...)",12,4.48571,0.0408689,2.45213,0.0544562,7.00527,4.8998,4.77201,0.0163321,0.0703314
+Dprime,"generated in memory, default_rng([29102026, 1])",12,4.2252,0.0841214,5.04728,0.0320106,7.00527,4.8998,4.8145,0.00727696,0.935113
+Dsecond,"generated in memory, default_rng([29102026, 2])",12,4.38279,0.0489269,2.93561,0.0653914,7.00527,4.8998,4.72554,0.030368,0.108684

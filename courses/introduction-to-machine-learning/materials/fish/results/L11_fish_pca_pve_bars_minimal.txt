@@ -1,0 +1,25 @@
+=== L11 fish PCA: L11_fish_pca_pve_bars ===
+  data           : n = 29883 frames, p = 20; PCA centred, not standardised; the whole analysis is in L11_fish_pca.txt
+     1  lambda = 0.319661   PVE =  63.37 %   cumulative  63.37 %
+     2  lambda = 0.107487   PVE =  21.31 %   cumulative  84.67 %
+     3  lambda = 0.0315959   PVE =   6.26 %   cumulative  90.94 %
+     4  lambda = 0.0189738   PVE =   3.76 %   cumulative  94.70 %
+     5  lambda = 0.0109234   PVE =   2.17 %   cumulative  96.86 %
+     6  lambda = 0.00484105   PVE =   0.96 %   cumulative  97.82 %
+     7  lambda = 0.00271236   PVE =   0.54 %   cumulative  98.36 %
+     8  lambda = 0.00186223   PVE =   0.37 %   cumulative  98.73 %
+     9  lambda = 0.00144515   PVE =   0.29 %   cumulative  99.02 %
+    10  lambda = 0.00125338   PVE =   0.25 %   cumulative  99.26 %
+    11  lambda = 0.000929428   PVE =   0.18 %   cumulative  99.45 %
+    12  lambda = 0.000724005   PVE =   0.14 %   cumulative  99.59 %
+    13  lambda = 0.000551071   PVE =   0.11 %   cumulative  99.70 %
+    14  lambda = 0.000404081   PVE =   0.08 %   cumulative  99.78 %
+    15  lambda = 0.000318127   PVE =   0.06 %   cumulative  99.84 %
+    16  lambda = 0.000265606   PVE =   0.05 %   cumulative  99.90 %
+    17  lambda = 0.000199053   PVE =   0.04 %   cumulative  99.94 %
+    18  lambda = 0.000172262   PVE =   0.03 %   cumulative  99.97 %
+    19  lambda = 0.000150525   PVE =   0.03 %   cumulative 100.00 %
+    20  lambda < 1e-12 lambda_1 (0)   PVE =   0.00 %   cumulative 100.00 %
+  drawn          : PVE_k bars only, all grey (no cumulative PVE, no q)
+  figure         : PDF, minimal; cm per mm on shape axes: eigenshapes 1.5, one frame 2.4, glitch 1
+  figure warnings: none

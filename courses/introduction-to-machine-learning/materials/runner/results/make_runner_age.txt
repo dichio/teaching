@@ -1,0 +1,40 @@
+=== make_runner_age: the runner age dataset of Lecture 9 (pace against age) ===
+  file           : data/runner_age.csv; columns age_years, pace_min_per_km, true_pace_min_per_km
+  n_runners      : 150
+  random_seed    : 19112026; generator default_rng([19112026, 9]); draw order: labels, ages (junior, veteran, adult, redraws), noise
+  ages           : 0.12 juniors U[12, 22], 0.1 veterans U[60, 80], the rest 18 + Gamma(shape 4, scale 6); kept in [12, 80] by redrawing; continuous (not rounded)
+  truth f(a)     : 5 (1 + 0.35 exp(-(a - 12) / 4) + 0.06 exp((a - 50) / 12)) min/km (ORACLE VIEW: the true f, unknown in practice)
+  noise          : Gaussian, sd 0.5 min/km
+
+--- the truth at a few ages (plausibility) ---
+  f(12) =  6.763 min/km  (6:46)
+  f(15) =  5.843 min/km  (5:51)
+  f(20) =  5.261 min/km  (5:16)
+  f(30) =  5.076 min/km  (5:05)
+  f(45) =  5.198 min/km  (5:12)
+  f(60) =  5.690 min/km  (5:41)
+  f(70) =  6.588 min/km  (6:35)
+  f(80) =  8.655 min/km  (8:39)
+  minimum of f : 5:05 at age 30.1
+
+--- what was drawn ---
+  juniors (mixture component) : 16 of 150 (expected 18)
+  veterans (mixture component): 21 of 150 (expected 15)
+  adults (mixture component)  : 113 of 150
+  adult ages redrawn (> 80) : 1
+  runners below 18 : 13
+  runners below 22 : 17
+  runners above 65 : 20
+  runners above 70 : 14
+  runners above 75 : 9
+  age range  : 12.64 to 79.41 years (mean 42.80, median 40.09)
+  the five oldest: 78.7, 79.1, 79.2, 79.3, 79.4
+  pace range : 3.447 to 8.812 min/km (3:27 to 8:49); mean 5.601
+  ties in age: 0 (the smallest gap between two ages is 9.07e-04 years)
+  realised noise: mean +0.0368, sd 0.5264 min/km
+
+--- random streams ---
+  against the streams of the L7 / L8 runner scripts (seed 29102026) and each other: PASS
+  runner_age.csv: 1 stream(s), [19112026, 9]: no coincidence
+  L9 folds of the age data: 1 stream(s), [19112026, 9, 1]: no coincidence
+  (make_runner.py's presets use single-integer seeds, 24092026 and 29092026: other generators)

@@ -1,0 +1,28 @@
+=== L11 penguin K-means: L11_penguin_kmeans_reconstruction_minimal ===
+  data           : penguins_raw.csv, cleaned (load_penguins), three species pooled; n = 342 (0 more dropped for a missing bill or flipper length); Adelie 151, Chinstrap 68, Gentoo 123 (species not used to fit)
+  features       : x = bill length (mm), y = flipper length (mm), as L10 points; means 43.9219, 200.9152 mm; sd (divisor n) 5.4516, 14.0411 mm (variances 29.72, 197.15 mm^2)
+  standardised   : (x_ij - xbar_j) / sd_j, sd with 1/n; drawn on -3..3, equal aspect
+  figure         : K = 3, the best of 100 starts; each penguin joined to its centroid (segments in #8C2F3A, the PCA reconstruction-error red)
+  xbar_1 (dark blue, #2166AC): standardised (-0.9582, -0.8085) = (38.70, 189.56) mm
+  xbar_2 (red, #B2182B): standardised (+0.9381, -0.3701) = (49.04, 195.72) mm
+  xbar_3 (gold, #E6AB02): standardised (+0.6666, +1.1478) = (47.56, 217.03) mm
+  MSE_3          : (1/n) sum_k sum_(i in C_k) ||x_i - xbar_k||^2 = 0.461448 (standardised units)
+  MSE_K, best of the starts (ours) and sklearn KMeans(n_init = n_starts), K = 1..10:
+    K =  1: 2.000000   sklearn 2.000000   (equal)
+    K =  2: 0.722271   sklearn 0.722271   (equal)
+    K =  3: 0.461448   sklearn 0.461448   (equal)
+    K =  4: 0.347270   sklearn 0.347270   (equal)
+    K =  5: 0.267454   sklearn 0.267439   (ours higher by 1.56e-05)
+    K =  6: 0.229417   sklearn 0.229417   (equal)
+    K =  7: 0.195144   sklearn 0.195055   (ours higher by 8.90e-05)
+    K =  8: 0.169195   sklearn 0.168957   (ours higher by 2.38e-04)
+    K =  9: 0.155153   sklearn 0.153445   (ours higher by 1.71e-03)
+    K = 10: 0.143233   sklearn 0.140976   (ours higher by 2.26e-03)
+  MSE_1          : equals tr(S_X) = 2 for standardised data (two features of variance 1), |MSE_1 - 2| < 1e-12: PASS
+  PCA, q = 1     : reconstruction MSE on the same standardised data 0.343819; lambda_2 = 0.343819; 1 - r = 0.343819 (r = 0.656181); equal within 1e-12: PASS
+  comparison     : the smallest K with MSE_K below the PCA q = 1 MSE is K = 5 (MSE_5 = 0.2675 < 0.3438); K = 3 gives 0.4614, K = 4 0.3473
+  ISL 12.18      : sum_k W(C_k) from the pairs (1/|C_k|) sum_(i,i') ||x_i - x_i'||^2 = 315.63064375; 2 sum_k sum_i ||x_i - xbar_k||^2 = 315.63064375; relative difference < 1e-12: PASS; per cluster: C_1 123.0147 vs 123.0147, C_2 59.1998 vs 59.1998, C_3 133.4162 vs 133.4162
+  sklearn        : KMeans(n_clusters=3, n_init=100, random_state=5122026): WCSS 157.815322, ours 157.815322, relative difference < 1e-9: PASS; same partition up to relabelling: PASS
+  colours        : clusters C_1..C_3 dark blue #2166AC, red #B2182B, gold #E6AB02; points without a cluster dark grey #555555; centroids squares with a black edge
+  figure         : PDF, minimal
+  figure warnings: none

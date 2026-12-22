@@ -1,0 +1,128 @@
+======================================================================
+L9_age_ridge: ridge regression on the runner age data (Lecture 9, slides 25-28)
+======================================================================
+  data           : runner_age.csv, n = 150 runners; columns read: age_years, pace_min_per_km
+  no oracle      : the true-pace column is not read (usecols); PASS
+  random_seed    : 19112026; folds kfold_indices(150, 5, default_rng([19112026, 9, 1])), sizes [30, 30, 30, 30, 30] (those of L9_age_basis.py)
+  random streams against those of the L7 / L8 runner scripts (seed 29102026) and each other: PASS
+  runner_age.csv (make_runner_age.py): 1 stream(s), [19112026, 9]: no coincidence
+  folds of the age data: 1 stream(s), [19112026, 9, 1]: no coincidence
+  basis          : polynomial, degree 20 (M = 20) of the standardised age; columns standardised: True
+  penalty grid   : 57 values, log-spaced from 1e-10 to 10000
+  objective      : RSS + lambda ||beta||^2, intercept not penalised
+
+----------------------------------------------------------------------
+1. Training error and 5-fold CV against lambda
+----------------------------------------------------------------------
+       value   train MSE        CV MSE            SE          df  max |beta|
+       1e-10      0.2402      0.318963     0.0406954       18.75    1.04e+04
+    1.78e-10      0.2403      0.317542     0.0412587       18.55        9936
+    3.16e-10      0.2405      0.316887     0.0415931       18.33        8889
+    5.62e-10      0.2407      0.317342     0.0416342       18.08        7553
+       1e-09      0.2411       0.31907     0.0414364       17.83        6166
+    1.78e-09      0.2416      0.321967     0.0411279       17.57        4950
+    3.16e-09      0.2422      0.325747     0.0408356       17.33        4178
+    5.62e-09      0.2430      0.330223     0.0406521        17.1        3498
+       1e-08      0.2439      0.335462     0.0406761       16.87        2891
+    1.78e-08      0.2452      0.341547      0.041019       16.63        2325
+    3.16e-08      0.2469       0.34816     0.0416983       16.38        1792
+    5.62e-08      0.2491       0.35448     0.0425657       16.11        1313
+       1e-07      0.2513      0.359631     0.0434166       15.83       917.7
+    1.78e-07      0.2532       0.36322     0.0441238       15.55       617.9
+    3.16e-07      0.2547      0.365372     0.0446471       15.29       405.4
+    5.62e-07      0.2558      0.366417     0.0449822       15.03       261.6
+       1e-06      0.2566      0.366644     0.0451199       14.76         167
+    1.78e-06      0.2571      0.366216     0.0450395       14.49       105.4
+    3.16e-06      0.2575      0.365188     0.0447363       14.21       65.67
+    5.62e-06      0.2579      0.363588     0.0442495       13.92       41.49
+       1e-05      0.2581      0.361524     0.0436455       13.62       31.59
+    1.78e-05      0.2583      0.359163     0.0429709       13.32       27.26
+    3.16e-05      0.2585      0.356623     0.0422299       13.03       23.25
+    5.62e-05      0.2587      0.353921     0.0414178       12.73       19.74
+      0.0001      0.2588      0.351027     0.0405644       12.43       16.63
+    0.000178      0.2590      0.347925     0.0397349       12.11       13.72
+    0.000316      0.2593      0.344633      0.038989       11.79       10.87
+    0.000562      0.2597      0.341187     0.0383286       11.47        8.13
+       0.001      0.2601      0.337581     0.0376893       11.14       5.697
+     0.00178      0.2606       0.33379     0.0370211       10.81       3.771
+     0.00316      0.2610       0.32985     0.0363696       10.48       2.403
+     0.00562      0.2613      0.325868     0.0358595       10.15       1.849
+        0.01      0.2615      0.321993     0.0356142       9.806        1.53
+      0.0178      0.2617      0.318413     0.0356833        9.46       1.388
+      0.0316      0.2619      0.315345     0.0360129       9.111       1.234
+      0.0562      0.2622      0.312989     0.0364765       8.759       1.066
+         0.1      0.2627      0.311439     0.0369404       8.402      0.8892
+       0.178      0.2635      0.310583     0.0373275       8.037       0.717
+       0.316      0.2644      0.310103     0.0376424        7.66      0.5627
+       0.562      0.2657       0.30963     0.0379314       7.269      0.4312
+           1      0.2671      0.308927     0.0382211       6.866      0.3217
+        1.78      0.2686      0.307943     0.0385138       6.455      0.2331
+        3.16      0.2701      0.306746     0.0388212       6.042      0.1863
+        5.62      0.2715       0.30548     0.0391843       5.625      0.1846
+          10      0.2730      0.304418     0.0396742       5.202      0.1881
+        17.8      0.2752      0.304145     0.0403886       4.776      0.1898  <- minimum CV
+        31.6      0.2787      0.305779     0.0414417       4.349      0.1844
+        56.2      0.2850      0.310986     0.0429279       3.922      0.1694
+         100      0.2960      0.321272     0.0448133       3.495      0.1457
+         178      0.3127       0.33681     0.0468436       3.077      0.1172  <- one-SE choice
+         316      0.3344      0.356877     0.0488379       2.688     0.08908
+         562      0.3612      0.383073     0.0514495       2.345     0.06513
+       1e+03      0.3974      0.421942     0.0567895       2.048     0.04651
+    1.78e+03      0.4508      0.481641     0.0680208        1.79     0.03251
+    3.16e+03      0.5254      0.562393     0.0867666       1.567     0.02231
+    5.62e+03      0.6132      0.651436       0.11012       1.383     0.01485
+       1e+04      0.6977       0.73153      0.132534       1.245    0.009399
+  lambda_hat (minimum CV) = 17.78: CV MSE 0.3041 (SE 0.0404), df = 4.78
+  one-SE rule: threshold 0.3445; 33 penalties within one SE (from 1e-10 to 178); the choice (the largest) is lambda = 177.8: CV MSE 0.3368, df = 3.08
+  MSE axis 0 to 0.9 (fixed): 0 of 57 CV values are above it, drawn as triangles on the top edge (largest 0.7315)
+  lambda = 0 (least squares, outside the grid, drawn at the '0' tick / at df = 21): training MSE 0.2396, CV MSE 0.341044 (SE 0.0388653)
+  flexible arm: CV MSE at the smallest lambda (1e-10) 0.319, 1.05 times the minimum
+
+----------------------------------------------------------------------
+2. Fits drawn
+----------------------------------------------------------------------
+   flexible (zero, lam0): lambda = 0, df = 21.00, training MSE 0.2396, fitted pace at the runners from 4.80 to 8.64 min/km (the mean pace is 5.60); over the data range 4.71 to 8.64, 0 of 1501 curve points outside the pace axis
+     chosen (cv, lamhat): lambda = 17.78, df = 4.78, training MSE 0.2752, fitted pace at the runners from 5.20 to 8.71 min/km (the mean pace is 5.60); over the data range 5.20 to 8.71, 0 of 1501 curve points outside the pace axis
+      rigid (rigid, df2): lambda = 1000, df = 2.05, training MSE 0.3974, fitted pace at the runners from 5.42 to 8.23 min/km (the mean pace is 5.60); over the data range 5.42 to 8.23, 0 of 1501 curve points outside the pace axis
+  rigid: the grid value with df closest to rigid_df = 2 is lambda = 1000, df = 2.048
+  lambda = 0 is the least-squares fit of degree 20 of L9_age_basis.py (columns not standardised there): max |difference| at the runners 3.15e-10 min/km; max |beta| (standardised columns) 1.726e+05
+
+----------------------------------------------------------------------
+3. Coefficient path
+----------------------------------------------------------------------
+  beta axis -15 to 15 (fixed); max |beta_j| is inside it for 32 of 57 penalties (lambda >= 0.000178); max |beta| per lambda is in the table above (largest 1.04e+04 at lambda = 1e-10); colours: grey
+  lambda = 0 (dots at the '0' tick): 3 of 20 coefficients inside the axis, the others beyond it (max |beta| 1.726e+05)
+
+----------------------------------------------------------------------
+4. Effective degrees of freedom and conditioning
+----------------------------------------------------------------------
+  df(lambda) from 18.75 (lambda = 1e-10) to 1.24 (lambda = 10000); at lambda = 0: 21 = M + 1
+  df = trace of the hat matrix (built explicitly), tolerance 1e-6:
+    lambda = 0.0001 (small): df 12.428100, trace(H) 12.428100, difference 1.3e-10: PASS
+    lambda = 17.78 (lambda_hat): df 4.776074, trace(H) 4.776074, difference 0.0e+00: PASS
+    lambda = 1000 (rigid): df 2.047939, trace(H) 2.047939, difference 0.0e+00: PASS
+    (not checked at the smallest lambda, 1e-10: there the explicit (Phi^T Phi + lambda I)^-1 is too ill-conditioned to be a reference; df 18.751972 from the SVD, trace(H) 18.752296 from np.linalg.solve)
+  condition number of Phi^T Phi + lambda I (Phi the centred, standardised basis; from its singular values d_j: (d_max^2 + lambda) / (d_min^2 + lambda)):
+    lambda = 0: 2.55e+15
+    lambda_hat = 17.78: 148.5
+    (d_max^2 = 2624, d_min^2 = 1.029e-12: with lambda > 0 the matrix is always invertible, its smallest eigenvalue being at least lambda)
+
+----------------------------------------------------------------------
+5. Figures
+----------------------------------------------------------------------
+  5 PDF(s) (minimal):
+    L9_age_ridge_fit-lam0_minimal.pdf
+    L9_age_ridge_fit-df2_minimal.pdf
+    L9_age_ridge_fit-lamhat_minimal.pdf
+    L9_age_ridge_cv-lambda-train-cv_minimal.pdf
+    L9_age_ridge_path_minimal.pdf
+  overlay check (one axes rectangle and the same limits per family):
+  pace: 3 PDF(s), one axes rectangle and the same limits: PASS; axes (x0, y0, w, h) cm, xlim, ylim, scales = ((2.1, 1.6, 9.5, 6.0), (10.0, 82.0), (3.0, 10.0), 'linear', 'linear')
+  cv_lambda: 1 PDF(s), one axes rectangle and the same limits: PASS
+  path: 1 PDF(s), one axes rectangle and the same limits: PASS
+  clipping warnings: none
+
+----------------------------------------------------------------------
+6. To look at
+----------------------------------------------------------------------
+  - the CV curve has several local minima, at lambda = 3.16e-10, 17.8

@@ -1,0 +1,74 @@
+======================================================================
+L9_card_illustrations: schematic illustrations of the cards C.1-C.5 (Lecture 9, slides 34-37)
+======================================================================
+  no text in any figure; 8 PDF(s) (no minimal versions); 1D plot area 8 x 5 cm, 2D plot area 5.5 x 5.5 cm, margin 0.25 cm
+  random_seed    : 19112026
+  random streams [19112026, 9, k], k = 4 regspline, 5 smoothspline, 6 loess, 7 forest, 8 svm-margin, 9 svm-rbf
+  against the other Lecture 9 streams ([19112026, 9] age data, [19112026, 9, 1] its folds, [19112026, 9, 2] the sex folds, [19112026, 9, 3] the feature map, [19112026, 9, 2, 1..11] the basis checks) and each other: PASS (no coincidence)
+
+----------------------------------------------------------------------
+C.1 Regression splines (stream 4)
+----------------------------------------------------------------------
+  data           : n = 40, y = sin(x / 1.6) + 0.15 x + N(0, 0.25^2), x uniform on [0, 10]
+  fit            : LSQUnivariateSpline, k = 3, K = 3 knots at the quartiles of x: 3.324, 6.170, 7.817; residual sum of squares 1.6934
+
+----------------------------------------------------------------------
+C.2 Smoothing splines (stream 5)
+----------------------------------------------------------------------
+  data           : n = 18
+  lambda_hat     : 0.1778, by 5-fold CV (kfold_indices on the same generator, after the data) over 37 values of lambda, log10 from -5 to 4 (GCV not used); CV error 0.0626 (grid minimum at index 17 of 36)
+  effective df   : chosen fit 6.34; wild fit (lambda = 1e-05) 15.37; the line has 2; n = 18
+  least squares  : y = 0.693 + 0.044 x (the limit lambda -> infinity)
+
+----------------------------------------------------------------------
+C.3 Loess (stream 6)
+----------------------------------------------------------------------
+  data           : n = 40; span 0.35, x0 = 6.2
+  window         : k = ceil(span n) = 14 nearest points, D = 1.789, window [4.411, 7.989]; 13 point(s) of weight > 0 (the k-th nearest has weight 0), largest weight 0.996
+  local line     : y = 0.2849 + -0.1531 (x - x0); fitted value at x0 0.284863, loess_matrix value 0.284863: agree
+
+----------------------------------------------------------------------
+C.4 Random forest (stream 7)
+----------------------------------------------------------------------
+  data           : n = 90 points on [0, 1]^2, class 1 inside the disc of radius 0.3 around (0.5, 0.5), label noise 0.04: 24 point(s) of class 1
+  trees          : 200 DecisionTreeClassifier(max_depth=4, max_features=1, min_samples_leaf=3) on bootstrap samples; the figures show the first three
+    tree 1: 60 distinct bootstrap points, 6 leaves; training error on its bootstrap sample 0.0444, on all 90 points 0.0667
+    tree 2: 52 distinct bootstrap points, 5 leaves; training error on its bootstrap sample 0.0333, on all 90 points 0.1000
+    tree 3: 51 distinct bootstrap points, 6 leaves; training error on its bootstrap sample 0.0333, on all 90 points 0.0778
+  all 200 trees : training error on all points, mean 0.1101, range 0.0333 to 0.2556
+  vote           : training error 0.0556 (class 1 where the share of trees is at least 1/2)
+
+----------------------------------------------------------------------
+C.5 SVM (streams 8 and 9)
+----------------------------------------------------------------------
+  linear         : SVC(kernel='linear', C=10000) on two clouds of 20 (sd 0.09); 3 support vector(s) (1 of class 0, 2 of class 1); training error 0.0000; margin width 2 / ||w|| = 0.156; distance of the cloud means 0.462
+  rbf            : SVC(kernel='rbf', gamma=6, C=30) on the disc toy (n = 90, 20 of class 1); 27 support vector(s) (16 of class 0, 11 of class 1); training error 0.0667
+
+----------------------------------------------------------------------
+Figures and checks
+----------------------------------------------------------------------
+    L9_illu_regspline-points-knots-pieces.pdf
+    L9_illu_smoothspline-points-wild-chosen-line.pdf
+    L9_illu_loess-points-window-local-curve.pdf
+    L9_illu_forest-tree1.pdf
+    L9_illu_forest-tree2.pdf
+    L9_illu_forest-tree3.pdf
+    L9_illu_forest-vote.pdf
+    L9_illu_svm-margin.pdf
+  curves and points against the axes limits (nothing may leave the plot area):
+    regspline     regression spline            y from   0.24 to  1.33 (axes (-1.3, 2.9)): inside
+    regspline     data                         y from  -0.14 to  1.66: inside
+    smoothspline  wild (lambda ~ 0)            y from  -0.92 to  2.64 (axes (-1.3, 2.9)): inside
+    smoothspline  chosen (lambda_hat)          y from   0.08 to  1.44 (axes (-1.3, 2.9)): inside
+    smoothspline  least-squares line           y from   0.71 to  1.12 (axes (-1.3, 2.9)): inside
+    smoothspline  data                         y from  -0.04 to  1.41: inside
+    loess         loess curve                  y from   0.16 to  1.62 (axes (-1.3, 2.9)): inside
+    loess         local line over the window   y from   0.01 to  0.56 (axes (-1.3, 2.9)): inside
+    loess         data                         y from  -0.14 to  1.78: inside
+    forest        points in [0.002, 0.992]^2 (axes (-0.03, 1.03)): inside
+    svm-margin    points in [0.174, 0.849]^2 (axes (-0.03, 1.03)): inside
+    svm-rbf       points in [0.001, 0.998]^2 (axes (-0.03, 1.03)): inside
+  overlay check (one axes rectangle and the same limits per family):
+  1d: 3 PDF(s), one axes rectangle and the same limits: PASS; axes (x0, y0, w, h) cm, xlim, ylim, scales = ((0.25, 0.25, 8.0, 5.0), (-0.2, 10.2), (-1.3, 2.9), 'linear', 'linear')
+  2d: 5 PDF(s), one axes rectangle and the same limits: PASS; axes (x0, y0, w, h) cm, xlim, ylim, scales = ((0.25, 0.25, 5.5, 5.5), (-0.03, 1.03), (-0.03, 1.03), 'linear', 'linear')
+  clipping warnings (canvas): none

@@ -1,0 +1,23 @@
+=== L11 penguin K-means: L11_penguin_kmeans_steps_minimal ===
+  data           : penguins_raw.csv, cleaned (load_penguins), three species pooled; n = 342 (0 more dropped for a missing bill or flipper length); Adelie 151, Chinstrap 68, Gentoo 123 (species not used to fit)
+  features       : x = bill length (mm), y = flipper length (mm), as L10 points; means 43.9219, 200.9152 mm; sd (divisor n) 5.4516, 14.0411 mm (variances 29.72, 197.15 mm^2)
+  standardised   : (x_ij - xbar_j) / sd_j, sd with 1/n; drawn on -3..3, equal aspect
+  run            : K = 3, start s = 0 (seed [5122026, 3, 0]), chosen by the rule: the first start of the best partition with at least 4 iterations
+  iterations     : 4 (a) + (b) passes, 3 of which change the assignments, the last one confirming; converged True; empty clusters re-seeded 0
+  final          : WCSS 157.815322 = best of 100 starts (PASS); same partition as the best: PASS
+  numbering      : the final partition's (centroid flipper length, then bill length), applied to every layer
+  objective      : J(C, xbar) after each half-step, as mse (MSE): 1a 1.9915, 1b 1.8047, 2a 0.5709, 2b 0.4831, 3a 0.4632, 3b 0.4617, 4a 0.4614, 4b 0.4614
+  monotone       : never increases: PASS; the last two equal (flat end): PASS
+  layers         : 9, one canvas and one set of axes
+    L11_penguin_kmeans_steps-00-data_minimal: cluster sizes -
+    L11_penguin_kmeans_steps-01-init_minimal: cluster sizes [124, 106, 112]
+    L11_penguin_kmeans_steps-02-1a-centroids_minimal: cluster sizes [124, 106, 112]
+    L11_penguin_kmeans_steps-03-1b-assign_minimal: cluster sizes [168, 29, 145]
+    L11_penguin_kmeans_steps-04-2a-centroids_minimal: cluster sizes [168, 29, 145]
+    L11_penguin_kmeans_steps-05-2b-assign_minimal: cluster sizes [153, 62, 127]
+    L11_penguin_kmeans_steps-06-3a-centroids_minimal: cluster sizes [153, 62, 127]
+    L11_penguin_kmeans_steps-07-3b-assign_minimal: cluster sizes [151, 64, 127]
+    L11_penguin_kmeans_steps-08-4a-centroids-final_minimal: cluster sizes [151, 64, 127]
+  colours        : clusters C_1..C_3 dark blue #2166AC, red #B2182B, gold #E6AB02; points without a cluster dark grey #555555; centroids squares with a black edge
+  figure         : PDF, minimal
+  figure warnings: none

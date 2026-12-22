@@ -1,0 +1,11 @@
+======================================================================
+Lecture 11: fish animations (L11_fish_pca.py)
+======================================================================
+  bout           : frames 134631-134751 (484 ms, 9.6 beats, ring CV 0.3354; set in the Config)
+  clip           : 171 frames, -99.9 to +580.9 ms from the bout start (pad 100 ms); 0 missing frames, 0 time steps > 7 ms
+  playback       : 25 frames/s, one video frame per recorded frame (10x slower than the nominal 250 frames/s); duration 6.8 s
+  axes           : X -0.5 to 5.5 mm, Y -1.5 to 1.5 mm, 1.6 cm per mm; dpi 100
+  still frame    : frame 134720 (t = +355.6 ms; quantile 0.9, as L11_fish_pca.py)
+  format         : GIF, Pillow (ffmpeg not available or gif chosen)
+  L11_fish_anim_real_vs_q3_minimal.gif: 0.51 MB, 906 x 299 px
+  L11_fish_anim_real_vs_q3_still_minimal.pdf: figure warnings: none

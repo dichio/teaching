@@ -1,0 +1,12 @@
+=== L11 penguin K-means: L11_penguin_kmeans_partitions_pair_minimal ===
+  data           : penguins_raw.csv, cleaned (load_penguins), three species pooled; n = 342 (0 more dropped for a missing bill or flipper length); Adelie 151, Chinstrap 68, Gentoo 123 (species not used to fit)
+  features       : x = bill length (mm), y = flipper length (mm), as L10 points; means 43.9219, 200.9152 mm; sd (divisor n) 5.4516, 14.0411 mm (variances 29.72, 197.15 mm^2)
+  standardised   : (x_ij - xbar_j) / sd_j, sd with 1/n; drawn on -3..3, equal aspect
+  random         : the random assignment of start s = 0 (seed [5122026, 3, 0]), the run of kmeans_steps, numbered as its layer 01-init
+  best           : the best of 100 starts, K = 3 (the partition of reconstruction and of the last steps layer)
+  random         : W = sum_k W(C_k) = 1362.1540 (from the pairs, ISL 12.17); MSE = W / (2n) = 1.9915; cluster sizes [124, 106, 112]; ISL 12.18: 2 sum_k sum_(i in C_k) ||x_i - xbar_k||^2 = 1362.1540, relative difference < 1e-12: PASS
+  best           : W = sum_k W(C_k) = 315.6306 (from the pairs, ISL 12.17); MSE = W / (2n) = 0.4614; cluster sizes [151, 64, 127]; ISL 12.18: 2 sum_k sum_(i in C_k) ||x_i - xbar_k||^2 = 315.6306, relative difference < 1e-12: PASS
+  layout         : pair, left the random partition, right the best; titles 'A random partition' | 'A good partition' (full version only)
+  colours        : clusters C_1..C_3 dark blue #2166AC, red #B2182B, gold #E6AB02; points without a cluster dark grey #555555; no centroids drawn
+  figure         : PDF, minimal
+  figure warnings: none

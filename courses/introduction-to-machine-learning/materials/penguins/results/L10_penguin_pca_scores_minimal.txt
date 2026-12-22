@@ -1,0 +1,22 @@
+=== L10 penguin PCA: L10_penguin_pca_scores ===
+  --- geometry bill_flipper ---
+  data           : penguins_raw.csv, cleaned (load_penguins), three species pooled; n = 342; Adelie 151, Chinstrap 68, Gentoo 123 (species not used by the PCA)
+  features       : x_1 = bill_length_mm (mm), x_2 = flipper_length_mm (mm); means 43.922 mm, 200.915 mm; sd (divisor n - 0) 5.4516 mm, 14.0411 mm
+  correlation    : r = 0.6562
+  PCA            : centred, not standardised
+  loadings       : v_1 = (+0.26693, +0.96372), v_2 = (+0.96372, -0.26693)  [sign: largest loading (index 1) positive; largest loading (index 0) positive]
+  PC1 angle      : 74.5185 degrees from the x_1 axis
+  eigenvalues    : 211.066, 15.8078; total 226.874
+     1  lambda = 211.066   PVE =  93.03 %   cumulative  93.03 %
+     2  lambda = 15.8078   PVE =   6.97 %   cumulative 100.00 %
+  check against sklearn.decomposition.PCA: |PVE difference| < 1e-10, |eigenvalue difference| <= 1e-9 lambda_1 (sklearn's rescaled by (n - 1)/(n - 0)), |loading difference| up to sign < 1e-6: PASS (sklearn signs flipped on 0 of 2 components)
+  arrows         : length 2 sqrt(lambda_k) = 29.0562, 7.9518 (mm)
+  --- scores figure checks ---
+  aspect         : ax.get_aspect() = 1.0 (PASS)
+  signs          : z_k > 0 exactly on the side the arrow v_k of axes points to: k = 1 PASS, k = 2 PASS (same loadings, same sign convention)
+  v_2            : (+0.96372, -0.26693); z_2 > 0 leans towards bill length above the mean (weight +0.964) and flipper length below the mean (weight -0.267): a long bill for its flipper length (z_2 < 0: a short bill for its flipper length)
+  example        : the largest z_2 (+18.88) is row 291 (Chinstrap): bill length 58.0, flipper length 181.0 (means 43.9, 200.9)
+  covariance     : of the plotted scores (divisor n - 0) ((211.0657, 0.0000), (0.0000, 15.8078)) mm^2; lambda = (211.0657, 15.8078); max |off-diagonal| and max |diagonal - lambda| < 1e-10: PASS
+  slide 32       : row 337 (Chinstrap), x = (55.8, 207.0) mm: z_i1 = v_1^T (x_i - xbar) = 9.03 mm; with the slide's rounded numbers 0.27 x (55.8 - 43.9) + 0.96 x (207.0 - 200.9) = 9.07 mm
+  figure         : PDF, minimal; species colours off
+  figure warnings: none

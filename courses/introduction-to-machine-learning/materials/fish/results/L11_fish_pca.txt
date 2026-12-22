@@ -1,0 +1,106 @@
+======================================================================
+Lecture 11: PCA of the fish posture (L11_fish_pca.py)
+======================================================================
+  data           : fish_midline.npz, 30000 frames, 117 with missing points dropped: n = 29883 frames, p = 20 centred segment angles
+  body           : mean body length 4.8675 mm, mean segment length 0.2434 mm
+  PCA            : centred, not standardised (common/pca.py fit_pca, SVD); sign: loading 19 positive
+     1  lambda = 0.319661   PVE =  63.37 %   cumulative  63.37 %
+     2  lambda = 0.107487   PVE =  21.31 %   cumulative  84.67 %
+     3  lambda = 0.0315959   PVE =   6.26 %   cumulative  90.94 %
+     4  lambda = 0.0189738   PVE =   3.76 %   cumulative  94.70 %
+     5  lambda = 0.0109234   PVE =   2.17 %   cumulative  96.86 %
+     6  lambda = 0.00484105   PVE =   0.96 %   cumulative  97.82 %
+     7  lambda = 0.00271236   PVE =   0.54 %   cumulative  98.36 %
+     8  lambda = 0.00186223   PVE =   0.37 %   cumulative  98.73 %
+     9  lambda = 0.00144515   PVE =   0.29 %   cumulative  99.02 %
+    10  lambda = 0.00125338   PVE =   0.25 %   cumulative  99.26 %
+    11  lambda = 0.000929428   PVE =   0.18 %   cumulative  99.45 %
+    12  lambda = 0.000724005   PVE =   0.14 %   cumulative  99.59 %
+    13  lambda = 0.000551071   PVE =   0.11 %   cumulative  99.70 %
+    14  lambda = 0.000404081   PVE =   0.08 %   cumulative  99.78 %
+    15  lambda = 0.000318127   PVE =   0.06 %   cumulative  99.84 %
+    16  lambda = 0.000265606   PVE =   0.05 %   cumulative  99.90 %
+    17  lambda = 0.000199053   PVE =   0.04 %   cumulative  99.94 %
+    18  lambda = 0.000172262   PVE =   0.03 %   cumulative  99.97 %
+    19  lambda = 0.000150525   PVE =   0.03 %   cumulative 100.00 %
+    20  lambda < 1e-12 lambda_1 (0)   PVE =   0.00 %   cumulative 100.00 %
+  last eigenvalue: lambda_20 < 1e-12 lambda_1, zero up to round-off (the 20 centred angles of a frame sum to 0, so the data lie in a 19-dimensional subspace): PASS; v_20 = (1, ..., 1) / sqrt(20) up to sign, max |v_20 - 1/sqrt(20)| < 1e-10: PASS
+  check against sklearn.decomposition.PCA: |PVE difference| < 1e-10, |eigenvalue difference| <= 1e-9 lambda_1 (sklearn's rescaled by (n - 1)/(n - 0)), |loading difference| up to sign < 1e-6: PASS (sklearn signs flipped on 11 of 20 components)
+  sign check     : PCA of the rows in reverse order: max |loading difference| < 1e-10 over the 20 components and the same signs: PASS
+  tail loadings  : v_1..v_3 at j = 20: +0.6914, +0.3873, +0.4513
+
+  --- bouts (fish/src/analysis.py, README definitions) ---
+  195 bouts (52.6 % of the analysis frames), 154 clean (no step > 7 ms, no missing frame); 25 clean bouts of at least 400 ms, ranked by the ring metric (CV of sqrt(z_1^2 + z_2^2) after the first 100 ms):
+    rank  start frame  end frame  start (s)  duration (ms)  beats  beats (ring part)  ring CV  mean radius (rad)
+       1       134226     134361    538.913          540.2   11.1                9.0   0.3317              0.637
+       2       134631     134751    540.533          483.7    9.6                7.9   0.3354              0.871
+       3       106489     106627    427.286          553.9    9.6                8.2   0.3369              0.485
+       4       131274     131395    527.104          483.7    9.6                7.5   0.3585              0.632
+       5       131513     131622    528.075          420.1    8.7                7.1   0.3859              0.936
+       6       127546     127646    512.188          400.2    5.8                6.1   0.3894              0.999
+       7       134000     134191    538.025          747.6   14.6               12.5   0.3920              0.472
+       8       126077     126186    506.313          435.3    8.2                6.4   0.3997              0.350
+       9       116810     116912    468.577          408.3    7.9                6.1   0.4009              0.835
+      10       113073     113173    453.627          401.9    7.9                5.6   0.4127              1.039
+      11       126443     126583    507.804          532.4   10.0                7.8   0.4169              0.339
+      12       127709     127870    512.840          646.1   13.5               11.6   0.4234              0.880
+      13       119883     119988    480.916          419.2    8.6                6.5   0.4374              0.332
+      14       109505     109613    439.352          432.3    7.9                6.0   0.4463              1.105
+      15       120018     120125    481.456          427.3    8.5                6.4   0.4670              0.369
+      16       123624     123744    496.081          492.7    8.8                6.9   0.4716              0.503
+      17       121935     122067    489.124          528.1    9.7                7.7   0.4740              0.417
+      18       116368     116479    466.810          443.5    9.0                7.1   0.4819              0.586
+      19       128831     128990    517.331          635.5   11.7                9.6   0.4884              0.429
+      20       120500     120661    483.383          644.3    9.1                8.9   0.4999              0.662
+      21       105068     105204    421.601          544.0   10.9                9.5   0.5645              1.327
+      22       112056     112165    449.558          453.8    8.5                6.6   0.5799              0.482
+      23       122379     122518    490.901          556.0    9.0                7.1   0.5877              0.641
+      24       117023     117165    469.429          569.1    7.4                5.3   0.7771              0.896
+      25       106654     106789    427.946          540.4   10.6                8.6   0.8199              0.936
+  chosen bout    : frames 134631-134751 (set in the Config); beats = revolutions of the PC1-PC2 trajectory about the origin
+
+  --- choices ---
+  decomposition : frame 134720 (t = 540.8889 s); scores z_1..z_3 = +0.969, -0.520, -0.240 rad = +1.71, -1.59, -1.35 sqrt(lambda_k); rule: |z_k| / sqrt(lambda_k), k = 1..3, closest to their 0.9 quantiles over the ring part of the bout (2.12, 2.00, 1.32)
+    q = 1: max point error 0.147 mm (point 13), RMS 0.079 mm
+    q = 2: max point error 0.084 mm (point 8), RMS 0.046 mm
+    q = 3: max point error 0.041 mm (point 3), RMS 0.017 mm
+  posture frame : frame 134720 (t = 540.8889 s); scores z_1..z_3 = +0.969, -0.520, -0.240 rad = +1.71, -1.59, -1.35 sqrt(lambda_k); rule: |z_k| / sqrt(lambda_k), k = 1..3, closest to their 0.9 quantiles over the ring part of the bout (2.12, 2.00, 1.32)
+    q = 1: max point error 0.147 mm (point 13), RMS 0.079 mm
+    q = 2: max point error 0.084 mm (point 8), RMS 0.046 mm
+    q = 3: max point error 0.041 mm (point 3), RMS 0.017 mm
+  the decomposition frame is not the extreme bend: its |z_1| is 0.97 rad, the largest |z_1| of the window 6.09 rad (frame 111893)
+  amplitude a    : 1.2756 rad (unit loadings), the same for the three modes: largest tail-tip displacement of mean +- a v_k = 0.25 x body length = 1.217 mm; for comparison 2 sqrt(lambda_k) = 1.131, 0.656, 0.356 rad
+
+  --- residual, q = 3 (RMS over the 21 points, mm; the reconstruction drawn in the recorded frame's body frame, fish/src/analysis.py paired_shapes) ---
+    all frames: n = 29883, median 0.0152, 99th percentile 0.0688, max 2.2548
+    rest      : n = 14160, median 0.0129, 99th percentile 0.0507, max 2.2548
+    bouts     : n = 15723, median 0.0173, 99th percentile 0.0821, max 0.2521
+    largest: frame 119005 2.25, frame 119004 0.53, frame 118990 0.46, frame 118994 0.40, frame 119023 0.29, frame 119236 0.27, frame 130955 0.25, frame 119029 0.25
+  jitter of the tail tip: median |displacement| of point 20 between consecutive analysis frames (both without missing points, step <= 7 ms), mm. Measured with the shapes drawn from the centred angles without any rotation (head at the origin, the frame's mean direction along +X): in the recorded frame's body frame both curves share the rotation by the recorded first segment, whose noise moves the tail tip of both by the same amount and hides any difference (ratio 1.00 there too).
+    all  : recorded 0.0256, q = 3 reconstruction 0.0254 (ratio 0.99; 29656 pairs)
+    rest : recorded 0.0077, q = 3 reconstruction 0.0075 (ratio 0.97; 13862 pairs)
+    bouts: recorded 0.0560, q = 3 reconstruction 0.0560 (ratio 1.00; 15794 pairs)
+    reading: the q = 3 reconstruction does not reduce the frame-to-frame jitter of the tail tip.
+  why: the jitter decomposed along the components. For consecutive clean frames, the change of the centred angles, d theta, is split into its parts along v_1, v_2, v_3 and the rest (the residual, components 4-20). Three shares per part (columns v_1, v_2, v_3, residual): of the summed squared change of all 20 angles; of the summed squared change of the last-segment angle theta_20 (the parts add up exactly, cross terms aside); and of the summed squared tail-tip displacement when that part alone is applied to the earlier frame (exact, through the midline with the earlier frame's segment length, as a share of the tail-tip motion driven by the whole angle change; the changes are too large between frames, up to about 1 rad on the last segments, for a linear approximation, so these parts do not add up to 100 %). The rest of the recorded motion comes from the change of body length (segment length) between the frames, which no angle component carries:
+    all  : all angles  55.7,  18.4,   9.5,  16.4 %; theta_20  55.7,   5.8,   4.0,   1.4 %; tail tip  72.9,   9.6,   7.9,   8.0 % of the angle-driven motion; the change of body length between the frames carries 55.6 % of the recorded tail-tip motion
+    rest : all angles  23.9,   6.7,  12.0,  57.4 %; theta_20  60.6,   5.3,  12.9,   5.5 %; tail tip  26.3,   3.0,  16.9,  33.5 % of the angle-driven motion; the change of body length between the frames carries 62.7 % of the recorded tail-tip motion
+    bouts: all angles  59.0,  19.6,   9.2,  12.2 %; theta_20  55.5,   5.8,   3.7,   1.2 %; tail tip  83.2,  11.1,   5.9,   2.3 % of the angle-driven motion; the change of body length between the frames carries 52.9 % of the recorded tail-tip motion
+    Reading: more than half of the recorded frame-to-frame motion of the tail tip comes from the change of the tracked body length between frames (median 0.019 mm, 0.38 % of the body length), a motion along the body that is not in the angles at all, so no number of components removes it (both curves are drawn with the frame's own segment length). Of the motion driven by the angles, most lies along v_1, the tail flick (about three quarters overall, more in bouts): tracking noise at the tail tip moves the last segments, which is the shape of v_1, so a projection onto the first 3 components keeps it. Only the residual part is removed: about a third of the angle-driven motion at rest, a few per cent in bouts, hence the ratios close to 1 above.
+
+  --- glitch scan (table: L11_fish_pca_glitches.csv) ---
+  29487 frames scanned; 85 events (178 flagged frames): fold-back 46, kink 34, point jump 28, length 2
+  kinks by joint (between segments j and j + 1): j = 2: 1, j = 15: 1, j = 18: 1, j = 19: 77
+  events in bouts: 84 of 85; with a missing frame within 10 frames: 2
+  detection at the 99th percentile of the q = 3 residual (0.069 mm; an event is detected when its worst frame is above it): 62 of 85 events (73 %); tail-tip flips 59 of 81, other 3 of 4. Frames outside the events above the threshold: 179 of 29700 (0.60 %). Median residual over the events 0.099 mm (all frames 0.0152 mm)
+  robustness: PCA without the 353 frames of the events (+- 1 frame): PVE 1-5 = 64.74, 21.61, 5.30, 3.58, 1.62 %; |cos| between the loadings v_1..v_3 with and without them: 0.9982, 0.9943, 0.9480
+  477.3-478.5 s (the stretch flagged in B_report): 2 events of the scan, 69 frames with a residual above the 99th percentile, 19 missing frames
+    frames 119005-119005 (t = 477.403 s): kink, kink 1.93 rad at joint 2 (frames around: 0.82), point jump 0.00 mm (point -1), length deviation 0.011, q = 3 RMS 2.255 mm, missing within 10 frames 0
+    frames 119191-119191 (t = 478.147 s): fold-back+point jump, kink 2.59 rad at joint 19 (frames around: 1.43), point jump 0.47 mm (point 20), length deviation 0.057, q = 3 RMS 0.116 mm, missing within 10 frames 0
+    frames above the 99th percentile: 118979 (0.10), 118980 (0.11), 118981 (0.11), 118982 (0.07), 118983 (0.08), 118984 (0.08), 118985 (0.11), 118986 (0.11), 118987 (0.09), 118988 (0.10), 118989 (0.10), 118990 (0.46), 118991 (0.16), 118992 (0.15), 118993 (0.16), 118994 (0.40), 118995 (0.11), 118996 (0.11), 118997 (0.11), 118998 (0.11), 118999 (0.10), 119000 (0.11), 119001 (0.11), 119002 (0.10), 119003 (0.11), 119004 (0.53), 119005 (2.25), 119006 (0.22), 119007 (0.21), 119008 (0.21), 119009 (0.11), 119010 (0.11), 119011 (0.11), 119012 (0.12), 119013 (0.11), 119014 (0.21), 119015 (0.21), 119016 (0.23), 119017 (0.23), 119018 (0.22), 119019 (0.22), 119020 (0.22), 119021 (0.22), 119022 (0.24), 119023 (0.29), 119024 (0.23), 119025 (0.23), 119026 (0.22), 119027 (0.20), 119028 (0.20), 119029 (0.25), 119030 (0.20), 119031 (0.18), 119032 (0.10), 119033 (0.09), 119034 (0.09), 119035 (0.09), 119036 (0.10), 119037 (0.10), 119038 (0.11), 119039 (0.12), 119040 (0.16), 119043 (0.07), 119048 (0.09), 119191 (0.12), 119192 (0.09), 119236 (0.27), 119237 (0.14), 119242 (0.14)
+  glitch figure  : frame 119005 (t = 477.4034 s); scores z_1..z_3 = +1.916, -2.873, +4.666 rad = +3.39, -8.76, +26.25 sqrt(lambda_k); the single-frame event with the largest q = 3 residual, no missing frame and no gap within 10 frames
+    kink: kink 1.93 rad at joint 2 (frames around: max 0.82), length deviation 0.011; q = 3 tail-tip error 3.113 mm, RMS 2.255 mm
+    frame 119003: max point error 0.237 mm, scores / sqrt(lambda) +0.6, -0.4, +1.9
+    frame 119004: max point error 0.657 mm, scores / sqrt(lambda) +0.3, -0.9, +3.7
+    frame 119005: max point error 3.113 mm, scores / sqrt(lambda) +3.4, -8.8, +26.3
+    frame 119006: max point error 0.341 mm, scores / sqrt(lambda) +0.6, -0.4, +3.6
+    frame 119007: max point error 0.331 mm, scores / sqrt(lambda) +0.6, -0.4, +3.6

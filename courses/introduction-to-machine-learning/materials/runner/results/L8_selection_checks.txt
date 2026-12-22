@@ -1,0 +1,43 @@
+=== L8 checks of the CV and model-selection helpers (common/fitting.py, runner/src/selection.py) ===
+  random_seed    : 29102026; data from the distance-only runner model, noise sd 0.2 min/km, generated in memory
+  overall        : PASS
+
+1. knn_regress_all_k vs knn_regress, n = 100, 500 evaluation points, k = 1, 2, 3, 4, 5, 7, 10, 15, 20, 30, 50, 75, 100: PASS
+   max |difference|: 1 feature < 1e-12, 2 features < 1e-12
+   k = 101 > n refused: True (k must be between 1 and n_train = 100, got 101.)
+
+2. kfold_indices is a partition of range(n): PASS
+   n =  100, K =  10      : fold sizes 10..10, union = range(n) without repeats: PASS
+   n =  100, K =   5      : fold sizes 20..20, union = range(n) without repeats: PASS
+   n =   97, K =  10      : fold sizes 9..10, union = range(n) without repeats: PASS
+   n =   30, K =  30 (LOO): fold sizes 1..1, union = range(n) without repeats: PASS
+   n = 2000, K =  10      : fold sizes 200..200, union = range(n) without repeats: PASS
+
+3. cv_fold_mse for OLS on distance vs a hand-coded loop (normal equations), n = 100, K = 10: PASS
+   max |difference| over folds: < 1e-10 (lstsq and the normal equations round differently)
+
+4. oracle_mse on a toy example (f = [4.0, 4.2, 4.5, 5.0, 5.6], constant prediction c = 4.6, sigma = 0.2): PASS
+   oracle_mse = 0.378000; sigma^2 + (c - mean f)^2 + var f (ddof = 0) = 0.378000
+   two prediction rows at once: [0.378, 0.05] (second: f + 0.1, expected sigma^2 + 0.01 = 0.050000)
+   Monte Carlo, 200000 fresh noisy responses: 0.377822 (se 0.000239)
+
+5. one_se_choice on hand-made examples (candidates OLS d, OLS log d, k-NN k = 30, 10, 3; complexity ranks 0, 0, 1, 2, 3): PASS
+   a k-NN within one SE of the best: CV [0.06, 0.05, 0.047, 0.045, 0.049], SE [0.004, 0.004, 0.003, 0.003, 0.003] -> index 2 (expected 2): PASS
+   OLS tie: both within one SE, lower CV wins: CV [0.043, 0.042, 0.044, 0.041, 0.045], SE [0.003, 0.003, 0.003, 0.003, 0.003] -> index 1 (expected 1): PASS
+   nothing within one SE: the minimum itself: CV [0.09, 0.08, 0.07, 0.05, 0.06], SE [0.005, 0.005, 0.005, 0.005, 0.005] -> index 3 (expected 3): PASS
+
+6. leave-one-out CV of OLS on distance vs PRESS, n = 100: PASS
+   LOO CV = 0.0655092524, PRESS / n = mean (e_i / (1 - h_ii))^2 = 0.0655092524
+   max |difference| per point: < 1e-10
+
+7. draw_dataset (n_dev = 100, n_test = 100) and the k grid: PASS
+   sizes right: True; dev + test = one sample of 200: True; same seed, same dataset: True
+   k grid for n_dev = 100, K = 10 (smallest training fold 90): 1, 2, 3, 4, 5, 7, 10, 15, 20, 30, 50, 75
+   candidates (14, rows of candidates_predict_all: 14): OLS d [rank 0], OLS log d [rank 0], k-NN k=1 [rank 12], k-NN k=2 [rank 11], k-NN k=3 [rank 10], k-NN k=4 [rank 9], k-NN k=5 [rank 8], k-NN k=7 [rank 7], k-NN k=10 [rank 6], k-NN k=15 [rank 5], k-NN k=20 [rank 4], k-NN k=30 [rank 3], k-NN k=50 [rank 2], k-NN k=75 [rank 1]
+
+8. predict_candidates (showcase specs) vs the matching rows of candidates_predict_all, n = 100, 500 evaluation points: PASS
+   specs ols_distance, knn1, knn5, ols_log_distance = rows [0, 2, 3, 1] of candidate_list((1, 5)); max |difference| 0.0e+00 (exact equality required)
+
+9. CV with specs vs CV with the old candidate list (same folds, n_dev = 100, K = 10): PASS
+   cross_validate(SHOWCASE_FOUR) = cv_fold_mse over candidates_predict_all(ks = (1, 5)), columns [0, 2, 3, 1], fold by fold, and its mean and SE: True
+   run_protocol with the specs vs with the k grid: the same CV, oracle errors, winner (OLS log d) and test errors: True

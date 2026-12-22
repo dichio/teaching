@@ -1,0 +1,13 @@
+lecture,title,slides
+1,Introduction,L01_Introduction.pdf
+2,Statistical Learning,L02_Statistical_Learning.pdf
+3,"Regression, Part I",L03_Regression_I.pdf
+4,"Regression, Part II",L04_Regression_II.pdf
+5,Classification,L05_Classification.pdf
+6,Local Methods,L06_Local_Methods.pdf
+7,"Generalisation, Part I",L07_Generalisation_I.pdf
+8,"Generalisation, Part II",L08_Generalisation_II.pdf
+9,Structured Flexibility,L09_Structured_Flexibility.pdf
+10,Principal Components,L10_Principal_Components.pdf
+11,Clustering,L11_Clustering.pdf
+12,Wrap-Up,L12_Wrap_Up.pdf

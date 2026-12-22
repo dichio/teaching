@@ -1,0 +1,42 @@
+=== L7 curse of dimensionality: geometry (ESL 2.5) ===
+  figures        : L7_curse_side_length, L7_curse_nearest_distance, L7_curse_boundary
+  random_seed    : 22102026 (Monte Carlo check only; the figures are analytic)
+  k              : no k-NN fit in this script (in Lecture 6 k is never tuned)
+  figure         : PDF, 12 x 8 cm canvas, plot area 9.5 x 6 cm at fixed margins {'left': 2.1, 'right': 0.4, 'bottom': 1.6, 'top': 0.4}
+
+--- A: radius e_p(r) = r^(1/p) of the centred ball holding a fraction r of uniform points in the unit p-ball ---
+  p =  1: e_p(0.01) = 0.0100, e_p(0.1) = 0.1000
+  p =  2: e_p(0.01) = 0.1000, e_p(0.1) = 0.3162
+  p =  3: e_p(0.01) = 0.2154, e_p(0.1) = 0.4642
+  p = 10: e_p(0.01) = 0.6310, e_p(0.1) = 0.7943
+  ESL: e_10(0.01) = 0.63, e_10(0.1) = 0.80 (ESL Fig. 2.6: the same formula, for the side of a sub-cube of the unit cube)
+  Monte Carlo (200000 uniform points in the ball per cell): share within e_p(r) of the centre
+    p =  1, r = 0.1  : analytic 0.1000, Monte Carlo 0.0985
+    p =  2, r = 0.1  : analytic 0.1000, Monte Carlo 0.0994
+    p = 10, r = 0.01 : analytic 0.0100, Monte Carlo 0.0101
+    p = 10, r = 0.1  : analytic 0.1000, Monte Carlo 0.1001
+
+--- B: median distance to the nearest of n uniform points in the unit p-ball, d(p, n) = (1 - 0.5^(1/n))^(1/p) (ESL 2.24) ---
+  n =    100: d(1) = 0.0069, d(2) = 0.0831, d(10) = 0.6080, d(20) = 0.7798; first p with d > 0.5: 8
+  n =   1000: d(1) = 0.0007, d(2) = 0.0263, d(10) = 0.4831, d(20) = 0.6951; first p with d > 0.5: 11
+  n =  10000: d(1) = 0.0001, d(2) = 0.0083, d(10) = 0.3838, d(20) = 0.6195; first p with d > 0.5: 14
+  ESL: d(10, 500) = 0.52 (here 0.5178)
+  Monte Carlo (2000 replications per cell): median smallest distance
+    p =  1, n =   100: analytic 0.0069, Monte Carlo 0.0065
+    p =  2, n =   100: analytic 0.0831, Monte Carlo 0.0829
+    p = 10, n =   500: analytic 0.5178, Monte Carlo 0.5167
+    p = 10, n =  1000: analytic 0.4831, Monte Carlo 0.4779
+    p = 20, n =  1000: analytic 0.6951, Monte Carlo 0.6951
+
+--- C: fraction of uniform points of the unit p-ball within eps of its surface, 1 - (1 - eps)^p ---
+  eps = 0.01 : p = 1 0.0100, p = 10 0.0956, p = 20 0.1821
+  eps = 0.05 : p = 1 0.0500, p = 10 0.4013, p = 20 0.6415
+  eps = 0.1  : p = 1 0.1000, p = 10 0.6513, p = 20 0.8784
+  Monte Carlo (200000 uniform points in the ball per cell): share within eps of the surface
+    p =  2, eps = 0.05 : analytic 0.0975, Monte Carlo 0.0983
+    p = 10, eps = 0.05 : analytic 0.4013, Monte Carlo 0.4009
+    p = 20, eps = 0.05 : analytic 0.6415, Monte Carlo 0.6407
+    p = 10, eps = 0.1  : analytic 0.6513, Monte Carlo 0.6521
+
+  RNG: one generator per Monte Carlo cell, rng_for(random_seed, STREAM_EXTRA = 3, panel, cell) with panel 0/1/2 for A/B/C; uniform ball points by uniform_ball() (Gaussian directions, then radii)
+  figure warnings: none

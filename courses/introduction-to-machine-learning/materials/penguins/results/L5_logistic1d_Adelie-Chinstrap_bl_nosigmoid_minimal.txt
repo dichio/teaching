@@ -1,0 +1,30 @@
+=== L5 logistic regression on one feature: Adelie vs. Chinstrap ===
+  classes        : Adelie (coded 0), Chinstrap (coded 1, the positive class)
+  feature        : x = bill_length_mm
+  train_fraction : 1
+  random_seed    : 24092026 (jitter; no split)
+  n train / test : 219 / 0
+  drawn          : points (jitter +-0, marker 100 pt^2, alpha 0.75)
+  y tick labels  : numbers
+  minimal        : on (no axis labels, no legend)
+  figure         : PDF, 17 x 9.3 cm canvas, plot area 15.3 x 8 cm
+  note           : the vertical jitter is for display only; the fits use the 0/1 target.
+  --- counts and shares (all the data; empirical priors) ---
+    Adelie    :  151  (0.6895)
+    Chinstrap :   68  (0.3105)
+  --- logistic regression (unpenalised maximum likelihood, training data) ---
+  log-odds of Chinstrap = beta_0 + beta_1 x, x in mm:
+    beta_0 = -46.187
+    beta_1 = 1.0475 per mm
+  boundary x* = -beta_0 / beta_1 = 44.092 mm (P(Chinstrap | x) = 0.5; Chinstrap predicted above it)
+  odds ratio per mm exp(beta_1) = 2.8506 (the odds of Chinstrap are multiplied by this for every extra mm of bill length)
+  Chinstrap linearly separable from Adelie (training data): no
+  fit warnings: none
+  --- errors (rule: Chinstrap if P(Chinstrap | x) >= 0.5) ---
+  train (n = 219): error rate 0.0502   [baseline, always Adelie: 0.3105]
+    confusion matrix (rows = true, columns = predicted):
+                      Adelie  Chinstrap
+           Adelie        146          5
+        Chinstrap          6         62
+  test: no test set (train_fraction = 1.0)
+  figure warnings: none

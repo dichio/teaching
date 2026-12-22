@@ -1,0 +1,31 @@
+======================================================================
+L9_feature_map: the feature map, a toy classification (Lecture 9, slide 10)
+======================================================================
+  data           : n = 120 inputs uniform on [-1, 1]^2; class 1: 49, class 0: 71
+  label model    : P(Y = 1 | x) = sigma(12 (phi_1 + phi_2 - 0.45))
+  random_seed    : 19112026; one generator default_rng([19112026, 9, 3]): the inputs, then the uniforms of the labels
+  random stream [19112026, 9, 3] against the other Lecture 9 streams ([19112026, 9] age data, [19112026, 9, 1] its folds, [19112026, 9, 2] the sex folds, [19112026, 9, 2, 1..11] the basis checks): PASS (no coincidence)
+  basis          : phi_j(x) = exp(-||x - mu_j||^2 / (2 s^2)), mu_1 = (-0.45, -0.15), mu_2 = (0.3, 0.35), s = 0.35
+  contour        : phi_j = 0.5 is the circle of radius s sqrt(2 ln(1 / 0.5)) = 0.4121 around mu_j (s sqrt(2 ln 2) = 0.4121); both circles lie inside the input square
+  fit            : logistic regression on (phi_1, phi_2), intercept, lambda = 0: beta_0 = -6.4881, beta_1 = 14.6082, beta_2 = 13.4316; converged: yes
+  training error : 0.0750
+  boundary       : 1 piece(s) of {x : eta(x) = 0} in the input square, closed curve of 2393 points, x_1 in [-0.90, 0.72], x_2 in [-0.60, 0.77]; in the feature space it is the straight line beta_0 + beta_1 phi_1 + beta_2 phi_2 = 0
+  image of the input square (801 x 801 grid): phi_1 from 0.0000 to 1.0000, phi_2 from 0.0000 to 1.0000; it does not reach (1, 1): nearest image point (0.436, 0.436) at distance 0.797 (from the input (-0.075, 0.100)), largest phi_1 + phi_2 = 1.042; (1, 1) would need x = mu_1 and x = mu_2 at once
+
+----------------------------------------------------------------------
+Examples (layer examples): where the map sends three input points
+----------------------------------------------------------------------
+  example  input x_1  input x_2    phi_1    phi_2      eta  side of the boundary
+        A     -0.450     -0.150   1.0000   0.0363    8.607  class 1 (eta > 0)
+        B     -0.075      0.100   0.4364   0.4364    5.750  class 1 (eta > 0)
+        C      1.000     -1.000   0.0000   0.0001   -6.487  class 0 (eta < 0)
+  A = mu_1, B = the midpoint of the two centres, C = the corner of the input square (1.0, -1.0)
+
+----------------------------------------------------------------------
+Figures
+----------------------------------------------------------------------
+  1 PDF(s), plot area 5 x 5 cm, margins {'left': 2.0, 'right': 0.3, 'bottom': 1.8, 'top': 0.3}:
+    L9_feature_map-feature-boundary.pdf
+  overlay check (one axes rectangle and the same limits per panel):
+  feature: 1 PDF(s), one axes rectangle and the same limits: PASS; axes (x0, y0, w, h) cm, xlim, ylim, scales = ((2.0, 1.8, 5.0, 5.0), (-0.05, 1.05), (-0.05, 1.05), 'linear', 'linear')
+  clipping warnings: none

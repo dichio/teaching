@@ -1,0 +1,127 @@
+L1_trees_probability: the rules of probability on the Paris tree inventory (Lecture 1)
+
+======================================================================
+STEP 0 -- DATA EXPLORATION
+======================================================================
+Data file: les-arbres.json, sha256 3fc83cb77d463dfe3b1b1024efc1a2e2614f4587e0c61c59641ee5c4350e79e1 (the version used for the slides)
+Number of records: 220022
+Columns: ['idbase', 'typeemplacement', 'domanialite', 'arrondissement', 'complementadresse', 'adresse', 'idemplacement', 'libellefrancais', 'genre', 'espece', 'varieteoucultivar', 'circonferenceencm', 'hauteurenm', 'stadedeveloppement', 'remarquable', 'geo_point_2d']
+
+'circonferenceencm' (trunk circumference, cm) summary:
+count    220022.000000
+mean         83.885634
+std          63.099521
+min           0.000000
+25%          35.000000
+50%          75.000000
+75%         120.000000
+max        1198.000000
+
+'domanialite' value counts:
+domanialite
+Alignement      110287
+Jardin           56583
+CIMETIERE        31982
+DASCO             8529
+PERIPHERIQUE      6013
+DJS               4891
+DFPE              1589
+DAC                119
+DASES               28
+NaN                  1
+
+Missing values:
+circonferenceencm    0
+domanialite          1
+
+----------------------------------------------------------------------
+SANITY CHECK -- artificial-balance screen for candidate Y variables
+----------------------------------------------------------------------
+  domanialite: top-2 categories ['Alignement', 'Jardin'], split 0.661 / 0.339 (looks naturally occurring)
+  genre: top-2 categories ['Platanus', 'Aesculus'], split 0.632 / 0.368 (looks naturally occurring)
+
+======================================================================
+STEP 0b -- CLEANING
+======================================================================
+Dropped 1 rows with missing circonferenceencm or domanialite
+Dropped 16943 rows with circonferenceencm outside [1, 600] cm (zeros/unmeasured trees and extreme outliers)
+Dropped 41954 rows outside the top-2 'domanialite' categories ['Alignement', 'Jardin'] (cemeteries, schools, sports facilities, etc.)
+Remaining: n = 161124 rows (73.2% of original)
+
+======================================================================
+STEP 1 -- CIRCUMFERENCE DISCRETIZED INTO 10 BRACKETS (fixed_width)
+======================================================================
+Bracket boundaries (cm): ['0-60', '60-120', '120-180', '180-240', '240-300', '300-360', '360-420', '420-480', '480-540', '540-600']
+
+Joint distribution P(X = circumference bracket, Y = location):
+         street (Alignement)  park (Jardin)
+0-60                  0.2330         0.1310
+60-120                0.2883         0.1092
+120-180               0.1159         0.0489
+180-240               0.0361         0.0180
+240-300               0.0073         0.0064
+300-360               0.0013         0.0026
+360-420               0.0003         0.0009
+420-480               0.0001         0.0003
+480-540               0.0000         0.0002
+540-600               0.0000         0.0001
+
+Marginal P(Y = location), via the sum rule over circumference brackets:
+  P(street (Alignement)) = 0.6824
+  P(park (Jardin)) = 0.3176
+
+Marginal P(X = circumference bracket), via the sum rule over location:
+  P(0-60) = 0.3639
+  P(60-120) = 0.3975
+  P(120-180) = 0.1648
+  P(180-240) = 0.0542
+  P(240-300) = 0.0137
+  P(300-360) = 0.0040
+  P(360-420) = 0.0012
+  P(420-480) = 0.0005
+  P(480-540) = 0.0002
+  P(540-600) = 0.0001
+
+Conditional circumference stats -- street (Alignement): mean=90.3 cm, median=80.0 cm
+Conditional circumference stats -- park (Jardin): mean=89.4 cm, median=75.0 cm
+
+======================================================================
+STEP 3 -- BAYES' THEOREM WORKED EXAMPLE
+======================================================================
+Chosen category: park (Jardin); among the brackets with at least 2.00% of the trees, the one giving the largest |posterior - prior| shift is conditioned on.
+  Excluded (too little mass for a meaningful worked example):
+    bracket    240-300 cm: share = 1.3679%
+    bracket    300-360 cm: share = 0.3991%
+    bracket    360-420 cm: share = 0.1185%
+    bracket    420-480 cm: share = 0.0459%
+    bracket    480-540 cm: share = 0.0186%
+    bracket    540-600 cm: share = 0.0099%
+  Eligible:
+    bracket       0-60 cm: share = 36.3950%, posterior = 0.3599, shift = +0.0423
+    bracket     60-120 cm: share = 39.7508%, posterior = 0.2746, shift = -0.0429 <-- chosen
+    bracket    120-180 cm: share = 16.4768%, posterior = 0.2966, shift = -0.0210
+    bracket    180-240 cm: share = 5.4176%, posterior = 0.3330, shift = +0.0155
+
+----------------------------------------------------------------------
+BAYES' THEOREM -- WORKED EXAMPLE
+----------------------------------------------------------------------
+  Prior      P(park (Jardin))                   = 0.3176
+  Likelihood P(60-120 cm | park (Jardin))     = 0.3438
+  Evidence   P(60-120 cm)                   = 0.3975
+----------------------------------------------------------------------
+  Posterior  P(park (Jardin) | 60-120 cm)     = 0.2746
+
+  P(Y|X) = P(X|Y) * P(Y) / P(X)
+  0.2746 = 0.3438 * 0.3176 / 0.3975
+
+======================================================================
+STEP 4 -- INDEPENDENCE CHECK
+======================================================================
+Max |P(X,Y) - P(X)P(Y)| across cells: 0.0171
+(large deviations indicate circumference and location are not independent)
+
+======================================================================
+SUMMARY
+======================================================================
+Figures written to results/ (150 dpi raster parts): L1_trees_joint_and_marginals.pdf, L1_trees_marginal_location.pdf, L1_trees_marginal_circumference.pdf, L1_trees_conditionals.pdf
+Figure warnings: none

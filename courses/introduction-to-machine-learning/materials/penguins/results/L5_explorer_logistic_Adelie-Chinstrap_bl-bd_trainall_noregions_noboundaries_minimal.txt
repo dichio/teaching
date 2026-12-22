@@ -1,0 +1,29 @@
+=== L5 classifier explorer: logistic regression ===
+  classes        : Adelie (k = 0), Chinstrap (k = 1)
+  features       : x_1 = bill_length_mm, x_2 = bill_depth_mm
+  method         : logistic
+  priors         : does not apply (logistic regression)
+  threshold      : none (largest posterior)
+  train_fraction : 1
+  random_seed    : 24092026  (not used: no split)
+  n train / test : 219 / 0
+  minimal        : on (no axis labels, no legend)
+  drawn          : training penguins (points)
+  note           : map_mode = 'confidence' has no effect without show_regions
+  note           : show_posterior_curves has no effect at p = 2
+  note           : show_overlay has no effect for logistic regression (no class densities)
+  figure         : PDF, 13.6 x 11.25 cm canvas, plot area 10 x 10 cm
+  --- fitted parameters ---
+  covariance normalisation: none: no covariance is estimated (the features are standardized with standard deviations divided by n before the fit, which does not change the unpenalised model)
+  priors: do not apply to logistic regression (it models the posterior directly; the class proportions enter through the fit)
+  log-odds of Chinstrap vs. Adelie = beta_0 + sum_j beta_j x_j:
+    intercept -24.196; bill_length_mm 2.203, bill_depth_mm -3.9777
+  Chinstrap linearly separable from the rest (training data): no
+  fit warnings: none
+  --- errors ---
+  train (n = 219): error rate 0.0274   [baseline, always Adelie: 0.3105]
+    confusion matrix (rows = true, columns = predicted):
+                      Adelie  Chinstrap
+           Adelie        148          3
+        Chinstrap          3         65
+  test: no test set (train_fraction = 1.0)

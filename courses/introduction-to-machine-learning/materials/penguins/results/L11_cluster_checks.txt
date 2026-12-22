@@ -1,0 +1,29 @@
+=== L11 checks of the clustering code (penguins/src/clustering.py, cluster_figures.py, hierarchy.py) ===
+  data           : penguins_raw.csv, cleaned (load_penguins), n = 342 (0 more dropped); bill length and flipper length, standardised with 1/n (p = 2); the three species pooled
+  K-means        : K = 3, 100 starts, seeds [5122026, K, s]
+  overall        : PASS
+
+  1. ISL 12.17 = 12.18 (sum_k W(C_k) from the pairs = 2 sum_k sum_(i in C_k) ||x_i - xbar_k||^2), relative 1e-12: PASS
+     random (step 1 of start 0): W from the pairs = 2 WCSS, W = 1362.15: PASS
+     best: W from the pairs = 2 WCSS, W = 315.63: PASS
+  2. K = 1: W = 2 n p = 2 * 342 * 2 = 1368 for standardised data (each feature of variance 1, divisor n), relative 1e-12: PASS
+  3. J(C, xbar) never increases (every half-step of the 100 starts of K = 3, relative 1e-12) and every run converges: PASS (0 increases, 0 unconverged runs)
+  4. best of 100 starts = sklearn KMeans(n_clusters=3, n_init=100, random_state=5122026): same partition up to relabelling, WCSS within a relative 1e-9: PASS
+  5. the numbers of slides 27 and 29: PASS
+     best W = 315.63: PASS
+     96 of 100 starts reach it: PASS
+     the other 4 reach local optima with W = 412.12 and 412.19: PASS
+     cluster sizes 151, 64, 127: PASS
+     start 0 changes 210, 37, 2, 0 penguins at its steps 2(b): PASS
+  6. cluster numbering: the best partition under all 6 permutations of its labels is renumbered to the same labels: PASS; C_1..C_3 by increasing centroid flipper length: PASS
+  7. complete linkage, all 342 penguins (fcluster maxclust, numbered by centroid): PASS
+     K = 2: sizes [151, 191] (slides 35, 36: [151, 191]): PASS
+     K = 3: sizes [151, 57, 134] (slides 35, 36: [151, 57, 134]): PASS
+     K windows (a cut strictly inside gives K clusters; checked at the midpoint and 1e-9 inside each end):
+       K = 2: 3.9664 .. 6.1110 (width 2.1446): PASS
+       K = 3: 3.7878 .. 3.9664 (width 0.1786): PASS
+       K = 4: 2.7645 .. 3.7878 (width 1.0233): PASS
+       K = 5: 2.6650 .. 2.7645 (width 0.0995): PASS
+  8. complete linkage by brute force = scipy (groups, heights within 1e-12): PASS
+     the 9 penguins of the steps build (draw t = 4): all 8 fusions: PASS
+     the 40-penguin subsample: all 39 fusions: PASS

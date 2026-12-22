@@ -1,0 +1,53 @@
+=== L8 what holding out data costs: test error against the held-out fraction (slide 12) ===
+  data           : distance-only runner model, pace = 4 d^0.1 + N(0, 0.2^2) min/km, generated in memory (runner/src/selection.py); nothing written to runner/data/
+  pool           : n_pool = 200: draw_dataset(n_dev = 100, n_test = 100) from default_rng([29102026, 0, 0]) (the same 200 runners, in the same order, as the L8 showcase dataset), development then test part concatenated; drawn once
+  splits         : 200 per held-out fraction; split s of fraction index j: one permutation of range(200) from default_rng([29102026, j, s]), first n_test indices D_test, the rest D
+  method         : k-NN on distance, k = 5 (fixed, not tuned), uniform weights, Euclidean (common.fitting.knn_regress_all_k)
+  test error     : MSE on D_test of the fit on D; per-split SE = sd of the n_test squared errors (ddof = 1) / sqrt(n_test)
+  training error : MSE on D, each point counted as its own neighbour
+  random_seed    : 29102026
+  figure         : PDF, 12 x 8 cm canvas, fixed margins {'left': 2.1, 'right': 0.4, 'bottom': 1.6, 'top': 0.4}
+
+--- test error over splits, per held-out fraction ---
+  held out n_train n_test    mean  median      sd     p10     p90   train  mean SE  sd/SE   fpc
+       10%     180     20  0.0532  0.0513  0.0167  0.0335  0.0749  0.0356   0.0158   1.06  0.95
+       20%     160     40  0.0526  0.0526  0.0104  0.0396  0.0660  0.0356   0.0112   0.93  0.89
+       30%     140     60  0.0530  0.0532  0.0077  0.0435  0.0628  0.0357   0.0092   0.84  0.84
+       40%     120     80  0.0528  0.0526  0.0064  0.0447  0.0614  0.0354   0.0079   0.81  0.77
+       50%     100    100  0.0536  0.0537  0.0059  0.0464  0.0606  0.0352   0.0072   0.81  0.71
+       60%      80    120  0.0527  0.0526  0.0046  0.0477  0.0580  0.0353   0.0065   0.70  0.63
+       70%      60    140  0.0522  0.0518  0.0047  0.0471  0.0581  0.0354   0.0060   0.78  0.55
+       80%      40    160  0.0551  0.0543  0.0060  0.0485  0.0631  0.0355   0.0061   0.97  0.45
+       90%      20    180  0.0742  0.0690  0.0219  0.0561  0.0977  0.0441   0.0082   2.67  0.32
+  train = mean training error; mean SE = mean over splits of s / sqrt(n_test); sd/SE = sd of the test error
+  across splits over the mean per-split SE; fpc = sqrt(1 - n_test / n_pool), the finite-pool factor.
+  The per-split SE counts the test noise as if D_test were drawn from an infinite population; a ratio
+  above 1 is extra spread from D changing from split to split.
+  NOTE (perhaps unexpected): the ratio is BELOW 1 at 20%, 30%, 40%, 50%, 60%, 70%, 80% held out. Here the spread across splits is smaller than the test noise alone would give, because every D_test is drawn without replacement from the same 200 points (sd shrinks by about fpc), and this outweighs the extra spread from D. So in this setting the ratio does not isolate the contribution of D. Ratio above 1.5 (D clearly dominates): 90% (n_train = 20).
+
+--- what the figure shows ---
+  median test error: lowest at 10% held out (0.0513); 0.0513 at 10%, 0.0690 at 90% (1.35 x the lowest)
+  the median rises at every step from 70% to 90% held out (steps: +0.0025, +0.0148)
+  before that (10% to 70%) the median stays within 0.0513 to 0.0537: a range of 0.0024, against a mean per-split SE of 0.0060 or more there, i.e. flat within the noise. With k = 5 the fit barely worsens until D is small.
+  band (10th-90th percentile) widest at 90% (0.0416), narrowest at 60% (0.0103); widths: 10% 0.0414, 20% 0.0263, 30% 0.0193, 40% 0.0167, 50% 0.0143, 60% 0.0103, 70% 0.0110, 80% 0.0146, 90% 0.0416
+
+--- one finite pool ---
+  All splits come from ONE pool of 200 observations: the splits overlap, and D_test is drawn without replacement from those 200 points. At large held-out fractions D_test covers most of the pool, so the test sets of different splits share most of their points and the spread across splits understates the spread one would see across independent datasets.
+
+--- checks ---
+  [PASS] D and D_test disjoint, together the whole pool (every split)
+  [PASS] sizes n_train and n_test (every split)
+  [PASS] test error uses D_test only (responses of D_test scrambled before fitting: same test error; first 5 splits of each fraction)
+  [PASS] knn_regress_all_k(ks=[k]) equals knn_regress (every split, on D_test and on D) (max |difference| = 0.0e+00)
+  [PASS] two runs with the same seed give identical numbers (pool and every split)
+  seed overlap: split (j, s) = (0, 0) (held-out fraction 0.1) uses default_rng([29102026, 0, 0]), the pool's own generator, so its permutation is built from the same random stream as the pool's distances. One split of 1800; its test error 0.0549 sits at the 60% quantile of its fraction's 200 splits. A seed with an extra word (e.g. [seed, 5, j, s]) would avoid the overlap; the seeds of the slide figure are kept.
+
+--- figure y range ---
+  y axis 0.03 to 0.1 (config y_min = 0.03, y_max = 0.1; None = automatic)
+  reference line (show_reference): median test error at 50% held out = 0.0537
+  split dots outside the range (not drawn): 33 of 1800 (12 below, 21 above)
+     10%: 9 below, 4 above (range of the splits 0.0184 to 0.1056)
+     20%: 3 below, 0 above (range of the splits 0.0266 to 0.0791)
+     90%: 0 below, 17 above (range of the splits 0.0467 to 0.2201)
+
+  figure warnings: none

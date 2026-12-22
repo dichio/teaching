@@ -1,0 +1,13 @@
+=== spline (λ=0.01) fit ===
+  lambda        : 0.01
+  train MSE     : 0.0012
+  train RMSE    : 0.0341
+  test MSE      : 0.1298
+  test RMSE     : 0.3603
+
+=== spline (λ=75) fit ===
+  lambda        : 75
+  train MSE     : 0.0369
+  train RMSE    : 0.1920
+  test MSE      : 0.0427
+  test RMSE     : 0.2066

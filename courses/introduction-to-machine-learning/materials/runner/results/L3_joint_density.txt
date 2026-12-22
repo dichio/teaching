@@ -1,0 +1,20 @@
+L3_joint_density: the exact joint density p(d, y) of distance and pace (Lecture 3)
+
+=== normalization ===
+  int p_d(d) dd     : 1.0000000000  (assert |. - 1| < 1e-9: OK)
+  int p(d, y) dd dy : 1.0000000000  (assert |. - 1| < 1e-4: OK)
+
+=== colour scale ===
+  colormap          : cm.lajolla
+  vmin, vmax        : 0, 0.048651
+  xlim (km)         : (1, 42)
+  ylim (min/km)     : (3.3000, 6.5128)  = (3:18, 6:31)
+
+=== dimension check: L3_joint_density ===
+  figure size (cm) : (12.000000, 8.000000) vs L4_runner_ols (12.000000, 8.000000)  -> OK
+  axes box (fig)   : (0.153929, 0.159279, 0.801621, 0.765186) vs L4_runner_ols (0.153929, 0.159279, 0.801621, 0.765186)  -> OK
+
+=== colorbar ===
+  orientation       : vertical
+  bar length (cm)   : 6.1215  (main axes box height)
+  figure size (cm)  : 0.4000 x 6.1215

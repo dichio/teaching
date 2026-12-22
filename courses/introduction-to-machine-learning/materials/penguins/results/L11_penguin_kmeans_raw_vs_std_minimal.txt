@@ -1,0 +1,31 @@
+=== L11 penguin K-means: L11_penguin_kmeans_raw_vs_std_minimal ===
+  data           : penguins_raw.csv, cleaned (load_penguins), three species pooled; n = 342 (0 more dropped for a missing bill or flipper length); Adelie 151, Chinstrap 68, Gentoo 123 (species not used to fit)
+  features       : x = bill length (mm), y = flipper length (mm), as L10 points; means 43.9219, 200.9152 mm; sd (divisor n) 5.4516, 14.0411 mm (variances 29.72, 197.15 mm^2)
+  standardised   : (x_ij - xbar_j) / sd_j, sd with 1/n; drawn on -3..3, equal aspect
+  raw (left)     : K-means K = 3 on the raw features (mm), best of 100 starts (seeds [5122026, 3, s, 1]); WCSS 14083.3599 mm^2; 5 distinct partition(s)
+  xbar_1 (dark blue, #2166AC): standardised (-1.0079, -0.9916) = (38.43, 186.99) mm
+  xbar_2 (red, #B2182B): standardised (+0.3729, -0.2980) = (45.95, 196.73) mm
+  xbar_3 (gold, #E6AB02): standardised (+0.6687, +1.1373) = (47.57, 216.88) mm
+  sklearn        : KMeans(n_clusters=3, n_init=100, random_state=5122026): WCSS 14083.359879, ours 14083.359879, relative difference < 1e-9: PASS; same partition up to relabelling: PASS
+  standardised (right): the partition of the other figures, centroids mapped back to mm
+  xbar_1 (dark blue, #2166AC): standardised (-0.9582, -0.8085) = (38.70, 189.56) mm
+  xbar_2 (red, #B2182B): standardised (+0.9381, -0.3701) = (49.04, 195.72) mm
+  xbar_3 (gold, #E6AB02): standardised (+0.6666, +1.1478) = (47.56, 217.03) mm
+  agreement      : the two partitions put 302 of 342 penguins in the cluster with the same number (numbering by centroid, see the docstring)
+  species x cluster, raw (mm):
+    | species | C_1 | C_2 | C_3 | total |
+    |---|---|---|---|---|
+    | Adelie | 111 | 38 | 2 | 151 |
+    | Chinstrap | 9 | 54 | 5 | 68 |
+    | Gentoo | 0 | 1 | 122 | 123 |
+    | total | 120 | 93 | 129 | 342 |
+  species x cluster, standardised:
+    | species | C_1 | C_2 | C_3 | total |
+    |---|---|---|---|---|
+    | Adelie | 146 | 4 | 1 | 151 |
+    | Chinstrap | 5 | 59 | 4 | 68 |
+    | Gentoo | 0 | 1 | 122 | 123 |
+    | total | 151 | 64 | 127 | 342 |
+  colours        : clusters C_1..C_3 dark blue #2166AC, red #B2182B, gold #E6AB02; points without a cluster dark grey #555555; centroids squares with a black edge
+  figure         : PDF, minimal
+  figure warnings: none

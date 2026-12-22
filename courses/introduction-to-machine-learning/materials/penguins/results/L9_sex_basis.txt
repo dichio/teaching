@@ -1,0 +1,90 @@
+======================================================================
+L9_sex_basis: basis functions for the sex of a penguin (Lecture 9, slides 17-20)
+======================================================================
+  data           : penguins_raw.csv via load_sex_data(): the three species, rows with a missing sex or feature dropped, n = 333; features x_1 = bill_length_mm, x_2 = body_mass_g; male = 1; the species is not an input
+     species  female   male  total
+      Adelie      73     73    146
+   Chinstrap      34     34     68
+      Gentoo      58     61    119
+         all     165    168    333
+  random_seed    : 19112026; folds kfold_indices(333, 5, default_rng([19112026, 9, 2])), plain (not stratified), sizes [67, 67, 67, 66, 66]
+  share of males per fold: 0.507, 0.507, 0.552, 0.470, 0.485 (all: 0.505)
+  random stream of the folds [19112026, 9, 2] against the other Lecture 9 streams (runner_age.csv, folds of the age data, L9_check_basis check 1, L9_check_basis check 2, L9_check_basis check 3, L9_check_basis check 4, L9_check_basis check 5, L9_check_basis check 6, L9_check_basis check 7, L9_check_basis check 8): PASS (no coincidence)
+  fits           : logistic regression, intercept, NO penalty (lambda = 0), lbfgs, max_iter 20000; inputs standardised (training statistics), polynomial columns standardised too
+  loss           : mean cross-entropy (CE, drawn); error rate (reported); CV = mean over the 5 folds, SE = sd / sqrt(5)
+
+----------------------------------------------------------------------
+1. Polynomial bases, d = 1..10
+----------------------------------------------------------------------
+  maps (role: degree): baseline: d = 1, rigid: d = 2, chosen: d = 3 (the CV choice), flexible: d = 6
+           model    M  train err  train CE      CV CE       SE   CV err      SE  max |beta|  converged (all data; fold fits not converged)
+           d = 1    2     0.3754    0.5876     0.5927   0.0223   0.3783  0.0247      0.8163  yes (0 of 5)  <- one-SE choice
+           d = 2    5     0.3273    0.5619     0.5767   0.0264   0.3155  0.0408       1.268  yes (0 of 5)
+           d = 3    9     0.1922    0.3943     0.5126   0.0936   0.1954  0.0305       6.364  yes (0 of 5)  <- minimum CV CE
+           d = 4   14     0.1411    0.3190     0.5785   0.1491   0.1622  0.0147       7.949  yes (0 of 5)
+           d = 5   20     0.1291    0.2958     0.5164   0.1403   0.1652  0.0196       52.09  yes (0 of 5)
+           d = 6   27     0.1291    0.2900     1.1231   0.4798   0.1742  0.0155         107  yes (0 of 5)
+           d = 7   35     0.1171    0.2725    36.9361  35.7896   0.1831  0.0051       540.8  NO (5 of 5)
+           d = 8   44     0.1111    0.2508    47.9426  45.3975   0.1920  0.0124        1404  NO (5 of 5)
+           d = 9   54     0.1051    0.2384    59.9106  57.8897   0.1832  0.0109        2818  NO (5 of 5)
+          d = 10   65     0.1081    0.2343    79.0622  77.0481   0.1742  0.0092        3128  NO (5 of 5)
+  minimum CV CE: d = 3 (0.5126, SE 0.0936); one-SE threshold 0.6062, within it d = 1, 2, 3, 4, 5; one-SE choice d = 1; minimum CV error rate at d = 4 (0.1622)
+  CV-curve figure: d = 1..6 drawn (cv_plot_max_degree = 6; d = 7..10 fitted and reported only); CE axis 0 to 1.6: every drawn CV value inside, no triangle; SE bar(s) reaching above the axis (cut at its top edge): d = 6 (top 1.6029)
+           d = 1: classes separable by this basis (a linear program on the 2 columns): no; map regions: male: 1 region(s), 0 without any penguin; female: 1 region(s), 0 without any penguin
+           d = 2: classes separable by this basis (a linear program on the 5 columns): no; map regions: male: 1 region(s), 0 without any penguin; female: 1 region(s), 0 without any penguin
+           d = 3: classes separable by this basis (a linear program on the 9 columns): no; map regions: male: 1 region(s), 0 without any penguin; female: 2 region(s), 0 without any penguin
+           d = 4: classes separable by this basis (a linear program on the 14 columns): no; map regions: male: 1 region(s), 0 without any penguin; female: 2 region(s), 0 without any penguin
+           d = 5: classes separable by this basis (a linear program on the 20 columns): no; map regions: male: 2 region(s), 0 without any penguin; female: 3 region(s), 1 without any penguin (0.7 % of the plot area)
+           d = 6: classes separable by this basis (a linear program on the 27 columns): no; map regions: male: 2 region(s), 1 without any penguin (0.3 % of the plot area); female: 3 region(s), 1 without any penguin (3.1 % of the plot area)
+           d = 7: classes separable by this basis (a linear program on the 35 columns): no; map regions: male: 1 region(s), 0 without any penguin; female: 2 region(s), 0 without any penguin
+           d = 8: classes separable by this basis (a linear program on the 44 columns): no; map regions: male: 2 region(s), 0 without any penguin; female: 1 region(s), 0 without any penguin
+           d = 9: classes separable by this basis (a linear program on the 54 columns): no; map regions: male: 3 region(s), 1 without any penguin (0.0 % of the plot area); female: 2 region(s), 0 without any penguin
+          d = 10: classes separable by this basis (a linear program on the 65 columns): no; map regions: male: 3 region(s), 1 without any penguin (1.9 % of the plot area); female: 2 region(s), 0 without any penguin
+
+----------------------------------------------------------------------
+2. Gaussian bases, m x m centres
+----------------------------------------------------------------------
+  m = 3: M = 9 centres; spacing 2.518 (x_1) and 2.239 (x_2) standardised units, width s = their mean 2.378
+  m = 6: M = 36 centres; spacing 1.007 (x_1) and 0.896 (x_2) standardised units, width s = their mean 0.951
+  m = 12: M = 144 centres; spacing 0.458 (x_1) and 0.407 (x_2) standardised units, width s = their mean 0.432
+           model    M  train err  train CE      CV CE       SE   CV err      SE  max |beta|  converged (all data; fold fits not converged)
+           m = 3    9     0.1682    0.3787     0.4639   0.0430   0.1863  0.0126       203.1  yes (0 of 5)  <- minimum CV CE  <- one-SE choice
+           m = 6   36     0.1321    0.2835     0.6234   0.1536   0.1682  0.0072       873.3  NO (5 of 5)
+          m = 12  144     0.0571    0.1302    20.0862   9.3135   0.2042  0.0110        3198  NO (5 of 5)
+           m = 3: classes separable by this basis (a linear program on the 9 columns): no; map regions: male: 1 region(s), 0 without any penguin; female: 2 region(s), 1 without any penguin (0.9 % of the plot area)
+           m = 6: classes separable by this basis (a linear program on the 36 columns): no; map regions: male: 1 region(s), 0 without any penguin; female: 3 region(s), 1 without any penguin (1.9 % of the plot area)
+          m = 12: classes separable by this basis (a linear program on the 144 columns): YES (the maximum-likelihood coefficients do not exist); map regions: male: 2 region(s), 0 without any penguin; female: 4 region(s), 0 without any penguin
+  maps (roles from CV among the mapped grids): m = 3: chosen (CV CE 0.4639), m = 6: flexible (CV CE 0.6234); m = 12 on no default figure (it separates the sexes)
+
+----------------------------------------------------------------------
+3. Mask and log-odds maps (the coastline)
+----------------------------------------------------------------------
+  mask: map points farther than 0.8 (standardised units, all penguins) from every penguin, white at opacity 0.85, no boundary there: 17.5 % of the map
+  polynomial, degree 1: eta over the unmasked map from -2.48 to 3.39; 0.0 % of the unmasked map beyond +- 6 (clipped; over the whole map 0.0 %)
+  polynomial, degree 2: eta over the unmasked map from -3.46 to 7.76; 1.4 % of the unmasked map beyond +- 6 (clipped; over the whole map 9.4 %)
+  Gaussian, 3 x 3 centres: eta over the unmasked map from -66.2 to 13.9; 33.4 % of the unmasked map beyond +- 6 (clipped; over the whole map 37.9 %)
+
+----------------------------------------------------------------------
+4. Figures
+----------------------------------------------------------------------
+  5 PDF(s) (minimal):
+    L9_sex_data-sex_minimal.pdf
+    L9_sex_logodds-poly1-mask_minimal.pdf
+    L9_sex_logodds-poly2-mask_minimal.pdf
+    L9_sex_poly-d3-proba-boundary-mask_minimal.pdf
+    L9_sex_poly-d6-proba-boundary-mask_minimal.pdf
+  overlay check (one axes rectangle and the same limits per family):
+  map: 5 PDF(s), one axes rectangle and the same limits: PASS; axes (x0, y0, w, h) cm, xlim, ylim, scales = ((2.3, 1.6, 10.0, 10.0), (30.725, 60.975), (2520.0, 6480.0), 'linear', 'linear')
+  clipping warnings: none
+
+----------------------------------------------------------------------
+5. To look at
+----------------------------------------------------------------------
+  - polynomials: some unpenalised fits did not converge (see the table); kept, not penalised
+  - Gaussians: some unpenalised fits did not converge (see the table); kept, not penalised
+  - polynomials, d = 5: 1 map region(s) without any penguin (islands)
+  - polynomials, d = 6: 2 map region(s) without any penguin (islands)
+  - polynomials, d = 9: 1 map region(s) without any penguin (islands)
+  - polynomials, d = 10: 1 map region(s) without any penguin (islands)
+  - Gaussians, m = 3: 1 map region(s) without any penguin (islands)
+  - Gaussians, m = 6: 1 map region(s) without any penguin (islands)

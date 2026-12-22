@@ -1,0 +1,38 @@
+=== L7 three datasets, three least-squares lines (L7 slides 10-15) ===
+  model          : pace = 4 d^0.1 + N(0, 0.2^2) min/km, distance from the generator's mixture over 1-42 km
+  n_points       : 12 per dataset
+  D              : training split of runner/data/runner_pace.csv (read only; preset runner_pace, seed 24092026; sha256 1b5ee7d69c0e1d87...)
+  D'             : generated in memory, default_rng([29102026, 1])
+  D''            : generated in memory, default_rng([29102026, 2])
+  (X_star, Y_star): default_rng([29102026, 888888]), one row of the same model; drawn in panel D
+  random_seed    : 29102026; nothing written to runner/data/
+  fit            : least squares of pace on distance, f_hat_D(d) = b0 + b1 d (common/fitting.py ols_fit)
+  axes           : as in the L2 runner scatter (autoscale of D, frozen): distance -0.15-29.23 km, pace 3.854-5.734 min/km, the same in every panel; f drawn for d > 0 within the generator's range
+  figures        : PDF; single panels 12 x 8 cm, margins {'left': 2.1, 'right': 0.4, 'bottom': 1.6, 'top': 0.4}; three-panel figure with the same plot area per panel, 0.5 cm apart
+  layers         : show_truth=True, show_fit=True, show_new_point=False, show_titles=False, minimal=True
+
+--- least-squares lines ---
+  dataset    intercept       slope    slope  train MSE
+              (min/km) (min/km/km) (s/km^2)           
+  D             4.4857     0.04087    2.452    0.05446
+  Dprime        4.2252     0.08412    5.047    0.03201
+  Dsecond       4.3828     0.04893    2.936    0.06539
+
+--- the new pair: X_star = 7.005 km, Y_star = 4.8998 min/km (4:54), f(X_star) = 4.8596 ---
+  dataset   f_hat_D(X_star)   (Y_star - f_hat_D(X_star))^2
+  D                  4.7720                        0.01633
+  Dprime             4.8145                        0.00728
+  Dsecond            4.7255                        0.03037
+
+--- oracle error (ORACLE VIEW: uses the true f, which is unknown in practice): sigma^2 + mean (f_hat_D - f)^2 on a uniform grid of 800 distances over 1-42 km (not the distance distribution of the data) ---
+  D           0.07033   (sigma^2 = 0.0400)
+  Dprime      0.93511   (sigma^2 = 0.0400)
+  Dsecond     0.10868   (sigma^2 = 0.0400)
+
+--- checks ---
+  [PASS] every dataset has n_points = 12 rows: D 12, Dprime 12, Dsecond 12
+  [PASS] the lines differ: largest gap on the grid 1.004 min/km (60 s/km, D vs Dprime, at 29.2 km, over the plotted range); every pair's largest gap exceeds 0.1 min/km: D-Dprime 1.004, D-Dsecond 0.133, Dprime-Dsecond 0.871
+  [PASS] the new pair is not a row of any dataset (nearest distance in any dataset: 0.096 km away)
+  [CHECK] every point inside the axis limits: outside (not drawn): Dsecond (36.6 km, 5.99); Dsecond (35.6 km, 6.12); Dsecond (31.8 km, 5.94). All points span distance 1.2-36.6 km, pace 3.94-6.12 min/km (Config.axis_limits sets other limits)
+
+  figure warnings: none

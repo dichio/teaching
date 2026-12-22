@@ -1,0 +1,279 @@
+======================================================================
+L9_age_basis: basis functions on the runner age data (Lecture 9, slides 11-16 and 22)
+======================================================================
+  data           : runner_age.csv, n = 150 runners; columns read: age_years, pace_min_per_km
+  no oracle      : the true-pace column is not read (usecols); PASS
+  age            : 12.64 to 79.41 years; pace 3.447 to 8.812 min/km
+  random_seed    : 19112026; folds kfold_indices(150, 5, default_rng([19112026, 9, 1])), sizes [30, 30, 30, 30, 30], the same for every model and knob value
+  random streams against those of the L7 / L8 runner scripts (seed 29102026) and each other: PASS
+  runner_age.csv (make_runner_age.py): 1 stream(s), [19112026, 9]: no coincidence
+  folds of the age data: 1 stream(s), [19112026, 9, 1]: no coincidence
+  axes           : age 10 to 82 years, pace 3 to 10 min/km (fixed; fits clipped there)
+  runners outside the axes: 0
+  standardise_basis: True (polynomial columns); minimal: True
+
+----------------------------------------------------------------------
+1. Step function on equally spaced intervals: training error and 5-fold CV against n_intervals
+----------------------------------------------------------------------
+  knob: n_intervals, the number of equally spaced intervals (= cut points + 1); the cut points are np.linspace(age_min, age_max, n_intervals + 1)[1:-1],
+  age_min and age_max those of the data the model is fitted on (inside CV: the training fold); the first and the last interval are open-ended, so every validation age has a level;
+  n_intervals = 1 is the overall mean. Empty interval (possible in a training fold): the cut point at its left edge is removed (the first interval: its right
+  edge), so it merges with its left (first: right) neighbour, repeated until none is empty; counted as 'merged' below (cut points removed).
+  training error and 5-fold CV against n_intervals (merged: in the fit on all the data, then in the training folds 1..5):
+       value   train MSE        CV MSE            SE  merged        in folds
+           1      0.8892      0.897006      0.181234       0   0  0  0  0  0
+           2      0.7375      0.773694      0.138871       0   0  0  0  0  0
+           3      0.5421      0.581003     0.0442248       0   0  0  0  0  0
+           4      0.4691      0.505072     0.0582235       0   0  0  0  0  0
+           5      0.4126      0.462223     0.0392991       0   0  0  0  0  0
+           6      0.3559       0.40061      0.049693       0   0  0  0  0  0
+           7      0.3616      0.396288     0.0471951       0   0  0  0  0  0
+           8      0.3476      0.404064       0.05902       0   0  0  0  0  0
+           9      0.3268      0.378701     0.0403423       0   0  0  0  0  0
+          10      0.3284      0.386211     0.0486272       0   0  0  0  0  0
+          11      0.3177      0.391411     0.0513906       0   0  0  0  0  0
+          12      0.2817      0.347947     0.0615907       0   0  0  0  0  0  <- one-SE choice
+          13      0.2838        0.3623     0.0617772       0   0  0  0  0  0
+          14      0.2727      0.349031     0.0549793       0   0  0  0  0  0
+          15      0.2581       0.33467     0.0419601       0   0  0  0  0  0  <- minimum CV
+          16      0.2755      0.361527     0.0557873       0   0  0  0  0  0
+          17      0.2626        0.3471     0.0413795       0   0  0  0  0  0
+          18      0.2479      0.341474     0.0416633       0   0  0  0  0  0
+          19      0.2564      0.348695     0.0507499       0   0  0  0  0  0
+          20      0.2629      0.366301      0.048356       0   0  0  0  0  0
+          21      0.2556      0.362692     0.0292719       0   0  1  0  0  0
+          22      0.2617      0.404694     0.0628643       0   1  0  0  0  0
+          23      0.2697      0.391322     0.0618278       0   1  0  0  0  0
+          24      0.2528      0.395926     0.0433107       0   1  0  1  0  0
+          25      0.2512      0.389251     0.0613093       0   1  1  1  0  0
+          26      0.2574      0.423269     0.0632665       0   1  2  0  0  0
+          27      0.2310       0.36726     0.0386286       1   1  3  1  1  1
+          28      0.2237      0.359787     0.0353161       0   0  2  1  0  0
+          29      0.2406      0.382621     0.0485876       0   0  0  0  0  0
+          30      0.2205      0.371158     0.0340311       0   1  0  2  0  0
+  minimum CV: n_intervals = 15 (CV MSE 0.3347, SE 0.0420; RMSE 0.579 min/km)
+  one-SE rule: threshold 0.3766; within one SE: n_intervals = 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 27, 28, 30; the choice (the fewest intervals) is n_intervals = 12 (CV MSE 0.3479)
+  MSE axis 0 to 0.9 (fixed): every CV value is inside
+  fits drawn (role: n_intervals): rigid: 3, chosen: 15, flexible: 25; the one-SE choice, not drawn: 12
+
+  n_intervals = 3 (role: rigid): cut points (years): 34.90, 57.15; 0 interval(s) merged in the full fit, 3 intervals left
+        interval  runners  level (min/km)   M:SS  mean pace
+         < 34.90       54          5.4030   5:24     5.4030
+     34.90-57.15       62          5.1842   5:11     5.1842
+        >= 57.15       34          6.6745   6:40     6.6745
+  training MSE 0.5421; fewest runners in an interval: 34; largest |level - mean pace| 8.9e-16: PASS (each level is the mean pace of its interval)
+
+  n_intervals = 15 (role: chosen): cut points (years): 17.09, 21.54, 25.99, 30.44, 34.90, 39.35, 43.80, 48.25, 52.70, 57.15, 61.60, 66.05, 70.50, 74.95; 0 interval(s) merged in the full fit, 15 intervals left
+        interval  runners  level (min/km)   M:SS  mean pace
+         < 17.09       12          5.9879   5:59     5.9879
+     17.09-21.54        3          4.9338   4:56     4.9338
+     21.54-25.99        5          5.1634   5:10     5.1634
+     25.99-30.44       14          4.9745   4:58     4.9745
+     30.44-34.90       20          5.4823   5:29     5.4823
+     34.90-39.35       18          5.1572   5:09     5.1572
+     39.35-43.80       17          5.0917   5:06     5.0917
+     43.80-48.25       13          5.1919   5:12     5.1919
+     48.25-52.70        8          5.2868   5:17     5.2868
+     52.70-57.15        6          5.3736   5:22     5.3736
+     57.15-61.60        9          5.7590   5:46     5.7590
+     61.60-66.05        7          6.0427   6:03     6.0427
+     66.05-70.50        4          6.1904   6:11     6.1904
+     70.50-74.95        5          6.7100   6:43     6.7100
+        >= 74.95        9          8.2769   8:17     8.2769
+  training MSE 0.2581; fewest runners in an interval: 3; largest |level - mean pace| 6.2e-15: PASS (each level is the mean pace of its interval)
+
+  n_intervals = 25 (role: flexible): cut points (years): 15.31, 17.98, 20.65, 23.32, 25.99, 28.66, 31.33, 34.01, 36.68, 39.35, 42.02, 44.69, 47.36, 50.03, 52.70, 55.37, 58.04, 60.71, 63.38, 66.05, 68.72, 71.39, 74.06, 76.73; 0 interval(s) merged in the full fit, 25 intervals left
+        interval  runners  level (min/km)   M:SS  mean pace
+         < 15.31        7          6.0379   6:02     6.0379
+     15.31-17.98        6          5.6481   5:39     5.6481
+     17.98-20.65        2          5.2514   5:15     5.2514
+     20.65-23.32        2          5.0912   5:05     5.0912
+     23.32-25.99        3          5.2115   5:13     5.2115
+     25.99-28.66        6          5.0572   5:03     5.0572
+     28.66-31.33       16          5.0950   5:06     5.0950
+     31.33-34.01        9          5.6366   5:38     5.6366
+     34.01-36.68       12          5.1583   5:09     5.1583
+     36.68-39.35        9          5.2918   5:18     5.2918
+     39.35-42.02        9          5.1539   5:09     5.1539
+     42.02-44.69        9          5.0989   5:06     5.0989
+     44.69-47.36        9          5.2506   5:15     5.2506
+     47.36-50.03        9          5.2023   5:12     5.2023
+     50.03-52.70        2          4.9975   5:00     4.9975
+     52.70-55.37        4          5.5594   5:34     5.5594
+     55.37-58.04        4          5.2748   5:16     5.2748
+     58.04-60.71        5          5.8850   5:53     5.8850
+     60.71-63.38        6          5.8017   5:48     5.8017
+     63.38-66.05        3          6.2668   6:16     6.2668
+     66.05-68.72        2          5.6514   5:39     5.6514
+     68.72-71.39        2          6.7293   6:44     6.7293
+     71.39-74.06        5          6.7100   6:43     6.7100
+     74.06-76.73        2          7.6052   7:36     7.6052
+        >= 76.73        7          8.4688   8:28     8.4688
+  training MSE 0.2512; fewest runners in an interval: 2; largest |level - mean pace| 4.4e-15: PASS (each level is the mean pace of its interval)
+
+----------------------------------------------------------------------
+2. Polynomials: training error and 5-fold CV against the degree d
+----------------------------------------------------------------------
+       value   train MSE        CV MSE            SE
+           1      0.6411      0.693451     0.0791112
+           2      0.3150      0.335855     0.0368875
+           3      0.2981      0.324673     0.0409273  <- one-SE choice
+           4      0.2767      0.307801     0.0399733
+           5      0.2752      0.313199     0.0391132
+           6      0.2645      0.297928     0.0378518  <- minimum CV
+           7      0.2644      0.306918     0.0378849
+           8      0.2625      0.317929     0.0367947
+           9      0.2619      0.331406     0.0380311
+          10      0.2618      0.337561     0.0401046
+          11      0.2588      0.346056     0.0482831
+          12      0.2583      0.355698     0.0492262
+  minimum CV: d = 6 (CV MSE 0.2979, SE 0.0379; RMSE 0.546 min/km)
+  one-SE rule: threshold 0.3358; within one SE: d = 3, 4, 5, 6, 7, 8, 9; the choice (the lowest degree) is d = 3 (CV MSE 0.3247)
+  MSE axis 0 to 0.9 (fixed): every CV value is inside
+  fits drawn (role: degree): baseline: d = 1, rigid: d = 2, chosen: d = 6, flexible: d = 15
+
+  the same on the longer grid d = 1..20 (figures poly_cv_wide; the high degrees are ill-conditioned, see the condition numbers below for d <= 12):
+       value   train MSE        CV MSE            SE
+           1      0.6411      0.693451     0.0791112
+           2      0.3150      0.335855     0.0368875
+           3      0.2981      0.324673     0.0409273  <- one-SE choice
+           4      0.2767      0.307801     0.0399733
+           5      0.2752      0.313199     0.0391132
+           6      0.2645      0.297928     0.0378518  <- minimum CV
+           7      0.2644      0.306918     0.0378849
+           8      0.2625      0.317929     0.0367947
+           9      0.2619      0.331406     0.0380311
+          10      0.2618      0.337561     0.0401046
+          11      0.2588      0.346056     0.0482831
+          12      0.2583      0.355698     0.0492262
+          13      0.2583       0.36407     0.0469693
+          14      0.2582      0.376878      0.050105
+          15      0.2562      0.381899       0.04551
+          16      0.2455      0.338973     0.0396814
+          17      0.2426      0.328549     0.0384782
+          18      0.2399      0.324073     0.0385517
+          19      0.2398      0.329932     0.0367625
+          20      0.2396      0.341044     0.0388653
+  minimum CV: d = 6 (CV MSE 0.2979, SE 0.0379; RMSE 0.546 min/km)
+  one-SE rule: threshold 0.3358; within one SE: d = 3, 4, 5, 6, 7, 8, 9, 17, 18, 19; the choice (the lowest degree) is d = 3 (CV MSE 0.3247)
+  MSE axis 0 to 0.9 (fixed): every CV value is inside
+
+  condition number of the polynomial design (centred columns of z^1..z^d, z the standardised age):
+    d    standardised columns     raw columns z^j
+    1                       1                   1
+    2                   1.415               1.489
+    3                    4.66                7.02
+    4                    10.3                18.3
+    5                   31.34               65.05
+    6                   66.79               174.1
+    7                   190.7               657.4
+    8                   486.6                2048
+    9                    1290                7009
+   10                    3324           2.287e+04
+   11                    8890           7.987e+04
+   12                2.34e+04           2.649e+05
+
+  does standardise_basis change the least-squares fits? (it must not)
+    d  max |difference| at the runners (min/km)
+    1                                  8.88e-16
+    2                                  3.55e-15
+    3                                  1.78e-15
+    4                                  5.33e-15
+    5                                  3.55e-15
+    6                                  7.11e-15
+    7                                  1.07e-14
+    8                                  4.26e-14
+    9                                  7.02e-14
+   10                                  2.97e-13
+   11                                  3.88e-13
+   12                                  2.40e-12
+  largest difference 2.40e-12 min/km, tolerance 1e-06: PASS (least squares does not depend on the scale of the columns; what differs is round-off, which grows with the condition number)
+
+----------------------------------------------------------------------
+3. Gaussian basis functions (no intercept): training error and 5-fold CV against the number M
+----------------------------------------------------------------------
+  one knob, M, the number of Gaussians: centres np.linspace(12, 82, M), width s = spacing = 70 / (M - 1) years, no intercept, the raw age; the scan over M = 4..36 is always computed.
+       value   train MSE        CV MSE            SE  s = spacing
+           4      0.3757      0.406529     0.0518795       23.33
+           5      0.3062      0.337287      0.043746        17.5  <- one-SE choice
+           6      0.3215       0.37126     0.0462877          14
+           7      0.2717      0.307749     0.0383465       11.67  <- minimum CV
+           8      0.2734      0.314558     0.0424934          10
+           9      0.2671      0.308189     0.0407088        8.75
+          10      0.2681      0.330111     0.0505859       7.778
+          11      0.2675      0.335005     0.0485157           7
+          12      0.2660      0.338268     0.0485288       6.364
+          13      0.2616      0.332325     0.0481245       5.833
+          14      0.2579      0.328007     0.0463612       5.385
+          15      0.2560      0.337343     0.0478456           5
+          16      0.2548       0.34029     0.0494759       4.667
+          17      0.2547      0.353204     0.0476521       4.375
+          18      0.2520      0.363847     0.0440637       4.118
+          19      0.2520      0.382023     0.0467981       3.889
+          20      0.2529      0.397095     0.0473994       3.684
+          21      0.2494      0.395554     0.0470202         3.5
+          22      0.2474      0.393951     0.0478849       3.333
+          23      0.2492      0.405823      0.050503       3.182
+          24      0.2461      0.408407     0.0544539       3.043
+          25      0.2423      0.406293     0.0540856       2.917
+          26      0.2425       0.41814     0.0509032         2.8
+          27      0.2425      0.438054     0.0437014       2.692
+          28      0.2335      0.475973     0.0446247       2.593
+          29      0.2302      0.485569     0.0567439         2.5
+          30      0.2312      0.486023      0.053508       2.414
+          31      0.2272      0.469515     0.0443168       2.333
+          32      0.2248      0.452792     0.0389201       2.258
+          33      0.2213      0.434513     0.0329569       2.188
+          34      0.2163       0.44663     0.0228416       2.121
+          35      0.2166      0.495802     0.0583178       2.059
+          36      0.2136      0.617965     0.0874492           2
+  minimum CV: M = 7 (CV MSE 0.3077, SE 0.0383; RMSE 0.555 min/km)
+  one-SE rule: threshold 0.3461; within one SE: M = 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16; the choice (the fewest Gaussians) is M = 5 (CV MSE 0.3373)
+  MSE axis 0 to 0.9 (fixed): every CV value is inside
+  roles: chosen = the CV minimum, M = 7; flexible = M = 36 (Config value); the one-SE choice, not drawn: M = 5
+
+  set M7 (chosen): M = 7 centres evenly spaced from 12 to 82 years, spacing = s = 11.67 years, no intercept
+    training MSE 0.2717; CV MSE 0.307749 (SE 0.0383465)
+    components beta_j phi_j(x) over the data range: -5.25 to 10.7 min/km; inside the pace axis -3 to 10: NO (clipped); the fit: 5 to 8.58 min/km, inside: yes
+    |beta_j|: median 7.438, max 10.95
+    bumps with fewer than 2 runners within +- s of their centre: 0 of 7
+    fewest runners within +- s of a centre: 14, at centre(s) 82 y (beta_j = +11, |beta_j| 1.5 times the median 7.44)
+  set M36 (flexible): M = 36 centres evenly spaced from 12 to 82 years, spacing = s = 2 years, no intercept
+    training MSE 0.2136; CV MSE 0.617965 (SE 0.0874492)
+    components beta_j phi_j(x) over the data range: -8.92 to 13.2 min/km; inside the pace axis -3 to 10: NO (clipped); the fit: 4.58 to 8.66 min/km, inside: yes
+    |beta_j|: median 4.189, max 18.8
+    bumps with fewer than 2 runners within +- s of their centre: 1 of 36
+    fewest runners within +- s of a centre: 0, at centre(s) 82 y (beta_j = +18.8, |beta_j| 4.5 times the median 4.19)
+      centre  82.0 y: 0 runner(s) within +- 2 y, beta_j = +18.8
+    their |beta_j| against the median |beta_j| of all 36 bumps (4.189): 18.8 (4.5 times)
+    median |beta_j| of these bumps 18.8 against 4.171 for the others (ratio 4.51); max 18.8 against 13.16
+  set M15 (drawn as chosen): M = 15 centres evenly spaced from 12 to 82 years, spacing = s = 5 years, no intercept
+    training MSE 0.2560; CV MSE 0.337343 (SE 0.0478456)
+    components beta_j phi_j(x) over the data range: -2.83 to 7.35 min/km; inside the pace axis -3 to 10: yes; the fit: 5 to 8.64 min/km, inside: yes
+    |beta_j|: median 2.55, max 7.413
+    bumps with fewer than 2 runners within +- s of their centre: 0 of 15
+    fewest runners within +- s of a centre: 7, at centre(s) 82 y (beta_j = +6.74, |beta_j| 2.6 times the median 2.55)
+
+----------------------------------------------------------------------
+4. Figures
+----------------------------------------------------------------------
+  8 PDF(s) (minimal):
+    L9_age_data_minimal.pdf
+    L9_age_poly-d1-20_minimal.pdf
+    L9_age_poly-d6_minimal.pdf
+    L9_age_poly_cv-train-cv_minimal.pdf
+    L9_age_step-n3-points-cuts-fit_minimal.pdf
+    L9_age_step-n15-points-cuts-fit_minimal.pdf
+    L9_age_gauss_fit-M15-points-components-fit_minimal.pdf
+    L9_age_poly-d1-6-20_minimal.pdf
+  overlay check (one axes rectangle and the same limits per family):
+  pace: 6 PDF(s), one axes rectangle and the same limits: PASS; axes (x0, y0, w, h) cm, xlim, ylim, scales = ((2.1, 1.6, 9.5, 6.0), (10.0, 82.0), (3.0, 10.0), 'linear', 'linear')
+  poly_cv: 1 PDF(s), one axes rectangle and the same limits: PASS
+  gauss_fit: 1 PDF(s), one axes rectangle and the same limits: PASS; axes (x0, y0, w, h) cm, xlim, ylim, scales = ((2.1, 1.6, 9.5, 6.0), (10.0, 82.0), (-3.0, 10.0), 'linear', 'linear')
+  clipping warnings: none
+
+----------------------------------------------------------------------
+5. To look at
+----------------------------------------------------------------------
+  - Gaussians: set M7: the components or the fit leave the pace axis -3 to 10 (clipped)
+  - Gaussians: set M36: the components or the fit leave the pace axis -3 to 10 (clipped)

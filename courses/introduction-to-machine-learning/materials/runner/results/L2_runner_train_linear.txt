@@ -1,0 +1,9 @@
+=== linear fit ===
+  intercept     : 4.4857  (4:29 min/km)
+  slope         : 0.0409  (+2.45 sec/km²)
+  train MSE     : 0.0545
+  train RMSE    : 0.2334
+  train R2      : 0.6494
+  test MSE      : 0.0586
+  test RMSE     : 0.2420
+  test R2       : 0.8012

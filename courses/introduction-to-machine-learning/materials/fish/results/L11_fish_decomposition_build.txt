@@ -1,0 +1,7 @@
+======================================================================
+Lecture 11: fish decomposition GIF (L11_fish_pca.py)
+======================================================================
+  frame          : 134720 (the decomposition frame of L11_fish_pca.py)
+  L11_fish_decomposition_build.gif        : 0.06 MB, 2400 x 889 px (dpi 262.8, canvas 23.20 x 8.60 cm), durations 1.5, 1.5, 1.5, 2.5 s, loop forever, label yes
+    alignment    : fish-axes left spine column / bar zero-line row per frame q0 (206, 412), q1 (206, 412), q2 (206, 412), q3 (206, 412) (same; axes boxes and the bar-free strip / spine pixels identical)
+    bar colours  : z_1 #F1A226 (exact in the q = 3 frame), z_2 #bf5cca (exact in the q = 3 frame), z_3 #44AA99 (exact in the q = 3 frame); first frame read back 2400 x 889 px, 97.9 % pure white

@@ -1,0 +1,39 @@
+=== L10 checks of the principal component analysis (common/pca.py fit_pca) ===
+  data           : penguins_raw.csv, cleaned (load_penguins), the three species pooled, n = 342
+  overall        : PASS
+
+--- bill length and flipper length, centred: PASS ---
+  features       : x_1 = bill_length_mm, x_2 = flipper_length_mm
+  n = 342, p = 2; centred, not standardised; covariance divisor n - 0; PVE 93.03 %, 6.97 %
+  1. V orthonormal, max |V V^T - I| < 1e-12: PASS
+  2. V^T S V = diag(lambda), max |difference| <= 1e-10 lambda_1 (S from the data, not the SVD): PASS; eigenvalues decreasing: PASS
+  3. sum of the eigenvalues = trace(S), within 1e-10 trace(S): PASS
+  4. check against sklearn.decomposition.PCA: |PVE difference| < 1e-10, |eigenvalue difference| <= 1e-9 lambda_1 (sklearn's rescaled by (n - 1)/(n - 0)), |loading difference| up to sign < 1e-6: PASS (sklearn signs flipped on 0 of 2 components)
+  5. PVE sums to 1, within 1e-12: PASS
+
+--- flipper length and body mass, raw (mm, g): PASS ---
+  features       : x_1 = flipper_length_mm, x_2 = body_mass_g
+  n = 342, p = 2; centred, not standardised; covariance divisor n - 0; PVE 99.99 %, 0.01 %
+  1. V orthonormal, max |V V^T - I| < 1e-12: PASS
+  2. V^T S V = diag(lambda), max |difference| <= 1e-10 lambda_1 (S from the data, not the SVD): PASS; eigenvalues decreasing: PASS
+  3. sum of the eigenvalues = trace(S), within 1e-10 trace(S): PASS
+  4. check against sklearn.decomposition.PCA: |PVE difference| < 1e-10, |eigenvalue difference| <= 1e-9 lambda_1 (sklearn's rescaled by (n - 1)/(n - 0)), |loading difference| up to sign < 1e-6: PASS (sklearn signs flipped on 0 of 2 components)
+  5. PVE sums to 1, within 1e-12: PASS
+
+--- flipper length and body mass, standardised: PASS ---
+  features       : x_1 = flipper_length_mm, x_2 = body_mass_g
+  n = 342, p = 2; standardised; covariance divisor n - 0; PVE 93.56 %, 6.44 %
+  1. V orthonormal, max |V V^T - I| < 1e-12: PASS
+  2. V^T S V = diag(lambda), max |difference| <= 1e-10 lambda_1 (S from the data, not the SVD): PASS; eigenvalues decreasing: PASS
+  3. sum of the eigenvalues = trace(S), within 1e-10 trace(S): PASS
+  4. check against sklearn.decomposition.PCA: |PVE difference| < 1e-10, |eigenvalue difference| <= 1e-9 lambda_1 (sklearn's rescaled by (n - 1)/(n - 0)), |loading difference| up to sign < 1e-6: PASS (sklearn signs flipped on 1 of 2 components)
+  5. PVE sums to 1, within 1e-12: PASS
+
+--- the four body measurements, standardised (p = 4): PASS ---
+  features       : x_1 = bill_length_mm, x_2 = bill_depth_mm, x_3 = flipper_length_mm, x_4 = body_mass_g
+  n = 342, p = 4; standardised; covariance divisor n - 0; PVE 68.84 %, 19.31 %, 9.13 %, 2.71 %
+  1. V orthonormal, max |V V^T - I| < 1e-12: PASS
+  2. V^T S V = diag(lambda), max |difference| <= 1e-10 lambda_1 (S from the data, not the SVD): PASS; eigenvalues decreasing: PASS
+  3. sum of the eigenvalues = trace(S), within 1e-10 trace(S): PASS
+  4. check against sklearn.decomposition.PCA: |PVE difference| < 1e-10, |eigenvalue difference| <= 1e-9 lambda_1 (sklearn's rescaled by (n - 1)/(n - 0)), |loading difference| up to sign < 1e-6: PASS (sklearn signs flipped on 0 of 4 components)
+  5. PVE sums to 1, within 1e-12: PASS

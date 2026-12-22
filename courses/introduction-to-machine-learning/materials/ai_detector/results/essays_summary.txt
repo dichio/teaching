@@ -1,0 +1,10 @@
+=== Illustrative AI-text detector: generated essays (NOT a real detector) ===
+  model (src/model.py): base_rate = 0.05, sensitivity = 0.8, specificity = 0.96, score_std = 1
+  operating threshold : log-odds 1.1783, detector score x 0.7646
+  class counts fixed (round(base_rate n) AI-written); flag if detector_score >= operating threshold
+
+  --- essays.csv (n = 1000, random_seed = 20102026) ---
+    detector_score range: 0.00001348 to 0.99965627 (log-odds -11.214 to 7.975)
+    realised base rate  : 0.0500  (50 AI-written of 1000)   [model 0.05]
+    realised sensitivity: 0.8200   [model 0.8]
+    realised specificity: 0.9653   [model 0.96]

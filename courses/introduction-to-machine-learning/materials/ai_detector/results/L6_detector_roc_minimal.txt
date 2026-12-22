@@ -1,0 +1,14 @@
+=== L6 AI-text detector: ROC curve (ILLUSTRATIVE, not a real detector) ===
+  dataset             : data/essays.csv (n = 1000, 50 AI-written)
+  minimal             : on (no axis labels, no legend, no text)
+  AUC                 : 0.9792 (Mann-Whitney, on the essays)
+  --- marked thresholds (flag if x > threshold; no essay on a threshold) ---
+  τ = 1/2             : log-odds 0.0000, detector score x 0.5000
+    (FPR, TPR)        : (0.0905, 0.9400)
+    counts            : TP 47, FN 3, FP 86, TN 864
+  operating threshold : log-odds 1.1783, detector score x 0.7646
+    (FPR, TPR)        : (0.0347, 0.8200)
+    counts            : TP 41, FN 9, FP 33, TN 917
+  empirical curve     : 1001 points
+  figure              : PDF, 11.2 x 10.9 cm canvas, plot area 9.6 x 9.6 cm
+  figure warnings     : none

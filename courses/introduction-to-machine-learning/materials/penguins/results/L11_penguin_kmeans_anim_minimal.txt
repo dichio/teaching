@@ -1,0 +1,19 @@
+======================================================================
+Lecture 11: K-means animation (L11_penguin_kmeans_anim, L11_penguin_kmeans.py)
+======================================================================
+  data           : penguins_raw.csv, cleaned (load_penguins), n = 342 (0 more dropped); bill length (x) and flipper length (y), standardised (1/n)
+  settings       : K = 3, starts [0], random_seed 5122026, style smooth, show_trace False, show_voronoi False, loop True
+  timing         : 20 frames/s; hold 1 s, final hold 2.5 s, glide 0.5 s (cubic ease-in-out), ring 0.3 s
+  run, start 0   : seed [5122026, 3, 0], 4 iterations (converged True), empty clusters re-seeded 0, final MSE 0.4614; numbering of its final partition
+    data            : cluster sizes -
+    step 1          : cluster sizes [124, 106, 112]
+    1(a)            : cluster sizes [124, 106, 112], MSE 1.9915
+    1(b)            : cluster sizes [168, 29, 145], 210 penguins change cluster, MSE 1.8047
+    2(a)            : cluster sizes [168, 29, 145], MSE 0.5709
+    2(b)            : cluster sizes [153, 62, 127], 37 penguins change cluster, MSE 0.4831
+    3(a)            : cluster sizes [153, 62, 127], MSE 0.4632
+    3(b)            : cluster sizes [151, 64, 127], 2 penguins change cluster, MSE 0.4617
+    4(a)            : cluster sizes [151, 64, 127], MSE 0.4614
+    4(b) converged  : cluster sizes [151, 64, 127], 0 penguins change cluster, MSE 0.4614
+  L11_penguin_kmeans_anim_minimal.gif : 288 frames at 20 frames/s = 14.40 s (41 stored in the GIF: Pillow merges identical consecutive frames), 0.36 MB, 614 x 596 px at 150 dpi (10.4 x 10.1 cm), loops
+  L11_penguin_kmeans_anim_still_minimal.pdf: the last frame; figure warnings: none

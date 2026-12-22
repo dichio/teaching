@@ -1,0 +1,20 @@
+=== L5 idealised Bayes classifier (ILLUSTRATIVE: the Bayes rule of a fitted model, not of the true distributions) ===
+  classes        : Adelie (k = 0), Chinstrap (k = 1), Gentoo (k = 2)
+  features       : x_1 = bill_length_mm, x_2 = bill_depth_mm
+  density_model  : kde
+  kde_bandwidth  : 2
+  fitted on      : all 342 penguins of these species
+  minimal        : on (no axis labels, no legend, no illustrative label)
+  drawn          : posterior blend (sum_k P(k | x) x class colour, in linear light; strength 0.6)
+  figure         : PDF, 15.6 x 13.25 cm canvas, plot area 12 x 12 cm
+  --- fitted model ---
+  covariance normalisation: kernel covariance = factor^2 x class data covariance, the latter normalised by 1/(n_k - 1) (scipy.stats.gaussian_kde)
+  priors (class shares): Adelie 0.4415 (n = 151), Chinstrap 0.1988 (n = 68), Gentoo 0.3596 (n = 123)
+  Adelie: bandwidth factor 2.0000; kernel sd bill_length_mm 5.3268, bill_depth_mm 2.4333
+  Chinstrap: bandwidth factor 2.0000; kernel sd bill_length_mm 6.6785, bill_depth_mm 2.2708
+  Gentoo: bandwidth factor 2.0000; kernel sd bill_length_mm 6.1637, bill_depth_mm 1.9624
+  --- error rates of this rule ---
+  model Bayes error rate (1 - integral of max_k pi_k f_k): 0.2138
+    grid check, integral of sum_k pi_k f_k (should be 1): 0.999954
+  empirical error rate on the 342 penguins: 0.0526
+  baseline, always Adelie: 0.5585

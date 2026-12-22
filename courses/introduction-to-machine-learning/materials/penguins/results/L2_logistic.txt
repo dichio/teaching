@@ -1,0 +1,21 @@
+=== logistic fit ===
+  --- train ---
+  accuracy  : 0.7500
+  error rate: 0.2500
+  precision : 0.7273
+  recall    : 0.8000
+  f1        : 0.7619
+  confusion matrix (rows=true, cols=predicted):
+                  pred 0  pred 1
+          true 0       7       3
+          true 1       2       8
+  --- test ---
+  accuracy  : 0.7672
+  error rate: 0.2328
+  precision : 0.7719
+  recall    : 0.7586
+  f1        : 0.7652
+  confusion matrix (rows=true, cols=predicted):
+                  pred 0  pred 1
+          true 0      45      13
+          true 1      14      44

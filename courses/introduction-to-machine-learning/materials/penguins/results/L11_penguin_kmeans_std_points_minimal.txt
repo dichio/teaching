@@ -1,0 +1,7 @@
+=== L11 penguin K-means: L11_penguin_kmeans_std_points_minimal ===
+  data           : penguins_raw.csv, cleaned (load_penguins), three species pooled; n = 342 (0 more dropped for a missing bill or flipper length); Adelie 151, Chinstrap 68, Gentoo 123 (species not used to fit)
+  features       : x = bill length (mm), y = flipper length (mm), as L10 points; means 43.9219, 200.9152 mm; sd (divisor n) 5.4516, 14.0411 mm (variances 29.72, 197.15 mm^2)
+  standardised   : (x_ij - xbar_j) / sd_j, sd with 1/n; drawn on -3..3, equal aspect
+  colours        : clusters C_1..C_3 dark blue #2166AC, red #B2182B, gold #E6AB02; points without a cluster dark grey #555555; centroids squares with a black edge
+  figure         : PDF, minimal
+  figure warnings: none

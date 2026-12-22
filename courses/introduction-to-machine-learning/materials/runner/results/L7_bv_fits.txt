@@ -1,0 +1,38 @@
+=== L7 bias and variance on fitted curves (L7 slides 19-21) ===
+  data           : distance-only runner model, pace = 4 d^0.1 + N(0, 0.2^2) min/km, generated in memory (runner/src/selection.py); nothing written to runner/data/
+  training sets  : n_train = 50; set r from default_rng([29102026, r, 0]); R = 30 drawn (main table), R_check = 500 (same seeds, the first R are the drawn ones)
+  models         : knn_1, knn_25, ols_distance (k-NN on distance, uniform weights)
+  x0             : 5 km, 35 km
+  bias, variance : over the training sets at x0, ddof = 0: bias = mean f_hat(x0) - f(x0), variance = var f_hat(x0); MSE at x0 = mean (f_hat(x0) - f(x0))^2 (the noise sigma^2 not included)
+  random_seed    : 29102026
+  figure         : PDF, 12 x 8 cm canvas, fixed margins {'left': 2.1, 'right': 0.4, 'bottom': 1.6, 'top': 0.4}; pace axis 3.8-6.5 min/km; spread bar = +- one sd (ddof = 0) of the drawn fits at x0
+
+--- R = 30 training sets (the fits drawn) ---
+  model              x0 (km)    f(x0)  mean pred     bias   bias^2  variance  MSE at x0  MSE = b^2 + v
+  knn_1                    5   4.6985     4.6320  -0.0664  0.00441   0.04927    0.05368           PASS
+  knn_1                   35   5.7078     5.6680  -0.0398  0.00159   0.03079    0.03237           PASS
+  knn_25                   5   4.6985     4.6542  -0.0443  0.00196   0.00433    0.00629           PASS
+  knn_25                  35   5.7078     5.3546  -0.3531  0.12470   0.00446    0.12916           PASS
+  ols_distance             5   4.6985     4.6767  -0.0218  0.00047   0.00202    0.00249           PASS
+  ols_distance            35   5.7078     5.8319   0.1241  0.01540   0.00439    0.01979           PASS
+
+--- R_check = 500 training sets ---
+  model              x0 (km)    f(x0)  mean pred     bias   bias^2  variance  MSE at x0  MSE = b^2 + v
+  knn_1                    5   4.6985     4.6987   0.0003  0.00000   0.04465    0.04465           PASS
+  knn_1                   35   5.7078     5.6933  -0.0144  0.00021   0.04041    0.04061           PASS
+  knn_25                   5   4.6985     4.6611  -0.0374  0.00140   0.00411    0.00551           PASS
+  knn_25                  35   5.7078     5.3892  -0.3186  0.10148   0.00777    0.10926           PASS
+  ols_distance             5   4.6985     4.6821  -0.0164  0.00027   0.00249    0.00276           PASS
+  ols_distance            35   5.7078     5.8206   0.1128  0.01273   0.00570    0.01842           PASS
+
+  check: MSE at x0 = bias^2 + variance in every row (|difference| < 1e-12): PASS
+
+--- note for the slide discussion ---
+  In the sparse region (beyond 10 km: on average 0.6 runners per km at n_train = 50, against 3.4 per km between 1 and 10 km) the k nearest neighbours of x0 lie farther away, so the k-NN fit averages f over a wider window. What that does depends on k:
+  k-NN, x0 = 35 km (sparse) vs. 5 km (dense), over R = 500:
+    knn_1   : |bias| 0.0003 -> 0.0144 (larger), variance 0.04465 -> 0.04041 (NOT larger)
+    knn_25  : |bias| 0.0374 -> 0.3186 (larger), variance 0.00411 -> 0.00777 (larger)
+  Reading of the default settings (k = 1, 25, x0 = 5 and 35 km; recheck the lines above if they change). Large k (25): the window at 35 km reaches far back towards the dense region, where f is much lower, so the bias is large; the window's extent also changes from one training set to another, so the variance grows too.
+  Small k (1, 7): the bias is larger at 35 km but tiny at both points, and the variance is NOT larger: it stays close to sigma^2/k at both, because f is much flatter at 35 km (slope 0.094 min/km per km at 5 km, 0.016 min/km per km at 35 km), which offsets the wider window. So 'bias and variance are larger where the data are sparse' holds for the bias, and for the variance only when k is large.
+
+  figure warnings: none

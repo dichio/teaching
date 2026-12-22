@@ -1,0 +1,21 @@
+=== k-NN (k=1) fit ===
+  --- train ---
+  accuracy  : 1.0000
+  error rate: 0.0000
+  precision : 1.0000
+  recall    : 1.0000
+  f1        : 1.0000
+  confusion matrix (rows=true, cols=predicted):
+                  pred 0  pred 1
+          true 0      10       0
+          true 1       0      10
+  --- test ---
+  accuracy  : 0.8362
+  error rate: 0.1638
+  precision : 0.7746
+  recall    : 0.9483
+  f1        : 0.8527
+  confusion matrix (rows=true, cols=predicted):
+                  pred 0  pred 1
+          true 0      42      16
+          true 1       3      55

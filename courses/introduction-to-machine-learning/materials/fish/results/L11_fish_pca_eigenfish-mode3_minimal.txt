@@ -1,0 +1,6 @@
+=== L11 fish PCA: L11_fish_pca_eigenfish-mode3 ===
+  data           : n = 29883 frames, p = 20; PCA centred, not standardised; the whole analysis is in L11_fish_pca.txt
+  drawn          : mean + a v_3 only, a = 1.2756 rad; no axes, no -a, no mean
+  v_3            : -0.199 -0.253 -0.249 -0.220 -0.190 -0.110 -0.069 -0.049 +0.004 +0.080 +0.170 +0.256 +0.315 +0.316 +0.251 +0.116 -0.083 -0.256 -0.279 +0.451
+  figure         : PDF, minimal; cm per mm on shape axes: eigenshapes 1.5, one frame 2.4, glitch 1
+  figure warnings: none

@@ -1,0 +1,33 @@
+=== L10 penguin PCA: L10_penguin_pca_raw_vs_standardised ===
+  --- flipper length and body mass, standardised ---
+  data           : penguins_raw.csv, cleaned (load_penguins), three species pooled; n = 342; Adelie 151, Chinstrap 68, Gentoo 123 (species not used by the PCA)
+  features       : x_1 = flipper_length_mm (mm), x_2 = body_mass_g (g); means 200.915 mm, 4201.754 g; sd (divisor n - 0) 14.0411 mm, 800.7812 g
+  correlation    : r = 0.8712
+  PCA            : standardised
+  loadings       : v_1 = (+0.70711, +0.70711), v_2 = (+0.70711, -0.70711)  [sign: largest loading (index 0) positive; largest loading (index 0) positive]
+  PC1 angle      : 45.0000 degrees from the x_1 axis
+  eigenvalues    : 1.8712, 0.128798; total 2
+     1  lambda = 1.8712   PVE =  93.56 %   cumulative  93.56 %
+     2  lambda = 0.128798   PVE =   6.44 %   cumulative 100.00 %
+  check against sklearn.decomposition.PCA: |PVE difference| < 1e-10, |eigenvalue difference| <= 1e-9 lambda_1 (sklearn's rescaled by (n - 1)/(n - 0)), |loading difference| up to sign < 1e-6: PASS (sklearn signs flipped on 1 of 2 components)
+  arrows         : length 2 sqrt(lambda_k) = 2.7358, 0.7178 (standardised units)
+  remark         : with p = 2 standardised features the covariance matrix is the correlation matrix [[1, r], [r, 1]], whose eigenvectors are always (1, 1)/sqrt(2) and (1, -1)/sqrt(2): the PCs are at +-45 degrees whatever the data, only the eigenvalues lambda = 1 +- r change (here 1.8712 and 0.1288)
+  --- flipper length and body mass, raw units (mm and g) ---
+  data           : penguins_raw.csv, cleaned (load_penguins), three species pooled; n = 342; Adelie 151, Chinstrap 68, Gentoo 123 (species not used by the PCA)
+  features       : x_1 = flipper_length_mm (mm), x_2 = body_mass_g (g); means 200.915 mm, 4201.754 g; sd (divisor n - 0) 14.0411 mm, 800.7812 g
+  correlation    : r = 0.8712
+  PCA            : centred, not standardised
+  loadings       : v_1 = (+0.01528, +0.99988), v_2 = (+0.99988, -0.01528)  [sign: largest loading (index 1) positive; largest loading (index 0) positive]
+  PC1 angle      : 89.1248 degrees from the x_1 axis
+  eigenvalues    : 641400, 47.5044; total 641448
+     1  lambda = 641400   PVE =  99.99 %   cumulative  99.99 %
+     2  lambda = 47.5044   PVE =   0.01 %   cumulative 100.00 %
+  check against sklearn.decomposition.PCA: |PVE difference| < 1e-10, |eigenvalue difference| <= 1e-9 lambda_1 (sklearn's rescaled by (n - 1)/(n - 0)), |loading difference| up to sign < 1e-6: PASS (sklearn signs flipped on 0 of 2 components)
+  arrows         : length 2 sqrt(lambda_k) = 1601.7493, 13.7847 (mm)
+  PC1 (raw) is 0.8752 degrees from the body-mass axis
+  --- the two PC1 directions compared ---
+  in the original units (mm, g): standardised PC1 mapped back = (9.92859, 566.23784), angle to the raw PC1 0.1293 degrees (small because both are dominated by the gram axis in these units)
+  in standardised units: raw PC1 mapped = (0.00109, 0.00125), angle to the standardised PC1 3.9355 degrees
+  PVE of PC1     : raw 99.993 %, standardised 93.560 %
+  figure         : PDF, minimal; species colours off
+  figure warnings: none

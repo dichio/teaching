@@ -1,0 +1,35 @@
+=== L5 classifier explorer: logistic regression ===
+  classes        : Adelie (k = 0), Chinstrap (k = 1), Gentoo (k = 2)
+  features       : x_1 = bill_length_mm, x_2 = bill_depth_mm
+  method         : logistic
+  priors         : does not apply (logistic regression)
+  threshold      : none (largest posterior)
+  train_fraction : 1
+  random_seed    : 24092026  (not used: no split)
+  n train / test : 342 / 0
+  minimal        : on (no axis labels, no legend)
+  drawn          : training penguins (points), predicted-class regions (confidence map), decision boundaries
+  boundaries     : the decision rule of the model fitted on the training split (n = 342), drawn
+  map colours    : the posteriors P(k | x) of the model fitted on the training split (n = 342)
+  note           : show_posterior_curves has no effect at p = 2
+  note           : show_overlay has no effect for logistic regression (no class densities)
+  figure         : PDF, 13.6 x 11.25 cm canvas, plot area 10 x 10 cm
+  --- fitted parameters ---
+  covariance normalisation: none: no covariance is estimated (the features are standardized with standard deviations divided by n before the fit, which does not change the unpenalised model)
+  priors: do not apply to logistic regression (it models the posterior directly; the class proportions enter through the fit)
+  softmax: P(class k | x) proportional to exp(beta_k0 + sum_j beta_kj x_j) (coefficients defined up to a common shift):
+    Adelie intercept -0.44889; bill_length_mm -1.6317, bill_depth_mm 4.1094
+    Chinstrap intercept -24.855; bill_length_mm 0.57334, bill_depth_mm 0.13821
+    Gentoo intercept 25.304; bill_length_mm 1.0584, bill_depth_mm -4.2476
+  Adelie linearly separable from the rest (training data): no
+  Chinstrap linearly separable from the rest (training data): no
+  Gentoo linearly separable from the rest (training data): no
+  fit warnings: none
+  --- errors ---
+  train (n = 342): error rate 0.0351   [baseline, always Adelie: 0.5585]
+    confusion matrix (rows = true, columns = predicted):
+                      Adelie  Chinstrap     Gentoo
+           Adelie        148          3          0
+        Chinstrap          3         61          4
+           Gentoo          0          2        121
+  test: no test set (train_fraction = 1.0)

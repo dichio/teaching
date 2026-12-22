@@ -1,0 +1,206 @@
+=== L8 showcase, Act 1: the protocol on one dataset, our view (after slide 18) ===
+  our view       : D and, at the logged places below, D_test; no true f, no oracle, no noise level
+  data           : the distance-only runner model generated in memory (runner/src/showcase.py showcase_data); nothing written to runner/data/
+  dataset        : 200 runners, draw_dataset from default_rng([29102026, 0, 0]); D = the first n = 150, D_test = the last n_test = round(0.25 x 200) = 50
+  main folds     : K = 5, kfold_indices(150, 5, default_rng([29102026, 0, 1])), the same for every candidate; SE = sd over folds (ddof = 1) / sqrt(K)
+  candidates     : grid mode: OLS x; k-NN with k chosen by CV on the grid [1, 2, 3, 4, 5, 7, 10, 15, 20, 30, 50, 75, 100] (13 values: K_CANDIDATES with k <= 120, the smallest training fold of 5-fold CV on n = 150); k_hat = the k with the minimum CV (ties: the smaller k); the candidate chosen = the argmin of the CV over OLS x and the whole grid, with one set of folds; OLS log x joins in step 7 (k-NN has about n/k effective parameters, each OLS fit 2)
+  random_seed    : 29102026; ShowcaseSetup ShowcaseSetup(random_seed=29102026, dataset_index=0, n_runners=200, test_fraction=0.25, n_folds=5, distance_limits=(0.0, 43.0), pace_limits=(3.2, 6.6), score_limits=(0.0, 0.16))
+  figure         : PDF, 12 x 8 cm canvas, fixed margins {'left': 2.1, 'right': 0.4, 'bottom': 1.6, 'top': 0.4}; minimal (tick numbers only)
+
+--- checks ---
+  the 200 runners = the slide 12 pool (L8_split_fraction.py, 200 runners) as a set: PASS; in the same order (D = the pool's first 150): True
+  training error of k = 1 is exactly 0: PASS (np.float64(0.0))
+  the main folds partition D: PASS; every candidate uses them (one cross_validate call for OLS x, the 13 k-NN and OLS log x; the slots = its columns 0, k_hat and the last)
+  our view:
+  source scan (ast, 470 names): forbidden names used: none; names containing oracle / sigma / true: none
+  data object fields: ['distance', 'pace', 'test'] (no true pace); D_test sealed (showcase.HeldOut)
+  verdict: PASS
+  new random streams (compared by generator state with the streams of the other L7 / L8 scripts):
+  dataset: 1 stream(s), [29102026, 0, 0]; shared on purpose (the 200-runner pool of L8 slide 12 (seed 29102026, dataset 0)): the same generator as L7 training sets r < 500 (L7_train_vs_test, L7_bias_variance_*) [29102026, 0, 0]; L8_check_selection [29102026, 0, 0]; L8_validation_noise [29102026, 0, 0]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 0, 0]; L8_split_fraction (pool and splits) [29102026, 0, 0]; L8_split_fraction (pool and splits) [29102026, 0, 0]
+  main folds: 1 stream(s), [29102026, 0, 1]; shared on purpose (the fold stream of the 200-runner pool of L8 slide 12 (seed 29102026, dataset 0)): the same generator as L8_cv_knn (datasets 0-20, data and folds) [29102026, 0, 1]; L8_split_fraction (pool and splits) [29102026, 0, 1]
+  refolds: 200 stream(s), [29102026, 0, 4, 0, 8] ... [29102026, 0, 4, 199, 8]: no coincidence
+  subsets: 1200 stream(s), [29102026, 0, 5, 12, 0, 8] ... [29102026, 0, 5, 100, 199, 8]: no coincidence
+
+--- the Quest: training error and CV against 1/k (figure curve) ---
+  k shown : the selection grid up to 50: [1, 2, 3, 4, 5, 7, 10, 15, 20, 30, 50]; k_hat = 15 (star at 1/15, CV 0.0503); one-SE bound = minimum CV + its SE = 0.0558
+  marks   : filled dots at k = [1, 15, 50] on the training curve and the CV curve (dark grey, brown, oxblood: the colours of the fits figure)
+  y limits (0.0, 0.12); max(training, CV + SE, the line's points) = 0.1106: inside; per-fold maximum 0.1106
+  on the y axis: OLS x training 0.0832, CV 0.0858; OLS log x CV 0.0493
+  one-SE rule : k_hat = 15 (minimum CV 0.0503, SE 0.0055); threshold = minimum + its SE = 0.0558
+                k within one SE (CV <= threshold), whole grid: [5, 7, 10, 15, 20] (from k = 5 to k = 20); shown on the figure: [5, 7, 10, 15, 20]
+                one-SE choice (the largest of them, the simplest): k = 20 (CV 0.0517); consistent with the largest k within one SE and with k_hat inside: PASS
+  OLS on log x: CV 0.0493 against the minimum of the k-NN curve 0.0503 (k_hat = 15): below it by 0.0011; one-SE band [0.0503, 0.0558]: NOT inside the band (below its lower edge); within one SE (0.0055) of the minimum: yes
+  per-fold k_hat (the minimum of each fold alone, over the k grid): D_1: k = 7, D_2: k = 30, D_3: k = 20, D_4: k = 15, D_5: k = 7; the mean over the folds: k_hat = 15
+
+--- the line's points on the y axis (curve figures) ---
+  x = the left x limit (0.016) exactly, no offset, clip_on False, above the left spine (zorder > 2.5), data transform only; same marker sizes as the k-NN marks (circle 9 pt, diamond 8 pt), the CV diamond above the training circle, both on the same vertical line
+  L8_showcase_curve-train-linetrain-marks: 1 artist(s) on the axis: PASS
+  L8_showcase_curve-train-linetrain-marks-cv-linecv: 4 artist(s) on the axis: PASS
+  L8_showcase_curve-train-linetrain-marks-cv-folds-linecv-nose: 7 artist(s) on the axis: PASS
+  L8_showcase_curve-train-linetrain-marks-cv-linecv-onese-band-regions: 4 artist(s) on the axis: PASS
+  L8_showcase_curve-cv-linecv-logcv: 6 artist(s) on the axis: PASS
+  verdict: PASS
+
+--- the data coloured by fold (data layers show_folds_all, highlight_fold) ---
+  main fold sizes : D_1: 30, D_2: 30, D_3: 30, D_4: 30, D_5: 30 (sum 150 = n = 150)
+  fold colours    : common/plot_style.py FOLD_COLORS, none of the candidate colours (#F1A226, #2066A8, #8B5E3C, #8C2F3A, #555555), the CV blue (#2066A8) or the teal of D_test: fold 1 #56B4E9 (sky blue), fold 2 #D55E00 (vermillion), fold 3 #009E73 (bluish green), fold 4 #CC79A7 (reddish purple), fold 5 #F0E442 (yellow)
+  highlight_fold j: fold j in its colour, the other four folds black; D_test is neither drawn nor opened by these layers
+
+--- OLS on log x against the line, on a log x axis (figures logx_fit, logx_residuals) ---
+  x axis: distance on a log scale, limits (0.8, 50.0) km, ticks [1, 2, 5, 10, 20, 40]; residual y limits (-0.8, 0.8) as in the residuals figure
+  OLS on x    : pace = 4.5168 + 0.04057 x   (min/km; x in km)
+  OLS on log x: pace = 3.9152 + 0.5182 log x   (min/km; log = natural logarithm; a straight line on the log axis)
+  binned mean residuals of OLS on log x (8 quantile bins of x, equal counts up to one):
+    bin    n   x min   x max  x mean  mean residual      SE
+      1   19    1.00    2.85    1.83        -0.0112  0.0534
+      2   19    2.95    4.95    3.97        +0.0216  0.0490
+      3   19    5.18    6.65    5.93        -0.0071  0.0393
+      4   19    6.65    7.95    7.30        -0.0338  0.0465
+      5   19    8.02    9.76    8.73        +0.0246  0.0560
+      6   19    9.82   17.89   13.80        -0.0094  0.0659
+      7   18   20.62   29.42   24.77        +0.0034  0.0485
+      8   18   29.85   41.83   34.86        +0.0127  0.0521
+  largest |binned mean| of OLS on log x: 0.0338 min/km
+  binned mean residuals of OLS on x (8 quantile bins of x, equal counts up to one):
+    bin    n   x min   x max  x mean  mean residual      SE
+      1   19    1.00    2.85    1.83        -0.4039  0.0463
+      2   19    2.95    4.95    3.97        -0.0329  0.0508
+      3   19    5.18    6.65    5.93        +0.0718  0.0391
+      4   19    6.65    7.95    7.30        +0.0978  0.0477
+      5   19    8.02    9.76    8.73        +0.1907  0.0563
+      6   19    9.82   17.89   13.80        +0.1794  0.0648
+      7   18   20.62   29.42   24.77        +0.0570  0.0544
+      8   18   29.85   41.83   34.86        -0.1656  0.0539
+  largest |binned mean| of OLS on x: 0.4039 min/km
+
+--- step 2: training error (each candidate fitted on all of D, MSE on D) ---
+  k = 1: 0.0000, k = 2: 0.0246, k = 3: 0.0332, k = 4: 0.0374, k = 5: 0.0402, k = 7: 0.0429, k = 10: 0.0440, k = 15: 0.0444, k = 20: 0.0463, k = 30: 0.0515, k = 50: 0.0685, k = 75: 0.1014, k = 100: 0.1477; OLS x 0.0832: by training error k = 1 is perfect (0.0000: each runner is its own nearest neighbour) and the error falls as the flexibility grows
+
+--- step 3: 5-fold CV of k-NN on the grid, the same folds as for the line ---
+  k grid: [1, 2, 3, 4, 5, 7, 10, 15, 20, 30, 50, 75, 100]: K_CANDIDATES with k <= 120, the smallest training fold of 5-fold CV on n = 150 (SelectionSetup.k_grid); plotted against the flexibility 1/k on a log axis
+      k     1/k    train       CV       SE
+      1   1.000   0.0000   0.0794   0.0064
+      2   0.500   0.0246   0.0656   0.0079
+      3   0.333   0.0332   0.0626   0.0066
+      4   0.250   0.0374   0.0590   0.0052
+      5   0.200   0.0402   0.0552   0.0048
+      7   0.143   0.0429   0.0519   0.0053
+     10   0.100   0.0440   0.0508   0.0058
+     15   0.067   0.0444   0.0503   0.0055   <- k_hat (minimum CV)
+     20   0.050   0.0463   0.0517   0.0060   <- one-SE choice
+     30   0.033   0.0515   0.0584   0.0081
+     50   0.020   0.0685   0.0874   0.0101
+     75   0.013   0.1014   0.1368   0.0103
+    100   0.010   0.1477   0.2009   0.0107
+  k_hat = 15 (CV 0.0503, SE 0.0055); one-SE choice (the largest k with CV <= 0.0558 = minimum + its SE, a larger k being simpler; k-NN only): k = 20
+  the CV of k-NN(k_hat) is the minimum over the grid, so it is optimistic by selection; the test set alone is clean
+  the two candidates (OLS x and k-NN(k_hat = 15)), sorted by CV:
+  candidate             train       CV       SE   per fold (D_1, D_2, D_3, D_4, D_5)
+  k-NN k_hat=15        0.0444   0.0503   0.0055   0.0679, 0.0387, 0.0455, 0.0577, 0.0419
+  OLS x                0.0832   0.0858   0.0095   0.1060, 0.0538, 0.0988, 0.0950, 0.0754
+  winner among the two: k-NN k_hat=15
+
+--- step 4: how sure are we? paired differences on the same folds (the two candidates) ---
+  winner k-NN k_hat=15: ranked first in 5 of 5 folds (fold winners: knnhat, knnhat, knnhat, knnhat, knnhat)
+  OLS x              - winner: +0.0355 (paired SE 0.0061, 5.8 SE; own SEs 0.0095 and 0.0055); folds where it beats the winner: 0
+  S = 200 new 5-fold assignments of the same D; share choosing each candidate:
+    among 2: olsd 0.0%, knnhat 100.0%
+    among 3: olsd 0.0%, knnhat 6.5%, olslogd 93.5%
+  k_hat on each assignment (the minimum CV over the grid): median 15, 10-90 %: 10 to 15; chosen: k = 7: 8, k = 10: 81, k = 15: 99, k = 20: 12 (the main folds: k_hat = 15)
+  CV mean of each candidate over the assignments: mean, sd (the spread due to the folds alone), min-max, and the main folds' value:
+    olsd     0.0858  sd 0.0013  0.0839-0.0932  (main folds 0.0858)
+    knnhat   0.0517  sd 0.0015  0.0479-0.0559  (main folds 0.0503)
+    olslogd  0.0497  sd 0.0008  0.0484-0.0530  (main folds 0.0493)
+
+--- step 5: would more data change the answer? subsets of D ---
+  S = 200 subsets of D per size m (without replacement), 5-fold CV on each (a fresh fold assignment per subset); m = n = 150 is D itself with the 200 refolds instead
+      m  wins among 2 (olsd, knnhat)       wins among 3 (+ olslogd)              mean CV over subsets (SE): olsd, knnhat, olslogd
+     12    40%   60%                         13%   14%   72%                     0.1419 (0.0118), 0.0950 (0.0028), 0.0647 (0.0020)
+     20    20%   80%                          4%   18%   78%                     0.1050 (0.0046), 0.0707 (0.0017), 0.0549 (0.0011)
+     30    10%   90%                          2%   14%   84%                     0.0969 (0.0024), 0.0658 (0.0012), 0.0548 (0.0009)
+     50     2%   98%                          0%   18%   82%                     0.0878 (0.0013), 0.0588 (0.0008), 0.0519 (0.0006)
+     75     0%  100%                          0%   21%   79%                     0.0872 (0.0008), 0.0548 (0.0005), 0.0506 (0.0004)
+    100     0%  100%                          0%   16%   84%                     0.0868 (0.0006), 0.0533 (0.0003), 0.0504 (0.0003)
+    150     0%  100%                          0%    6%   94%                     0.0858 (0.0001), 0.0517 (0.0001), 0.0497 (0.0001)
+  most subsets won among the two: m = 12: k-NN k_hat=15, m = 20: k-NN k_hat=15, m = 30: k-NN k_hat=15, m = 50: k-NN k_hat=15, m = 75: k-NN k_hat=15, m = 100: k-NN k_hat=15, m = 150: k-NN k_hat=15
+  k-NN(k_hat) wins the most subsets from m = 12 on
+  k_hat on each subset (the minimum CV over the k grid of that size, k up to the smallest training fold m - ceil(m / 5)):
+    m =  12: grid up to k =   7; median 2, 10-90 %: 1 to 4; chosen: k = 1: 55, k = 2: 74, k = 3: 46, k = 4: 16, k = 5: 8, k = 7: 1
+    m =  20: grid up to k =  15; median 3, 10-90 %: 1 to 4; chosen: k = 1: 29, k = 2: 53, k = 3: 69, k = 4: 33, k = 5: 14, k = 7: 2
+    m =  30: grid up to k =  20; median 3, 10-90 %: 2 to 5; chosen: k = 1: 6, k = 2: 39, k = 3: 62, k = 4: 40, k = 5: 43, k = 7: 10
+    m =  50: grid up to k =  30; median 5, 10-90 %: 3 to 7; chosen: k = 2: 8, k = 3: 21, k = 4: 44, k = 5: 62, k = 7: 54, k = 10: 11
+    m =  75: grid up to k =  50; median 7, 10-90 %: 5 to 10; chosen: k = 2: 1, k = 3: 1, k = 4: 9, k = 5: 32, k = 7: 90, k = 10: 66, k = 15: 1
+    m = 100: grid up to k =  75; median 10, 10-90 %: 7 to 15; chosen: k = 3: 1, k = 4: 2, k = 5: 13, k = 7: 69, k = 10: 90, k = 15: 25
+    m = 150: grid up to k = 100; median 15, 10-90 %: 10 to 15; chosen: k = 7: 8, k = 10: 81, k = 15: 99, k = 20: 12
+
+--- step 6: residuals of the line (OLS on x, fitted on all of D) in 8 quantile bins of distance ---
+  training residuals: legitimate for diagnosis, because the choice they suggest is judged by CV
+   bin   n     distance (km)  mean x           OLS x       OLS log x
+     1  19      1.0 -   2.9     1.8   -0.404 (0.046)   -0.011 (0.053)
+     2  19      3.0 -   4.9     4.0   -0.033 (0.051)   +0.022 (0.049)
+     3  19      5.2 -   6.6     5.9   +0.072 (0.039)   -0.007 (0.039)
+     4  19      6.7 -   7.9     7.3   +0.098 (0.048)   -0.034 (0.046)
+     5  19      8.0 -   9.8     8.7   +0.191 (0.056)   +0.025 (0.056)
+     6  19      9.8 -  17.9    13.8   +0.179 (0.065)   -0.009 (0.066)
+     7  18     20.6 -  29.4    24.8   +0.057 (0.054)   +0.003 (0.048)
+     8  18     29.9 -  41.8    34.9   -0.166 (0.054)   +0.013 (0.052)
+  signs of the binned means of the line: --+++++- (curved: a transformed feature such as log x is suggested)
+
+--- step 7: OLS on log x joins, the same folds; three candidates sorted by CV ---
+  candidate             train       CV       SE   per fold (D_1, D_2, D_3, D_4, D_5)
+  OLS log x            0.0481   0.0493   0.0059   0.0671, 0.0331, 0.0502, 0.0556, 0.0403
+  k-NN k_hat=15        0.0444   0.0503   0.0055   0.0679, 0.0387, 0.0455, 0.0577, 0.0419
+  OLS x                0.0832   0.0858   0.0095   0.1060, 0.0538, 0.0988, 0.0950, 0.0754
+  winner among the three: OLS log x
+  winner OLS log x: ranked first in 4 of 5 folds (fold winners: olslogd, olslogd, knnhat, olslogd, olslogd)
+  OLS x              - winner: +0.0366 (paired SE 0.0045, 8.0 SE; own SEs 0.0095 and 0.0059); folds where it beats the winner: 0
+  k-NN k_hat=15      - winner: +0.0011 (paired SE 0.0017, 0.7 SE; own SEs 0.0055 and 0.0059); folds where it beats the winner: 1
+  OLS log x - k-NN(k_hat = 15), paired over the folds: -0.0011 (paired SE 0.0017, -0.7 SE); folds where log x is better: 4 of 5
+
+--- OLS fits on all of D ---
+  OLS on x    : pace = 4.5168 + 0.04057 x  (min/km; 2.43 s/km per km)
+  OLS on log x: pace = 3.9152 + 0.5182 log x  (min/km): per doubling of the distance the pace changes by b1 log 2 = +0.3592 min/km = +21.6 s/km
+
+--- step 8: assessment on D_test (each candidate fitted on all of D) ---
+  k-NN k_hat=15      R_hat_test = 0.0303 (SE 0.0050, sd of the 50 squared errors / sqrt(n_test)); 95% interval 0.0205 to 0.0400; its CV score 0.0503
+                     RMSE = sqrt(R_hat_test) = 0.1740 min/km = 10.4 s/km
+  D_test displayed: 2 (data figures)
+  D_test used for assessment: 1
+  D_test log (every opening of the sealed test set, in order):
+    1. data figure: D_test drawn (no number computed from it)
+    2. data figure: D_test drawn (no number computed from it)
+    3. assessment of knn_hat (fitted on all of D)
+
+--- is dataset 0 typical? the same analysis (our view) on the next 20 datasets ---
+   dataset   CV olsd  knnhat  olslogd  k_hat   winner of 2 / of 3
+         0    0.0858  0.0503   0.0493     15   knnhat / olslogd   <- this one
+         1    0.0627  0.0442   0.0396     10   knnhat / olslogd
+         2    0.0746  0.0567   0.0521     20   knnhat / olslogd
+         3    0.0638  0.0464   0.0424     20   knnhat / olslogd
+         4    0.0577  0.0344   0.0376      7   knnhat / knnhat
+         5    0.0644  0.0360   0.0377      7   knnhat / knnhat
+         6    0.0793  0.0499   0.0444      4   knnhat / olslogd
+         7    0.0675  0.0422   0.0422     15   knnhat / knnhat
+         8    0.0562  0.0447   0.0427     15   knnhat / olslogd
+         9    0.0732  0.0388   0.0343     15   knnhat / olslogd
+        10    0.0622  0.0384   0.0363     10   knnhat / olslogd
+        11    0.0607  0.0411   0.0423     20   knnhat / knnhat
+        12    0.0508  0.0364   0.0357     15   knnhat / olslogd
+        13    0.0691  0.0405   0.0360     10   knnhat / olslogd
+        14    0.0742  0.0424   0.0420     10   knnhat / olslogd
+        15    0.0665  0.0423   0.0483     10   knnhat / knnhat
+        16    0.0709  0.0349   0.0337     10   knnhat / olslogd
+        17    0.0759  0.0437   0.0365      7   knnhat / olslogd
+        18    0.0712  0.0466   0.0412     15   knnhat / olslogd
+        19    0.0750  0.0430   0.0404     10   knnhat / olslogd
+        20    0.0631  0.0402   0.0373     10   knnhat / olslogd
+  next 20 datasets: k-NN(k_hat) wins among the two in 100%, OLS on log x among the three in 75%
+  verdict: typical (k-NN(k_hat) wins among the two, OLS on log x among the three; no seed was searched)
+
+--- overlay check: the PDFs of each family share the canvas, axes rectangle and limits ---
+  curve: 5 PDF(s), one axes rectangle and the same limits: PASS; axes (x0, y0, w, h) cm, xlim, ylim, scales = ((2.1, 1.6, 9.5, 6.0), (0.016, 1.25), (0.0, 0.12), 'log', 'linear')
+  pace: 12 PDF(s), one axes rectangle and the same limits: PASS; axes (x0, y0, w, h) cm, xlim, ylim, scales = ((2.1, 1.6, 9.5, 6.0), (0.0, 43.0), (3.2, 6.6), 'linear', 'linear')
+  residuals: 1 PDF(s), one axes rectangle and the same limits: PASS
+  logx_fit: 1 PDF(s), one axes rectangle and the same limits: PASS
+
+  figure warnings: none

@@ -1,0 +1,25 @@
+=== L6 AI-text detector: threshold sweep (ILLUSTRATIVE, not a real detector) ===
+  dataset             : data/essays.csv (n = 1000, 50 AI-written)
+  sweep               : threshold on the log-odds, -13 to 13, 1041 thresholds
+  x tick labels       : log-odds
+  drawn               : sensitivity, specificity, precision
+  minimal             : on (no axis labels, no legend, no text)
+  operating threshold : log-odds 1.1783, detector score x 0.7646
+  min-error threshold : log-odds 2.2992, detector score x 0.9088
+  total error rate    : 0.0250 at the min-error threshold, 0.0420 at the operating threshold
+  note: the detector score x is the probability of AI-written under EQUAL priors (balanced training data), not the probability that a flagged essay is AI-written at the 5% base rate (that is the precision).
+  --- rates at the marked thresholds (flag if detector output >= threshold) ---
+    threshold x    sensitivity  specificity    precision   error rate
+       0.7646 *       0.8200       0.9653       0.5541       0.0420
+       0.9088 M       0.7200       0.9884       0.7660       0.0250
+    (* operating threshold, M min-error threshold)
+  --- at other thresholds ---
+    threshold x    sensitivity  specificity    precision   error rate
+       0.1000         1.0000       0.6842       0.1429       0.3000
+       0.2500         0.9800       0.8189       0.2217       0.1730
+       0.5000         0.9400       0.9095       0.3534       0.0890
+       0.9000         0.7200       0.9863       0.7347       0.0270
+       0.9900         0.3800       0.9979       0.9048       0.0330
+  note: raising the threshold trades sensitivity for specificity; precision rises with it, since fewer human-written essays are flagged.
+  figure              : PDF, 16.3 x 8.2 cm canvas, plot area 14 x 6.9 cm
+  figure warnings     : none

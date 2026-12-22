@@ -1,0 +1,16 @@
+=== L6_runner_knn_2d-k1_std ===
+  data           : runner_pace_multi.csv (30 train, 100 test), pace (min/km) vs. distance_km and weekly_km (terrain not used)
+  model          : k-NN regression (Euclidean distance, uniform weights)
+  k              : 1, a fixed value, NOT tuned (choosing k is Lecture 7)
+  scaling        : standardised: each feature centred and scaled with the TRAINING mean and sd (ddof = 0); the same transformation applied to the test points and to the plotting grid
+  distance_km    : training mean 13.4892 km, sd 11.2127 km
+  weekly_km      : training mean 35.9855 km/week, sd 13.1786 km/week
+  k-NN, k = 1    : train MSE 0.0000 (RMSE 0.0000, R^2 1.0000)
+                   test  MSE 0.2176 (RMSE 0.4665, R^2 0.1201)
+                   (k = 1: each training runner is its own nearest neighbour, so the training MSE is 0)
+  OLS plane      : train MSE 0.1155 (RMSE 0.3399, R^2 0.5800)
+                   test  MSE 0.0991 (RMSE 0.3147, R^2 0.5994)
+                   (reference: the plane of L4_runner_ols.py on the same two features, raw; not drawn)
+  other scaling  : raw units, k-NN test MSE 0.2193 (RMSE 0.4683, R^2 0.1131); the neighbour set changes for 2 of 100 test runners, and the prediction on 6.3% of the map
+  map            : predicted pace on a 400 x 400 grid over distance 0-42 km and weekly volume 10-75 km/week; colour map cmcrameri batlow, one scale for every figure (the range of the training paces); training runners filled with their pace; no test runners
+  3D figure      : not drawn (show_3d = False)

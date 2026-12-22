@@ -1,0 +1,145 @@
+=== L8 showcase, Act 2: the reveal (ORACLE VIEW: uses the true f, which is unknown in practice) ===
+  dataset, folds : as L8_showcase.py: ShowcaseSetup ShowcaseSetup(random_seed=29102026, dataset_index=0, n_runners=200, test_fraction=0.25, n_folds=5, distance_limits=(0.0, 43.0), pace_limits=(3.2, 6.6), score_limits=(0.0, 0.16))
+  candidates     : grid mode (OLS on x; k-NN with k chosen by CV on the grid [1, 2, 3, 4, 5, 7, 10, 15, 20, 30, 50, 75, 100], k_hat = 15 on the main folds)
+  assessed       : knn_hat (as in L8_showcase.py)
+  figures        : ['reveal_data', 'reveal_fit']
+  oracle         : sigma = 0.2 min/km; R(f_hat_D) = sigma^2 + mean (f_hat_D - f)^2 over n_oracle = 2000 points, default_rng([29102026, 999999])
+  protocol       : n in [12, 20, 30, 50, 100, 150, 300, 1000]; data default_rng([29102026, 8, n, r, 0, 8]), folds default_rng([29102026, 8, n, r, 1, 8])
+  figure         : PDF, 12 x 8 cm canvas, fixed margins {'left': 2.1, 'right': 0.4, 'bottom': 1.6, 'top': 0.4}; units sigma2; minimal (tick numbers only)
+
+--- checks ---
+  the expected-error datasets are the protocol's at n = 150: R of the line over the first 200 repetitions agrees to < 1e-15 (PASS)
+  identity mean (f_hat - f)^2 = bias^2 + variance (ddof = 0): max |difference| < 1e-15 (PASS)
+  new random streams (compared by generator state with the streams of the other L7 / L8 scripts):
+  dataset: 1 stream(s), [29102026, 0, 0]; shared on purpose (as in L8_showcase.py): the same generator as L7 training sets r < 500 (L7_train_vs_test, L7_bias_variance_*) [29102026, 0, 0]; L8_check_selection [29102026, 0, 0]; L8_validation_noise [29102026, 0, 0]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 0, 0]; L8_split_fraction (pool and splits) [29102026, 0, 0]; L8_split_fraction (pool and splits) [29102026, 0, 0]
+  main folds: 1 stream(s), [29102026, 0, 1]; shared on purpose (as in L8_showcase.py): the same generator as L8_cv_knn (datasets 0-20, data and folds) [29102026, 0, 1]; L8_split_fraction (pool and splits) [29102026, 0, 1]
+  protocol data: 3900 stream(s), [29102026, 8, 12, 0, 0, 8] ... [29102026, 8, 1000, 99, 0, 8]: no coincidence
+  protocol folds: 3900 stream(s), [29102026, 8, 12, 0, 1, 8] ... [29102026, 8, 1000, 99, 1, 8]: no coincidence
+  expected-error datasets: 500 stream(s), [29102026, 8, 150, 0, 0, 8] ... [29102026, 8, 150, 499, 0, 8]; shared on purpose (by design the protocol data streams at n = 150 for r < 200, new streams beyond); no coincidence with the other scripts' streams
+  typicality datasets and folds: 40 stream(s), [29102026, 1, 0] ... [29102026, 20, 1]; shared on purpose (as in L8_showcase.py's typicality check (datasets 1-20 of seed 29102026, data and folds)): the same generator as L7_three_datasets (D', D'', the new pair) [29102026, 1]; L7 training sets r < 500 (L7_train_vs_test, L7_bias_variance_*) [29102026, 1, 0]; L8_check_selection [29102026, 1]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 1, 0]; L8_split_fraction (pool and splits) [29102026, 1, 0]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 1, 1]; L8_split_fraction (pool and splits) [29102026, 1, 1]; L7_three_datasets (D', D'', the new pair) [29102026, 2]; L7 training sets r < 500 (L7_train_vs_test, L7_bias_variance_*) [29102026, 2, 0]; L8_check_selection [29102026, 2, 0]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 2, 0]; L8_split_fraction (pool and splits) [29102026, 2, 0]; L8_check_selection [29102026, 2, 1]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 2, 1]; L8_split_fraction (pool and splits) [29102026, 2, 1]; L7 training sets r < 500 (L7_train_vs_test, L7_bias_variance_*) [29102026, 3, 0]; L8_check_selection [29102026, 3]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 3, 0]; L8_split_fraction (pool and splits) [29102026, 3, 0]; L8_check_selection [29102026, 3, 1]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 3, 1]; L8_split_fraction (pool and splits) [29102026, 3, 1]; L7 training sets r < 500 (L7_train_vs_test, L7_bias_variance_*) [29102026, 4, 0]; L8_check_selection [29102026, 4]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 4, 0]; L8_split_fraction (pool and splits) [29102026, 4, 0]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 4, 1]; L8_split_fraction (pool and splits) [29102026, 4, 1]; L7 training sets r < 500 (L7_train_vs_test, L7_bias_variance_*) [29102026, 5, 0]; L8_check_selection [29102026, 5]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 5, 0]; L8_split_fraction (pool and splits) [29102026, 5, 0]; L8_check_selection [29102026, 5, 1]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 5, 1]; L8_split_fraction (pool and splits) [29102026, 5, 1]; L7 training sets r < 500 (L7_train_vs_test, L7_bias_variance_*) [29102026, 6, 0]; L8_check_selection [29102026, 6]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 6, 0]; L8_split_fraction (pool and splits) [29102026, 6, 0]; L8_check_selection [29102026, 6, 1]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 6, 1]; L8_split_fraction (pool and splits) [29102026, 6, 1]; L7 training sets r < 500 (L7_train_vs_test, L7_bias_variance_*) [29102026, 7, 0]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 7, 0]; L8_split_fraction (pool and splits) [29102026, 7, 0]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 7, 1]; L8_split_fraction (pool and splits) [29102026, 7, 1]; L7 training sets r < 500 (L7_train_vs_test, L7_bias_variance_*) [29102026, 8, 0]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 8, 0]; L8_split_fraction (pool and splits) [29102026, 8, 0]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 8, 1]; L8_split_fraction (pool and splits) [29102026, 8, 1]; L7 training sets r < 500 (L7_train_vs_test, L7_bias_variance_*) [29102026, 9, 0]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 9, 0]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 9, 1]; L7 training sets r < 500 (L7_train_vs_test, L7_bias_variance_*) [29102026, 10, 0]; L7_bias_variance_knn OLS variance against n [29102026, 10, 0, 0]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 10, 0]; L7_bias_variance_knn OLS variance against n [29102026, 10, 1, 0]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 10, 1]; L7 training sets r < 500 (L7_train_vs_test, L7_bias_variance_*) [29102026, 11, 0]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 11, 0]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 11, 1]; L7 training sets r < 500 (L7_train_vs_test, L7_bias_variance_*) [29102026, 12, 0]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 12, 0]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 12, 1]; L7 training sets r < 500 (L7_train_vs_test, L7_bias_variance_*) [29102026, 13, 0]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 13, 0]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 13, 1]; L7 training sets r < 500 (L7_train_vs_test, L7_bias_variance_*) [29102026, 14, 0]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 14, 0]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 14, 1]; L7 training sets r < 500 (L7_train_vs_test, L7_bias_variance_*) [29102026, 15, 0]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 15, 0]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 15, 1]; L7 training sets r < 500 (L7_train_vs_test, L7_bias_variance_*) [29102026, 16, 0]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 16, 0]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 16, 1]; L7 training sets r < 500 (L7_train_vs_test, L7_bias_variance_*) [29102026, 17, 0]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 17, 0]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 17, 1]; L7 training sets r < 500 (L7_train_vs_test, L7_bias_variance_*) [29102026, 18, 0]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 18, 0]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 18, 1]; L7 training sets r < 500 (L7_train_vs_test, L7_bias_variance_*) [29102026, 19, 0]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 19, 0]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 19, 1]; L7 training sets r < 500 (L7_train_vs_test, L7_bias_variance_*) [29102026, 20, 0]; L7_bias_variance_knn OLS variance against n [29102026, 20, 0, 0]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 20, 0]; L7_bias_variance_knn OLS variance against n [29102026, 20, 1, 0]; L8_cv_knn (datasets 0-20, data and folds) [29102026, 20, 1]
+
+--- the datapoints against f +- sigma (reveal_data) ---
+  part        n   inside f +- sigma  mean squared noise  / sigma^2
+  (expected about 68 % inside, mean squared noise sigma^2 = 0.04; D_test: about 0.026)
+  all       200         123 (61.5%)              0.0445       1.11
+  D         150          86 (57.3%)              0.0508       1.27
+  D_test     50          37 (74.0%)              0.0257       0.64
+
+--- how good were our estimates? (reveal_estimates) ---
+  k-NN k_hat=15 fitted on all of D; sigma^2 = 0.04 (min/km)^2
+  estimate                    value       SE  (est - R) / s2
+  training error             0.0444                    -0.01
+  validation (5-fold CV)     0.0503   0.0055           +0.14
+  test (n_test = 50)         0.0303   0.0050           -0.36
+  truth R(f_hat_D)           0.0447                     0.00
+  test SE: sample 0.0050 (sd of the 50 squared errors / sqrt(n_test)); implied by sigma, sqrt(2) sigma^2 / sqrt(n_test) = 0.0080 (the SE if the errors were pure N(0, sigma^2) noise)
+  the noise of the 50 test points: mean squared noise 0.0257 against sigma^2 = 0.04 (expected about 0.026); the test error is the squared noise plus the squared estimation error, so a test set with little noise reads low
+
+  OLS log x fitted on all of D; sigma^2 = 0.04 (min/km)^2 (the protocol rerun with log x in the candidate list: D_test used twice in reality)
+  estimate                    value       SE  (est - R) / s2
+  training error             0.0481                    +0.12
+  validation (5-fold CV)     0.0493   0.0059           +0.15
+  test (n_test = 50)         0.0294   0.0042           -0.35
+  truth R(f_hat_D)           0.0433                     0.00
+  test SE: sample 0.0042 (sd of the 50 squared errors / sqrt(n_test)); implied by sigma, sqrt(2) sigma^2 / sqrt(n_test) = 0.0080 (the SE if the errors were pure N(0, sigma^2) noise)
+  the noise of the 50 test points: mean squared noise 0.0257 against sigma^2 = 0.04 (expected about 0.026); the test error is the squared noise plus the squared estimation error, so a test set with little noise reads low
+
+--- the CV curve against the truth (reveal_curve) ---
+  every k of the grid, fitted on all of D (R) or on 500 datasets of the same size (expected error); sigma^2 = 0.04; k shown on the figure: k <= 50
+      k       CV        R  expected  (CV-R)/s2  (CV-exp)/s2
+      1   0.0794   0.0920    0.0800      -0.32        -0.01
+      2   0.0656   0.0641    0.0599      +0.04        +0.14
+      3   0.0626   0.0555    0.0533      +0.18        +0.23
+      4   0.0590   0.0525    0.0500      +0.16        +0.22
+      5   0.0552   0.0503    0.0481      +0.12        +0.18
+      7   0.0519   0.0488    0.0460      +0.08        +0.15
+     10   0.0508   0.0466    0.0445      +0.11        +0.16
+     15   0.0503   0.0447    0.0438      +0.14        +0.16   <- k_hat
+     20   0.0517   0.0442    0.0440      +0.19        +0.19
+     30   0.0584   0.0451    0.0461      +0.33        +0.31
+     50   0.0874   0.0538    0.0568      +0.84        +0.76
+     75   0.1368   0.0796    0.0864      +1.43        +1.26
+    100   0.2009   0.1197    0.1306      +2.03        +1.76
+   line   0.0858   0.0705    0.0669      +0.38        +0.47   (OLS on x)
+  mean |CV - R| = 0.0183, mean |CV - expected| = 0.0171 over the whole grid (0.46 and 0.43 sigma^2): the CV curve follows the expected error more closely (ESL 7.12: CV estimates the expected error better than the error of the one fitted function)
+  mean |CV - R| = 0.0091, mean |CV - expected| = 0.0092 over k <= 50 (0.23 and 0.23 sigma^2): a tie (the two differ by 0.0001, under 5 %): the CV curve follows R marginally more closely
+  minimum of R at k = 20, of the expected error at k = 15, of CV at k_hat = 15
+
+--- what if we had more data? the protocol repeated (reveal_learning, reveal_khat, reveal_optimism) ---
+  K = 5, n_test = round(n / 3); R = 1000 repetitions up to n = 30, 200 below n = 1000, 100 from n = 1000; errors in units of sigma^2; k_hat is chosen on each repetition's 5 folds, over the k grid of that n (K_CANDIDATES with k <= n - ceil(n / 5))
+  (the streams do not depend on R: the first 200 repetitions of every n are those of any other R)
+
+  expected generalisation error (mean of R(f_hat_D) over the repetitions, SE) and the share of repetitions won by each (winner of the pair = minimum CV):
+      n n_test    R            line     k-NN(k_hat)  line wins  k-NN wins
+     12      4 1000    2.198 (0.061)    2.075 (0.022)        39%        61%
+     20      7 1000    1.871 (0.012)    1.660 (0.013)        24%        76%
+     30     10 1000    1.789 (0.007)    1.457 (0.008)        14%        86%
+     50     17  200    1.717 (0.005)    1.309 (0.012)         6%        94%
+    100     33  200    1.692 (0.003)    1.164 (0.005)         0%       100%
+    150     50  200    1.672 (0.002)    1.121 (0.004)         0%       100%
+    300    100  200    1.661 (0.001)    1.068 (0.002)         0%       100%
+   1000    333  100    1.653 (0.000)    1.026 (0.001)         0%       100%
+
+  k_hat over the repetitions: median (10-90 %), the grid of each n:
+      n  largest k             k_hat
+     12          7         2 (1-4)
+     20         15         3 (1-5)
+     30         20         4 (2-5)
+     50         30         5 (3-10)
+    100         75        10 (5-15)
+    150        100        15 (7-20)
+    300        200        20 (15-30)
+   1000        300        50 (48-75)
+
+  the cost of choosing: for the winner of the pair, R(f_hat_D) - its CV score and R(f_hat_D) - its test error, mean (SE), and R of the winner:
+      n            R - CV          R - test  R of winner
+     12    +0.420 (0.050)    +0.024 (0.061)        2.121
+     20    +0.252 (0.020)    +0.028 (0.028)        1.688
+     30    +0.154 (0.014)    +0.004 (0.021)        1.491
+     50    +0.104 (0.022)    -0.058 (0.033)        1.322
+    100    +0.022 (0.012)    -0.001 (0.021)        1.164
+    150    +0.023 (0.010)    +0.007 (0.016)        1.121
+    300    +0.008 (0.006)    +0.017 (0.011)        1.068
+   1000    -0.002 (0.004)    +0.006 (0.008)        1.026
+
+--- the bridge: OLS on log x (one number, no figure) ---
+  OLS on log x fitted on our D (not part of the main story): R(f_hat_D) = 0.0433 (1.082 sigma^2; expected about 0.043), its 5-fold CV = 0.0493 (expected about 0.049), its expected generalisation error at n = 150 over 500 datasets = 1.027 sigma^2 (+- 0.001; about 1.03)
+
+--- is the test set typical? k-NN(k_hat) on the next 20 datasets (no figure) ---
+  k-NN(k_hat) on the next 20 datasets: test error - R(f_hat_D), in sigma^2 units
+   dataset  k_hat     test        R  (test-R)/s2
+         0     15   0.0303   0.0447        -0.36   <- ours
+         1     10   0.0507   0.0447        +0.15
+         2     20   0.0434   0.0455        -0.05
+         3     20   0.0494   0.0449        +0.11
+         4      7   0.0676   0.0482        +0.48
+         5      7   0.0543   0.0478        +0.16
+         6      4   0.0689   0.0538        +0.38
+         7     15   0.0422   0.0446        -0.06
+         8     15   0.0442   0.0490        -0.12
+         9     15   0.0420   0.0428        -0.02
+        10     10   0.0539   0.0438        +0.25
+        11     20   0.0304   0.0465        -0.40
+        12     15   0.0386   0.0443        -0.14
+        13     10   0.0590   0.0456        +0.33
+        14     10   0.0278   0.0442        -0.41
+        15     10   0.0460   0.0475        -0.04
+        16     10   0.0355   0.0434        -0.20
+        17      7   0.0391   0.0450        -0.15
+        18     15   0.0526   0.0445        +0.20
+        19     10   0.0457   0.0448        +0.02
+        20     10   0.0598   0.0445        +0.38
+  ours: -0.36 sigma^2; the others: mean +0.04, sd 0.25; the test error is further from R than ours on 5 of 20 datasets
+
+--- overlay check against Act 1 (L8_showcase.py): the curve, fits and data PDFs share all the axes of the Act 1 curve, fits and data figures (canvas, rectangle, limits, scales); the estimates PDFs the canvas, rectangle and y axis of the Act 1 scoreboard (their x axis has four categories) ---
+  L8_reveal_fit-knnhat-truef-test: PASS
+  L8_reveal_data-all-truef-band: PASS
+  (Act 1 pace reference: axes (x0, y0, w, h) cm, xlim, ylim, scales = ((2.1, 1.6, 9.5, 6.0), (0.0, 43.0), (3.2, 6.6), 'linear', 'linear'))
+  pace: 2 PDF(s), one axes rectangle and the same limits: PASS
+  verdict: PASS
+
+--- the points on the y axis (reveal_curve): x = the left x limit, clip_on False, above the spine ---
+
+--- the marked k (reveal_curve, show_marks): k = [1, 15, 50]; each dot's x must equal 1/k ---
+
+  figure warnings: none

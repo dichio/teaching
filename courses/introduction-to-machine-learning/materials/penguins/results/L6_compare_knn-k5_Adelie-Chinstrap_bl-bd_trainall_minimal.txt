@@ -1,0 +1,22 @@
+=== L6 classifier comparison: k-nearest neighbours (k-NN), k = 5 ===
+  classes        : Adelie (c = 0), Chinstrap (c = 1) (real proportions)
+  features       : x_1 = bill_length_mm, x_2 = bill_depth_mm
+  k              : 5, fixed, NOT tuned (choosing k is Lecture 7)
+  train_fraction : 1
+  random_seed    : 22102026  (not used: no split)
+  n train / test : 219 / 0
+  map_mode       : regions
+  minimal        : on (no axis labels, no legend)
+  figure         : PDF, 13.6 x 11.25 cm canvas, plot area 10 x 10 cm (the L5 explorer layout)
+  --- fitted model ---
+  k = 5 nearest neighbours (fixed, not tuned), Euclidean distance on standardised features, uniform weights
+  covariance normalisation: none: no covariance is estimated (the features are standardised with the training means and standard deviations divided by n, before the distances)
+  standardisation (training data): bill_length_mm mean 41.9096 sd 5.4645, bill_depth_mm mean 18.3694 sd 1.1872
+  priors: do not apply to k-NN (the class proportions enter through the neighbours)
+  --- errors ---
+  train (n = 219): error rate 0.0274   [baseline, always Adelie: 0.3105]
+    confusion matrix (rows = true, columns = predicted):
+                      Adelie  Chinstrap
+           Adelie        150          1
+        Chinstrap          5         63
+  test: no test set (train_fraction = 1.0)

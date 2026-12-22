@@ -1,0 +1,23 @@
+=== L11 penguin clustering, the reveal in three panels: L11_penguin_reveal3_minimal ===
+  data           : as L11_penguin_reveal (n = 342); species used only in panel 3 and the counts
+  layers         : L11_penguin_reveal3-a-kmeans, L11_penguin_reveal3-b-hierarchical, L11_penguin_reveal3-c-species (same canvas; layer i draws panels 1..i, the others hidden)
+  panel 1        : K-means K = 3, standardised, best of 100 starts, seed 5122026, centroids drawn; title 'K-means'
+  panel 2        : hierarchical, complete linkage, Euclidean, standardised, cut at K = 3 (fcluster maxclust); no centroids; title 'Hierarchical (complete)'
+  panel 3        : species, as the right panel of L11_penguin_reveal-species; title 'Species'
+  canvas         : panels 7 cm, margins left 2, right 0.3, bottom 1.7, top 2, gap 1.9 cm: 27.1 x 10.7 cm
+  checks:
+    panel 1 = L11_penguin_reveal-clusters labels (best_kmeans recomputed, arrays compared): PASS; renumbering: none (both from best_kmeans, numbered by centroid flipper length, then bill length)
+    panel 2 = L11_penguin_hierarchical_cut-k3 labels (hierarchical_labels of linkage(Z, 'complete'), arrays compared): PASS; renumbering: none between the two (same function); both map scipy's fcluster numbers to C_k by centroid: fcluster 1 -> C_1, fcluster 2 -> C_2, fcluster 3 -> C_3
+    sizes          : K-means 151/64/127 (expected 151/64/127: PASS), complete 151/57/134 (expected 151/57/134: PASS)
+  misassigned penguins (from the cross-tables; n = 342):
+    | method | not the majority species of their cluster | outside the cluster holding most of their species |
+    |---|---|---|
+    | K-means, standardised | 15 (4.4 %) | 15 (4.4 %) |
+    | K-means, raw (mm) | 55 (16.1 %) | 55 (16.1 %) |
+    | hierarchical, complete linkage, standardised | 23 (6.7 %) | 23 (6.7 %) |
+    | hierarchical, single linkage, standardised | 189 (55.3 %) | 2 (0.6 %) |
+    (the first column is n minus the sum of the column maxima, the second n minus the sum of the row maxima, each also as a percentage of n; they differ only for single linkage, where every species sits mostly in C_2; slide 38 quotes the first column)
+  K-means vs complete: clusters matched by majority species (K-means C_1 = complete C_1 (Adelie), K-means C_2 = complete C_2 (Chinstrap), K-means C_3 = complete C_3 (Gentoo)); penguins in different clusters: 8
+    K-means (rows) x complete (columns): C_1: 150 0 1; C_2: 1 57 6; C_3: 0 0 127
+  figure         : PDF, minimal
+  figure warnings: none

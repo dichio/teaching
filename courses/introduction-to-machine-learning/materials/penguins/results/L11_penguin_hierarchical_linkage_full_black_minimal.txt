@@ -1,0 +1,12 @@
+=== L11 penguin hierarchical clustering: L11_penguin_hierarchical_linkage_full_minimal ===
+  data           : penguins_raw.csv, cleaned (load_penguins), n = 342 (0 more dropped); bill length (x) and flipper length (y), standardised with 1/n; Euclidean distance; species never used
+  subsample      : 40 penguins, np.random.default_rng([5122026, 40]).choice without replacement, sorted; numbered 1..40 in that order; species (checked, not shown): Adelie 23, Chinstrap 7, Gentoo 10
+  rows           : 1: 6, 2: 9, 3: 12, 4: 13, 5: 23, 6: 27, 7: 29, 8: 31, 9: 35, 10: 43, 11: 50, 12: 63, 13: 64, 14: 67, 15: 73, 16: 75, 17: 88, 18: 97, 19: 98, 20: 99, 21: 107, 22: 113, 23: 137, 24: 158, 25: 162, 26: 163, 27: 164, 28: 195, 29: 210, 30: 225, 31: 227, 32: 243, 33: 251, 34: 288, 35: 298, 36: 305, 37: 316, 38: 321, 39: 328, 40: 341
+  linkage_full   : all 342 penguins, the four linkages (dendrograms, own scales, no leaf labels, links 0.6 pt); each tree coloured by its own K = 3 cut (fcluster maxclust, the numbers and colours of linkage_cuts: links inside a cluster in its colour, the others black); cut line dashed as in cut-k3, drawn at the middle of the window of thresholds that give the cut (low = highest fusion inside a cluster, high = smallest highest fusion of a sub-tree spanning two clusters; see the module docstring)
+    complete : top fusion 6.1110 (highest 6.1110); K = 3 cut: thresholds 3.7878 .. 3.9664, line at 3.8771 (= cut_heights yes); the line crosses 3 legs; sizes C_1 151, C_2 57, C_3 134; inversions 0
+    average  : top fusion 3.2010 (highest 3.2010); K = 3 cut: thresholds 2.0612 .. 2.4248, line at 2.2430 (= cut_heights yes); the line crosses 3 legs; sizes C_1 1, C_2 176, C_3 165; inversions 0
+    single   : top fusion 1.2666 (highest 1.2666); K = 3 cut: thresholds 0.5252 .. 0.6935, line at 0.6093 (= cut_heights yes); the line crosses 3 legs; sizes C_1 1, C_2 340, C_3 1; inversions 0
+    centroid : top fusion 2.9549 (highest 2.9549); K = 3 cut: thresholds 1.9455 .. 2.2602, line at 2.1028; the line crosses 3 legs; sizes C_1 1, C_2 175, C_3 166; inversions 10 (first at fusion 87); black links below the line (spanning two clusters but drawn lower than the cut, by an inversion): 0
+  colour         : linkage_full_colour = False: every link black, no cut line (the cut figures above are for reference only)
+  figure         : PDF, minimal
+  figure warnings: none

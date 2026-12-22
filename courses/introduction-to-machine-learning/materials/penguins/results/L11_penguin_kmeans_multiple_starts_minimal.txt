@@ -1,0 +1,15 @@
+=== L11 penguin K-means: L11_penguin_kmeans_multiple_starts_minimal ===
+  data           : penguins_raw.csv, cleaned (load_penguins), three species pooled; n = 342 (0 more dropped for a missing bill or flipper length); Adelie 151, Chinstrap 68, Gentoo 123 (species not used to fit)
+  features       : x = bill length (mm), y = flipper length (mm), as L10 points; means 43.9219, 200.9152 mm; sd (divisor n) 5.4516, 14.0411 mm (variances 29.72, 197.15 mm^2)
+  standardised   : (x_ij - xbar_j) / sd_j, sd with 1/n; drawn on -3..3, equal aspect
+  K = 3: 3 distinct final partition(s) over 100 starts (seeds [5122026, 3, s], s = 0..99):
+    best: WCSS 157.815322, MSE 0.461448, W 315.6306; 96 start(s), first s = 0; cluster sizes [151, 127, 64]
+    local: WCSS 206.059187, MSE 0.602512, W 412.1184; 2 start(s), first s = 32; cluster sizes [165, 94, 83]
+    local: WCSS 206.093164, MSE 0.602612, W 412.1863; 2 start(s), first s = 7; cluster sizes [167, 95, 80]
+    empty clusters re-seeded: 0 event(s) in 0 start(s)
+  layout         : pair: left the best partition (start s = 0), right the local optimum of start s = 32 (the lowest of the local optima); both on the scatter canvas, centroids drawn
+  titles         : 'MSE 0.461 · 96 of 100 starts' | 'MSE 0.603 · 4 of 100 starts'
+  counts         : best 96 of 100 starts; local optima 4 of 100, merged in the right title (2 distinct local partitions: MSE 0.602512, 2 start(s), first s = 32; MSE 0.602612, 2 start(s), first s = 7); the right panel draws the first
+  colours        : clusters C_1..C_3 dark blue #2166AC, red #B2182B, gold #E6AB02; points without a cluster dark grey #555555; centroids squares with a black edge
+  figure         : PDF, minimal
+  figure warnings: none

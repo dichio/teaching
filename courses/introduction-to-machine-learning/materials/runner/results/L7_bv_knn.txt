@@ -1,0 +1,80 @@
+=== L7 bias-variance decomposition of k-NN against flexibility (L7 slides 22-23; ESL 7.3) ===
+  data           : distance-only runner model, pace = 4 d^0.1 + N(0, 0.2^2) min/km, generated in memory (runner/src/selection.py); nothing written to runner/data/
+  training sets  : R = 500 of n_train = 50; set r from default_rng([29102026, r, 0])
+  evaluation     : oracle sample, n_oracle = 2000 distances from the model's distance distribution, default_rng([29102026, 999999]); and x0 = 5, 35 km
+  decomposition  : over the R training sets (ddof = 0), then averaged over the points: total = sigma^2 + bias^2 + variance (noise in expectation)
+  variance parts : noise part = variance of (f_hat - neighbour average of f), sigma^2/k in expectation; design part = variance of the neighbour average of f (random inputs)
+  random_seed    : 29102026
+  figure         : PDF, 12 x 8 cm canvas, fixed margins {'left': 2.1, 'right': 0.4, 'bottom': 1.6, 'top': 0.4}; y axis of the curves up to 0.15
+
+  check: mean (f_hat - f)^2 = bias^2 + variance in every row (|difference| < 1e-12): PASS
+
+--- averaged over the oracle points ---
+  method               k    bias^2  variance    total  sigma^2/k  noise part  design part  var/(s^2/k)
+  ols_distance             0.02595   0.00287   0.0688
+  ols_log_distance         0.00054   0.00163   0.0422
+  knn                  1   0.00013   0.04030   0.0804    0.04000     0.03958      0.00078         1.01
+  knn                  2   0.00019   0.02027   0.0605    0.02000     0.01955      0.00081         1.01
+  knn                  3   0.00036   0.01392   0.0543    0.01333     0.01305      0.00092         1.04
+  knn                  5   0.00098   0.00897   0.0499    0.00800     0.00788      0.00117         1.12
+  knn                  7   0.00209   0.00702   0.0491    0.00571     0.00563      0.00144         1.23
+  knn                 10   0.00471   0.00590   0.0506    0.00400     0.00401      0.00192         1.48
+  knn                 15   0.01242   0.00552   0.0579    0.00267     0.00272      0.00284         2.07
+  knn                 20   0.02601   0.00554   0.0716    0.00200     0.00202      0.00362         2.77
+  knn                 25   0.04570   0.00546   0.0912    0.00160     0.00160      0.00387         3.41
+  knn                 30   0.07050   0.00548   0.1160    0.00133     0.00136      0.00408         4.11
+  knn                 50   0.21776   0.00485   0.2626    0.00080     0.00078      0.00417         6.06
+  k minimising the total: k = 7 (total 0.0491); OLS on distance 0.0688, OLS on log distance 0.0422
+
+--- at x0 = 5 km ---
+  method               k    bias^2  variance    total  sigma^2/k  noise part  design part  var/(s^2/k)
+  ols_distance             0.00027   0.00249   0.0428
+  ols_log_distance         0.00019   0.00123   0.0414
+  knn                  1   0.00000   0.04465   0.0847    0.04000     0.04420      0.00039         1.12
+  knn                  2   0.00010   0.01946   0.0596    0.02000     0.01892      0.00040         0.97
+  knn                  3   0.00002   0.01432   0.0543    0.01333     0.01318      0.00040         1.07
+  knn                  5   0.00000   0.00864   0.0486    0.00800     0.00777      0.00056         1.08
+  knn                  7   0.00003   0.00676   0.0468    0.00571     0.00568      0.00071         1.18
+  knn                 10   0.00009   0.00511   0.0452    0.00400     0.00408      0.00089         1.28
+  knn                 15   0.00036   0.00430   0.0447    0.00267     0.00271      0.00142         1.61
+  knn                 20   0.00102   0.00392   0.0449    0.00200     0.00194      0.00193         1.96
+  knn                 25   0.00140   0.00411   0.0455    0.00160     0.00156      0.00251         2.57
+  knn                 30   0.00008   0.00535   0.0454    0.00133     0.00140      0.00376         4.02
+  knn                 50   0.09332   0.00485   0.1382    0.00080     0.00078      0.00417         6.06
+  k minimising the total: k = 15 (total 0.0447); OLS on distance 0.0428, OLS on log distance 0.0414
+
+--- at x0 = 35 km ---
+  method               k    bias^2  variance    total  sigma^2/k  noise part  design part  var/(s^2/k)
+  ols_distance             0.01273   0.00570   0.0584
+  ols_log_distance         0.00080   0.00229   0.0431
+  knn                  1   0.00021   0.04041   0.0806    0.04000     0.04030      0.00031         1.01
+  knn                  2   0.00022   0.01921   0.0594    0.02000     0.01895      0.00033         0.96
+  knn                  3   0.00017   0.01354   0.0537    0.01333     0.01325      0.00034         1.02
+  knn                  5   0.00002   0.00772   0.0477    0.00800     0.00752      0.00050         0.97
+  knn                  7   0.00013   0.00576   0.0459    0.00571     0.00506      0.00089         1.01
+  knn                 10   0.00173   0.00564   0.0474    0.00400     0.00358      0.00214         1.41
+  knn                 15   0.01524   0.00741   0.0626    0.00267     0.00259      0.00504         2.78
+  knn                 20   0.05007   0.00829   0.0984    0.00200     0.00186      0.00702         4.14
+  knn                 25   0.10148   0.00777   0.1493    0.00160     0.00147      0.00669         4.86
+  knn                 30   0.16035   0.00688   0.2072    0.00133     0.00126      0.00594         5.16
+  knn                 50   0.49535   0.00485   0.5402    0.00080     0.00078      0.00417         6.06
+  k minimising the total: k = 7 (total 0.0459); OLS on distance 0.0584, OLS on log distance 0.0431
+
+--- simulated variance vs. sigma^2/k (ESL eq. 7.10), averaged over the oracle points ---
+  k =  1: simulated 0.04030, sigma^2/k 0.04000 (ratio 1.01); noise part 0.03958, design part 0.00078
+  k =  7: simulated 0.00702, sigma^2/k 0.00571 (ratio 1.23); noise part 0.00563, design part 0.00144
+  k = 25: simulated 0.00546, sigma^2/k 0.00160 (ratio 3.41); noise part 0.00160, design part 0.00387
+  Why the simulated variance is larger than sigma^2/k: ESL eq. 7.10 holds the training inputs fixed, so only the noise of the k neighbours varies, and the variance of their average is sigma^2/k. Here every training set has new distances, so the set of neighbours of a point changes too, and with it the average of f over them: the design part. Its share grows with k, because the neighbours of a large k spread over a range where f changes (at k = n_train they are the whole training set and the design part is var f(X) / n_train).
+
+--- OLS variance against n_train (R = 500 per n; set r from default_rng([29102026, n_train, r, 0])), averaged over the oracle points ---
+   n_train    theory     OLS d   ratio  OLS log d   ratio
+        10   0.00800   0.02900    3.63    0.01094    1.37
+        20   0.00400   0.00932    2.33    0.00441    1.10
+        50   0.00160   0.00297    1.86    0.00168    1.05
+       100   0.00080   0.00137    1.71    0.00083    1.04
+       200   0.00040   0.00066    1.65    0.00038    0.96
+       500   0.00016   0.00028    1.73    0.00017    1.05
+      1000   0.00008   0.00014    1.72    0.00008    1.01
+  theory = sigma^2 (number of features + 1) / n with 1 feature, ESL eq. 2.28 with the intercept counted: exact on average for the fitted values at the training inputs (the trace of the hat matrix), a large-n approximation at new inputs. OLS on distance is biased (the truth is not a line in d), and the part of f a line cannot follow acts on the fit like extra noise, so its variance is above the theory; on log distance the model is almost right and the ratio is closer to 1. Both ratios are above 1 at small n (finite-n excess).
+
+  figure warnings: none

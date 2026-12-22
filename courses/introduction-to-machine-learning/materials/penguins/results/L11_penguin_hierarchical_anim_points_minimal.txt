@@ -1,0 +1,29 @@
+======================================================================
+Lecture 11: hierarchical clustering animation (L11_penguin_hierarchical_anim_points_minimal, L11_penguin_hierarchical.py)
+======================================================================
+  data           : the 9 penguins of L11_penguin_hierarchical_steps-* (sub-subsample draw t = 4), numbers [6, 11, 12, 21, 30, 32, 33, 35, 36]; bill length (x) and flipper length (y), standardised (1/n); Euclidean distance; complete linkage
+  settings       : random_seed 5122026, style smooth, show_height_guide True, show_farthest_pair False, show_tree False, caption_order size, last_merge_label 'the last two clusters', highlight #8C2F3A, links 1.5 pt (newest 2.6 pt), loop True, minimal True
+  timing         : 20 frames/s; start 1.5 s; each merge select 0.4 s, grow 0.6 s (cubic ease-in-out), hold 1 s; end 3 s
+  merges         : (fusion height = complete linkage = distance of the farthest pair)
+    1: 30 + 32                  height 0.3293; farthest pair 30-32 at 0.3293
+    2: 12 + 21                  height 0.3780; farthest pair 12-21 at 0.3780
+    3: 11 + {12, 21}            height 0.7361; farthest pair 11-12 at 0.7361
+    4: 33 + {30, 32}            height 0.7425; farthest pair 33-32 at 0.7425
+    5: 6 + {11, 12, 21}         height 1.2089; farthest pair 6-11 at 1.2089
+    6: 35 + 36                  height 1.4406; farthest pair 35-36 at 1.4406
+    7: {35, 36} + {30, 32, 33}  height 1.7856; farthest pair 36-30 at 1.7856
+    8: {6, 11, 12, 21} + {30, 32, 33, 35, 36} height 3.8711; farthest pair 6-33 at 3.8711
+  captions       :
+    Start: each penguin is its own cluster
+    Merge 1: 30 + 32, dissimilarity 0.33
+    Merge 2: 12 + 21, dissimilarity 0.38
+    Merge 3: 11 + {12, 21}, dissimilarity 0.74
+    Merge 4: 33 + {30, 32}, dissimilarity 0.74
+    Merge 5: 6 + {11, 12, 21}, dissimilarity 1.21
+    Merge 6: 35 + 36, dissimilarity 1.44
+    Merge 7: {35, 36} + {30, 32, 33}, dissimilarity 1.79
+    Merge 8: the last two clusters, dissimilarity 3.87
+    One cluster: 9 penguins, 8 merges
+  phases         : start 30, select 1 8, grow 1 12, hold 1 20, select 2 8, grow 2 12, hold 2 20, select 3 8, grow 3 12, hold 3 20, select 4 8, grow 4 12, hold 4 20, select 5 8, grow 5 12, hold 5 20, select 6 8, grow 6 12, hold 6 20, select 7 8, grow 7 12, hold 7 20, select 8 8, grow 8 12, hold 8 20, end 60 (frames)
+  L11_penguin_hierarchical_anim_points_minimal.gif: 410 frames at 20 frames/s = 20.50 s (113 stored in the GIF: Pillow merges identical consecutive frames), 0.59 MB, 1157 x 1228 px at 300 dpi (9.8 x 10.4 cm), loops
+  L11_penguin_hierarchical_anim_points_still_minimal.pdf: the last frame (= L11_penguin_hierarchical_steps-8_minimal, its scatter panel); figure warnings: none

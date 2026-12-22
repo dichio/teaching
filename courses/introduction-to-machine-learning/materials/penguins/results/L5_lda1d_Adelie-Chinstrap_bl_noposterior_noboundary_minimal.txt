@@ -1,0 +1,49 @@
+=== L5 linear discriminant analysis on one feature: Adelie vs. Chinstrap ===
+  classes        : Adelie (coded 0), Chinstrap (coded 1)
+  feature        : x = bill_length_mm
+  train_fraction : 1
+  random_seed    : 24092026 (jitter; no split)
+  n train / test : 219 / 0
+  priors option  : empirical
+  weighting      : class_conditional (f_k(x), each integrates to 1; the total density is sum_k pi_k f_k(x) in both)
+  drawn          : points (rows 0 and 0.5, jitter +-0, marker 100 pt^2, alpha 0.75), histograms (bin width 1 mm), LDA densities
+  y tick labels  : 0 and 1
+  minimal        : on (no axis labels, no legend)
+  figure         : PDF, 18.1 x 10.1 cm canvas, plot areas 15.3 cm wide (data 2.5 cm, density 6 cm, gap 0.3 cm)
+  --- counts and shares (all the data) ---
+    Adelie    :  151  (0.6895)
+    Chinstrap :   68  (0.3105)
+  --- LDA (training data) ---
+  priors (empirical): Adelie 0.6895, Chinstrap 0.3105
+  means: Adelie mu_0 = 38.7914 mm, Chinstrap mu_1 = 48.8338 mm
+  pooled variance sigma^2 = 8.3463 mm^2, sd sigma = 2.8890 mm
+  normalisation  : 1/(n - K): one pooled covariance, the within-class scatter summed over classes
+  log-odds of Chinstrap = log(pi_1 f_1(x) / (pi_0 f_0(x))) = beta_0 + beta_1 x, x in mm:
+    beta_1 = (mu_1 - mu_0) / sigma^2 = 1.2032 per mm
+    beta_0 = log(pi_1 / pi_0) - (mu_1^2 - mu_0^2) / (2 sigma^2) = -53.514
+  boundary x* = -beta_0 / beta_1 = 44.476 mm (Chinstrap predicted above it)
+  midpoint of the means (mu_0 + mu_1) / 2 = 43.813 mm
+  prior shift x* - midpoint = sigma^2 log(pi_0 / pi_1) / (mu_1 - mu_0) = +0.663 mm
+  equal-prior boundary = 43.813 mm (the midpoint: with one shared variance the equal-prior rule picks the nearer mean)
+  --- errors (rule: the class with the larger pi_k f_k(x)) ---
+  train (n = 219): error rate 0.0411   [baseline, always Adelie: 0.3105]
+    confusion matrix (rows = true, columns = predicted):
+                      Adelie  Chinstrap
+           Adelie        148          3
+        Chinstrap          6         62
+  test: no test set (train_fraction = 1.0)
+  --- assumption check per class (training data) ---
+  Gaussian class densities with one shared variance? sd and variance with 1/(n_k - 1); skewness bias-corrected (scipy.stats.skew, bias=False)
+    class       n_k   sd (mm)  var / pooled  skewness  Shapiro-Wilk p
+    Adelie      151    2.6634        0.8499    0.1617          0.7166
+    Chinstrap    68    3.3393        1.3360   -0.0906          0.1941
+  variance ratio Chinstrap / Adelie = 1.5719 (sd ratio 1.2538); 1 = the LDA assumption
+  --- per-class-variance Gaussians (QDA fit, 1/(n_k - 1)) ---
+    Adelie: sd 2.6634 mm
+    Chinstrap: sd 3.3393 mm
+  --- density axis ---
+  top = 0.20074 per mm (this weighting), 0.20074 (class_conditional), 0.10844 (prior_weighted):
+  the largest value of the histograms, KDEs, LDA and QDA curves and the total density, over both prior options, times 1.05; the same whatever the toggles, for this split, bin width and KDE bandwidth
+  histogram bin edges: multiples of 1 mm from 30 to 61 mm, the same for both classes
+  KDE bandwidth  : Scott's rule; kernel sd = factor x class sd: Adelie factor 0.3666, Chinstrap factor 0.4300
+  figure warnings: none

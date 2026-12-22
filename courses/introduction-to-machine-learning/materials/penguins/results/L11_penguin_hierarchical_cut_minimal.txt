@@ -1,0 +1,16 @@
+=== L11 penguin hierarchical clustering: L11_penguin_hierarchical_cut_minimal ===
+  data           : penguins_raw.csv, cleaned (load_penguins), n = 342 (0 more dropped); bill length (x) and flipper length (y), standardised with 1/n; Euclidean distance; species never used
+  subsample      : 40 penguins, np.random.default_rng([5122026, 40]).choice without replacement, sorted; numbered 1..40 in that order; species (checked, not shown): Adelie 23, Chinstrap 7, Gentoo 10
+  rows           : 1: 6, 2: 9, 3: 12, 4: 13, 5: 23, 6: 27, 7: 29, 8: 31, 9: 35, 10: 43, 11: 50, 12: 63, 13: 64, 14: 67, 15: 73, 16: 75, 17: 88, 18: 97, 19: 98, 20: 99, 21: 107, 22: 113, 23: 137, 24: 158, 25: 162, 26: 163, 27: 164, 28: 195, 29: 210, 30: 225, 31: 227, 32: 243, 33: 251, 34: 288, 35: 298, 36: 305, 37: 316, 38: 321, 39: 328, 40: 341
+  linkage        : complete, on all 342 penguins; inversions: 0
+  K windows      : a cut at any height strictly inside the window gives K clusters (low = the fusion that leaves K clusters, high = the next one)
+    | K | low | high | width |
+    |---|---|---|---|
+    | 2 | 3.9664 | 6.1110 | 2.1446 |
+    | 3 | 3.7878 | 3.9664 | 0.1786 |
+    | 4 | 2.7645 | 3.7878 | 1.0233 |
+    | 5 | 2.6650 | 2.7645 | 0.0995 |
+  K = 2          : cut between heights 3.9664 and 6.1110, drawn at 5.0387; sizes C_1 151, C_2 191 (colours C_1 dark blue, C_2 red)
+  K = 3          : cut between heights 3.7878 and 3.9664, drawn at 3.8771; sizes C_1 151, C_2 57, C_3 134 (colours C_1 dark blue, C_2 red, C_3 gold)
+  figure         : PDF, minimal
+  figure warnings: none

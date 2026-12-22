@@ -1,0 +1,18 @@
+=== L6 AI-text detector: score distributions (ILLUSTRATIVE, not a real detector) ===
+  dataset             : data/essays.csv (n = 1000, 50 AI-written, 950 human-written)
+  axis                : log-odds, -13 to 13, bins of 0.5 (an edge at the threshold); essays outside the axis: 0
+  x tick labels       : log-odds
+  y axis              : count (essays per bin)
+  drawn               : histograms (count), TP/FP/FN/TN shading, threshold
+  highest bar         : 85 (top of the y axis 89.25)
+  minimal             : on (no axis labels, no legend, no text)
+  threshold           : log-odds 0.0000, detector score x 0.5000
+  min-error threshold : log-odds 2.2992, detector score x 0.9088
+  total error rate    : 0.0250 at the min-error threshold, 0.0890 at the threshold
+  note: the detector score x is the probability of AI-written under EQUAL priors (balanced training data), not the probability that a flagged essay is AI-written at the 5% base rate (that is the precision).
+  --- at the threshold (flag if detector output >= threshold) ---
+    AI-written    :    47 of    50 flagged = 0.9400  (TP share = sensitivity)
+    human-written :    86 of   950 flagged = 0.0905  (FP share = false positive rate)
+    TP = 47, FN = 3, FP = 86, TN = 864
+  figure              : PDF, 16.3 x 8.2 cm canvas, plot area 14 x 6.9 cm
+  figure warnings     : none

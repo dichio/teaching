@@ -1,0 +1,6 @@
+=== L11 fish PCA: L11_fish_pca_decomposition-q3 ===
+  data           : n = 29883 frames, p = 20; PCA centred, not standardised; the whole analysis is in L11_fish_pca.txt
+  frame          : frame 134720 (t = 540.8889 s); scores z_1..z_3 = +0.969, -0.520, -0.240 rad = +1.71, -1.59, -1.35 sqrt(lambda_k)
+  q = 3          : max point error 0.041 mm
+  figure         : PDF, minimal; cm per mm on shape axes: eigenshapes 1.5, one frame 2.4, glitch 1
+  figure warnings: none

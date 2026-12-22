@@ -1,0 +1,17 @@
+=== OLS fit: pace ~ distance_km + weekly_km ===
+  regressors    : distance, weekly
+  distance      : raw
+  n             : 30
+  p             : 2
+
+  coefficient   estimate   std.err  interpretation
+  intercept       5.3098    0.1910  5:19 min/km at all regressors = 0
+  distance_km     0.0375    0.0062  +2.25 ± 0.37 sec/km per extra race km
+  weekly_km      -0.0163    0.0053  -0.98 ± 0.32 sec/km per extra weekly km
+
+  sigma_hat     : 0.3582  (21.5 sec/km)
+  rank(X)       : 3  (of 3 columns)
+  cond(X)       : 119.7
+  train MSE     : 0.1155
+  train RMSE    : 0.3399
+  train R2      : 0.5800

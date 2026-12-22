@@ -1,0 +1,118 @@
+======================================================================
+L9_age_lasso: the lasso on the runner age data (Lecture 9, slide 28)
+======================================================================
+  data           : runner_age.csv, n = 150 runners; columns read: age_years, pace_min_per_km
+  no oracle      : the true-pace column is not read (usecols); PASS
+  setup          : that of L9_age_ridge.py (CONFIG): random_seed 19112026, 5 folds of sizes [30, 30, 30, 30, 30] (age_folds)
+  random streams against those of the L7 / L8 runner scripts (seed 29102026) and each other: PASS
+  runner_age.csv (make_runner_age.py): 1 stream(s), [19112026, 9]: no coincidence
+  folds of the age data: 1 stream(s), [19112026, 9, 1]: no coincidence
+  basis          : polynomial, degree 20, so M = 20 features (powers 1..20 of the standardised age); columns standardised: True (on the training fold inside CV)
+  objective      : RSS + lambda sum_j |beta_j|, intercept not penalised (y and the columns centred, beta_0 = mean(y))
+  alpha <-> lambda: sklearn Lasso minimises (1 / 2n) RSS + alpha sum_j |beta_j|, so alpha = lambda / (2 n): n = 150 for the fits on all the data (alpha = lambda / 300), n = 120 in a CV fold
+  lambda_max     : 227.373 (= 2 max_j |Phi_j^T (y - mean(y))|; all the coefficients are 0 for lambda >= it)
+  solver         : Lasso(fit_intercept = False, warm_start = True, max_iter = 100000, tol = 1e-06), penalties decreasing
+  path grid      : 240 values, log-spaced from lambda_max = 227.4 to lambda_min = 1e-06 (200 points) plus the CV grid and lambda_hat
+  CV grid        : 41 values, those of the ridge grid (logspace(-10, 4, 57)) from 1e-06 to 10000; the lasso is not run below lambda_min = 1e-06, where the ridge figures are cut
+
+----------------------------------------------------------------------
+1. Training error and 5-fold CV against lambda
+----------------------------------------------------------------------
+       value   train MSE        CV MSE            SE    non-zero  max |beta|
+       1e+04      0.8892      0.897006      0.181234           0           0
+    5.62e+03      0.8892      0.897006      0.181234           0           0
+    3.16e+03      0.8892      0.897006      0.181234           0           0
+    1.78e+03      0.8892      0.897006      0.181234           0           0
+       1e+03      0.8892      0.897006      0.181234           0           0
+         562      0.8892      0.897006      0.181234           0           0
+         316      0.8892      0.897006      0.181234           0           0
+         178      0.6643      0.881834      0.184724           2     0.09684
+         100      0.4215      0.506207     0.0862166           2      0.2279
+        56.2      0.3264      0.376896     0.0566143           4      0.3901
+        31.6      0.2921      0.325793     0.0464714           4       0.458  <- one-SE choice
+        17.8      0.2809      0.310942      0.042656           5      0.3877
+          10      0.2768      0.306578     0.0411174           4      0.3343
+        5.62      0.2755      0.305116     0.0403928           4      0.3984
+        3.16      0.2751      0.304666     0.0399819           4      0.4344  <- minimum CV
+        1.78      0.2747      0.306598     0.0397409           4      0.4661
+           1      0.2720      0.309869     0.0391228           7      0.3795
+       0.562      0.2679      0.311167     0.0387445           6      0.7864
+       0.316      0.2653      0.311644     0.0378989           6       1.086
+       0.178      0.2634       0.31145     0.0372905           6       1.194
+         0.1      0.2625      0.313218     0.0366538           7       1.462
+      0.0562      0.2621      0.313658     0.0360422           9       1.523
+      0.0316      0.2618      0.318674     0.0354526          10       1.847
+      0.0178      0.2614      0.325786     0.0357803           9       2.235
+        0.01      0.2612      0.332354     0.0374119           9       2.376
+     0.00562      0.2606       0.33775     0.0384232          12       6.767
+     0.00316      0.2599      0.342335     0.0393379          14       12.09
+     0.00178      0.2595      0.345621     0.0401312          15       16.04
+       0.001      0.2592      0.347708     0.0406976          16       19.19
+    0.000562      0.2590      0.349122     0.0411399          16        21.7
+    0.000316      0.2589      0.350301     0.0415207          16       24.02
+    0.000178      0.2588      0.351273     0.0418455          18       26.24
+      0.0001      0.2588      0.352195     0.0421467          19       28.34
+    5.62e-05      0.2588      0.353037     0.0424146          20          31
+    3.16e-05      0.2587      0.353783     0.0426473          20       34.49
+    1.78e-05      0.2587      0.354453     0.0428528          20        37.9
+       1e-05      0.2587       0.35506     0.0430354          20       41.19
+    5.62e-06      0.2587      0.355609     0.0431985          20       44.36
+    3.16e-06      0.2587      0.356108     0.0433454          20       47.39
+    1.78e-06      0.2587      0.356563     0.0434786          20       50.28
+       1e-06      0.2587      0.356979     0.0436003          20       52.64
+  lambda_hat (minimum CV) = 3.162: CV MSE 0.3047 (SE 0.0400)
+  one-SE rule: threshold 0.3446; 17 penalties within one SE (from 0.00316 to 31.6); the choice (the largest) is lambda = 31.62: CV MSE 0.3258, 4 non-zero coefficients
+
+----------------------------------------------------------------------
+2. The lasso at lambda_hat
+----------------------------------------------------------------------
+  lambda_hat = 3.162 (alpha = 0.01054 on all the data): 4 of 20 coefficients non-zero
+  non-zero powers j: 1, 2, 4, 6
+  coefficients beta_j (standardised columns): j=1: 0.2002, j=2: 0.223, j=4: 0.02471, j=6: 0.4344
+  max |beta_j| at lambda_hat: 0.4344
+  training MSE 0.2751 (fit on all the data)
+
+----------------------------------------------------------------------
+3. Order in which the powers enter the model as lambda decreases
+----------------------------------------------------------------------
+  on the path grid (resolution 0.250 decade or finer); first five, with the first grid lambda at which the coefficient is non-zero:
+    1. power j = 4: enters at lambda <= 206.4
+    2. power j = 6: enters at lambda <= 206.4
+    3. power j = 3: enters at lambda <= 86.46
+    4. power j = 1: enters at lambda <= 64.69
+    5. power j = 2: enters at lambda <= 20.27
+  powers still at 0 at lambda_min = 1e-06: none; non-zero at lambda_min: 20 of 20
+  full order: 4, 6, 3, 1, 2, 19, 9, 7, 8, 10, 5, 20, 12, 11, 14, 13, 16, 15, 18, 17
+
+----------------------------------------------------------------------
+4. Comparison with ridge
+----------------------------------------------------------------------
+  ridge (L9_age_ridge.csv) at its lambda_hat = 17.78: CV MSE 0.3041 (SE 0.0404), df 4.78, max |beta| 0.1898, all 20 coefficients non-zero
+  lasso at its lambda_hat = 3.162: CV MSE 0.3047 (SE 0.0400), 4 non-zero coefficients, max |beta| 0.4344
+
+----------------------------------------------------------------------
+5. Convergence
+----------------------------------------------------------------------
+  max_iter = 100000, tol = 1e-06 (sklearn: the duality gap must fall below tol * ||y - mean(y)||^2 / n); ConvergenceWarnings are recorded, not silenced. Below, gap / tol is the duality gap over its tolerance (1 = at the limit).
+  path on all the data (240 lambdas): 119 warning(s)
+    all data: 119 warning(s), lambda from 0.0505 down to 1e-06, max gap / tol 1.45e+05; lambdas: 0.0505, 0.0316, 0.0311, 0.0283, 0.0257, 0.0212, 0.0192, 0.0118, 0.0107, 0.00886, 0.00804, 0.0073, 0.00663, 0.00602, 0.00562, 0.00546, 0.00496, 0.0045, 0.00409, 0.00371, 0.00337, 0.00316, 0.00306, 0.00278, 0.00252, 0.00229, 0.00208, 0.00189, 0.00178, 0.00171, 0.00155, 0.00141, 0.00128, 0.00116, 0.00106, 0.001, 0.000958, 0.00087, 0.00079, 0.000717, 0.000651, 0.000591, 0.000562, 0.000537, 0.000487, 0.000442, 0.000401, 0.000364, 0.000331, 0.000316, 0.0003, 0.000273, 0.000248, 0.000225, 0.000204, 0.000185, 0.000178, 0.000168, 0.000153, 0.000139, 0.000126, 0.000114, 0.000104, 0.0001, 9.41e-05, 8.54e-05, 7.76e-05, 7.04e-05, 6.39e-05, 5.8e-05, 5.62e-05, 5.27e-05, 4.78e-05, 4.34e-05, 3.94e-05, 3.58e-05, 3.25e-05, 3.16e-05, 2.95e-05, 2.68e-05, 2.43e-05, 2.21e-05, 2e-05, 1.82e-05, 1.78e-05, 1.65e-05, 1.5e-05, 1.36e-05, 1.24e-05, 1.12e-05, 1.02e-05, 1e-05, 9.24e-06, 8.39e-06, 7.62e-06, 6.92e-06, 6.28e-06, 5.7e-06, 5.62e-06, 5.17e-06, 4.7e-06, 4.26e-06, 3.87e-06, 3.51e-06, 3.19e-06, 3.16e-06, 2.9e-06, 2.63e-06, 2.39e-06, 2.17e-06, 1.97e-06, 1.79e-06, 1.78e-06, 1.62e-06, 1.47e-06, 1.34e-06, 1.21e-06, 1.1e-06, 1e-06
+  CV fits (41 lambdas; fold 0 = all the data, then the 5 folds): 116 warning(s)
+    all data: 20 warning(s), lambda from 0.0562 down to 1e-06, max gap / tol 1.45e+05; lambdas: 0.0562, 0.0316, 0.0178, 0.01, 0.00562, 0.00316, 0.00178, 0.001, 0.000562, 0.000316, 0.000178, 0.0001, 5.62e-05, 3.16e-05, 1.78e-05, 1e-05, 5.62e-06, 3.16e-06, 1.78e-06, 1e-06
+    fold 1: 20 warning(s), lambda from 0.178 down to 1e-06, max gap / tol 1.6e+05; lambdas: 0.178, 0.0316, 0.0178, 0.01, 0.00562, 0.00316, 0.00178, 0.001, 0.000562, 0.000316, 0.000178, 0.0001, 5.62e-05, 3.16e-05, 1.78e-05, 1e-05, 5.62e-06, 3.16e-06, 1.78e-06, 1e-06
+    fold 2: 19 warning(s), lambda from 0.0316 down to 1e-06, max gap / tol 1.38e+05; lambdas: 0.0316, 0.0178, 0.01, 0.00562, 0.00316, 0.00178, 0.001, 0.000562, 0.000316, 0.000178, 0.0001, 5.62e-05, 3.16e-05, 1.78e-05, 1e-05, 5.62e-06, 3.16e-06, 1.78e-06, 1e-06
+    fold 3: 19 warning(s), lambda from 0.0316 down to 1e-06, max gap / tol 1.45e+05; lambdas: 0.0316, 0.0178, 0.01, 0.00562, 0.00316, 0.00178, 0.001, 0.000562, 0.000316, 0.000178, 0.0001, 5.62e-05, 3.16e-05, 1.78e-05, 1e-05, 5.62e-06, 3.16e-06, 1.78e-06, 1e-06
+    fold 4: 18 warning(s), lambda from 0.0178 down to 1e-06, max gap / tol 1.18e+05; lambdas: 0.0178, 0.01, 0.00562, 0.00316, 0.00178, 0.001, 0.000562, 0.000316, 0.000178, 0.0001, 5.62e-05, 3.16e-05, 1.78e-05, 1e-05, 5.62e-06, 3.16e-06, 1.78e-06, 1e-06
+    fold 5: 20 warning(s), lambda from 0.0562 down to 1e-06, max gap / tol 1.47e+05; lambdas: 0.0562, 0.0316, 0.0178, 0.01, 0.00562, 0.00316, 0.00178, 0.001, 0.000562, 0.000316, 0.000178, 0.0001, 5.62e-05, 3.16e-05, 1.78e-05, 1e-05, 5.62e-06, 3.16e-06, 1.78e-06, 1e-06
+
+----------------------------------------------------------------------
+6. Figure
+----------------------------------------------------------------------
+  L9_age_lasso_path_minimal.pdf; beta axis -15 to 15 (fixed); max |beta_j| on the plotted path 52.64, inside the axis for 148 of 240 penalties
+  x range as L9_age_ridge_path (cut at 1e-06): the lasso grid ends at 1e-06: it fits; no lambda = 0 point
+  clipping warnings: none
+
+----------------------------------------------------------------------
+7. To look at
+----------------------------------------------------------------------
+  - the CV curve has several local minima, at lambda = 3.16, 0.178
+  - ConvergenceWarning(s): see section 5

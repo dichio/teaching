@@ -1,0 +1,45 @@
+=== L9 checks of the basis functions and penalised fits (common/basis.py) ===
+  random_seed    : 19112026; synthetic examples from default_rng([19112026, 9, 2, check])
+  overall        : PASS
+
+1. polynomial_basis, d = 1..8: PASS
+   column counts d (p = 1) and (d + 1)(d + 2)/2 - 1 (p = 2): True
+   columns = the monomials of polynomial_exponents, by total degree then decreasing power of x_1: True
+   p = 2 order for d = 3: [(1, 0), (0, 1), (2, 0), (1, 1), (0, 2), (3, 0), (2, 1), (1, 2), (0, 3)]
+   p = 2 equals scikit-learn PolynomialFeatures(include_bias=False): True
+
+2. gaussian_basis, grid_centres, step_basis: PASS
+   shapes (p = 1: 5 centres; p = 2: 4 x 4 = 16 centres): True
+   phi = 1 at its centre and exp(-1/2) at distance s (p = 1 and p = 2): True
+   step_basis with cut points [2.0, 5.0, 7.0]: intervals [c_j, c_j+1), nothing below c_1: True
+
+3. ridge_fit(lambda = 0) vs common.fitting.ols_fit, n = 60, M = 6: PASS
+   max |difference| of intercept and coefficients below 1e-08: True
+
+4. ridge_fit(lambda > 0) vs the normal equations, lambda = (0.1, 1.0, 10.0, 1000.0): PASS
+   max |difference| from (Phi_c^T Phi_c + lambda I)^-1 Phi_c^T y_c below 1e-08: True
+   RSS + lambda ||beta||^2 at our solution is not above a numerical minimiser's: True
+
+5. the intercept is not penalised (lambda = 0, 1, 100); intercept=False: PASS
+   y + 123 moves the intercept by 123 and leaves the coefficients unchanged, within 1e-06: True
+   intercept=False equals lstsq (lambda = 0) and the normal equations (lambda = 10) on the raw columns, with intercept 0, within 1e-08: True
+
+6. ridge_effective_df, M = 6: PASS
+   equals the trace of the hat matrix (lambda = (0.0, 0.1, 10.0, 1000.0)) within 1e-08: True
+   M + 1 = 7 at lambda = 0: True; tends to 1 (lambda = 1e15): True; decreasing in lambda: True
+
+7. Standardiser (common.fitting.fit_standardiser): PASS
+   training columns get mean 0 and sd 1 (ddof = 0): True; a constant column is left unscaled: True
+   standardise(train, other) gives exactly the same numbers: True
+
+8. penalised_logistic_fit: C = 1 / (2 lambda) against the explicit objective -log L + lambda ||beta||^2 (n = 200, M = 3): PASS
+   lambda = 0: C = inf, max |difference| of the coefficients below 0.0001: True; converged: True; ||beta|| = 2.918
+   lambda = 0.01: C = 50, max |difference| of the coefficients below 0.0001: True; converged: True; ||beta|| = 2.908
+   lambda = 1: C = 0.5, max |difference| of the coefficients below 0.0001: True; converged: True; ||beta|| = 2.285
+   lambda = 10: C = 0.05, max |difference| of the coefficients below 0.0001: True; converged: True; ||beta|| = 1.113
+   lambda = 100: C = 0.005, max |difference| of the coefficients below 0.0001: True; converged: True; ||beta|| = 0.248
+   the check can tell a wrong conversion: with C = 1 / lambda the coefficients would differ clearly: True
+
+11. smoothing-spline df (trace of the smoother matrix), n = 40: PASS
+   lambda 0.0001: 39.48, 0.01: 33.43, 1: 19.19, 100: 7.62, 10000: 3.16, 1e+06: 2.03, 1e+08: 2.00
+   decreasing in lambda: True; near n at small lambda and near 2 at large lambda: True
