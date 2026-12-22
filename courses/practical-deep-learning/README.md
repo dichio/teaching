@@ -1,30 +1,19 @@
-# Practical Deep Learning (2026, upcoming)
+<h1 align="center">🛠️ Practical Deep Learning</h1>
+<p align="center"><i>Building and training deep learning models, hands-on</i></p>
 
-<!-- One or two sentences: what the course covers and who it is for. -->
-A hands-on course on building and training deep learning models.
+<p align="center">
+  <img alt="Run on Colab" src="https://img.shields.io/badge/Run%20on-Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white">
+  <img alt="Level: M1" src="https://img.shields.io/badge/Level-Master%20M1-8A2BE2?style=flat-square">
+  <img alt="Master in AI & Society, PSAI-PSL" src="https://img.shields.io/badge/PSAI--PSL-Master%20in%20AI%20%26%20Society-002F5F?style=flat-square">
+  <img alt="Upcoming, 2027" src="https://img.shields.io/badge/Upcoming-2027-BF8700?style=flat-square">
+  <a href="../../LICENSE-CODE"><img alt="Code: MIT" src="https://img.shields.io/badge/Code-MIT-green?style=flat-square"></a>
+  <a href="../../LICENSE-CONTENT"><img alt="Content: CC BY-NC-SA 4.0" src="https://img.shields.io/badge/Content-CC%20BY--NC--SA%204.0-lightgrey?style=flat-square"></a>
+</p>
 
-> **Status:** in preparation. Materials will be added as the course is taught.
+A hands-on course on building and training deep learning models, for the [Master's Degree in Artificial Intelligence & Society](https://psl.eu/en/education/master-s-degree-artificial-intelligence-and-society) (PR[AI]RIE-PSL, Paris).
 
-## Details
-- **Institution / programme:** ...
-- **Level and prerequisites:** ...
-- **Format and duration:** ... (number of sessions, hours)
-- **Assessment:** ...
+**Materials coming in 2027.** In the meantime, see the theory course, [Introduction to Deep Learning](../introduction-to-deep-learning/).
 
-## Getting started
-All notebooks are self-contained and run on Google Colab: click the badge in the table below. Nothing needs to be installed locally. Each notebook starts with a cell that installs any package Colab does not already provide.
+## ✉️ Contact
 
-## Course structure
-| # | Topic | Description | Slides | Notebook |
-|---|-------|-------------|--------|----------|
-| 01 | Introduction | Short summary of the topics covered | [PDF](slides/01_introduction.pdf) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/<user>/<repo>/blob/main/courses/practical-deep-learning/notebooks/01_introduction.ipynb) |
-| 02 | ... | ... | [PDF](slides/02_....pdf) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/<user>/<repo>/blob/main/courses/practical-deep-learning/notebooks/02_....ipynb) |
-
-## Additional materials
-Reading list, suggested papers, links to textbooks or external resources.
-
-## Contact
-Name, institutional page or contact form.
-
-## License and credits
-Slides and notes: CC BY-NC-SA 4.0. Code and notebooks: MIT. Third-party figures are credited on the slides where they appear.
+[Vito Dichio](https://www.vitodichio.eu), AI Fellow at [PR[AI]RIE-PSL](https://www.prairie-psai.fr) · vito_dot_dichio_at_psl_dot_eu
