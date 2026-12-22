@@ -24,10 +24,10 @@ An incremental introduction to deep learning, from the fundamentals of statistic
 |---|-------|-------------|--------|
 | 07 | CNNs, Part I | Inductive bias, computer vision, convolution operator | [PDF](slides/L07_CNNs—I.pdf) |
 | 08 | CNNs, Part II | Multi-channel convolutions, pooling, AlexNet, ResNet, transfer learning | [PDF](slides/L08_CNNs—II.pdf) |
-| 09 | Transformers, Part I | Object detection, image segmentation, natural language, word representations, autoregressive models, RNNs | [PDF](slides/L09_Transformers_I_.pdf) |
-| 10 | Transformers, Part II | Attention (Query/Keys/Values), self-attention, multi-head attention, Transformer architecture, positional encoding, tokenisation | [PDF](slides/L10_Transformers_II_.pdf) |
+| 09 | Transformers, Part I | Object detection, image segmentation, natural language, word representations, autoregressive models, RNNs | [PDF](slides/L09_Transformers—I.pdf) |
+| 10 | Transformers, Part II | Attention (Query/Keys/Values), self-attention, multi-head attention, Transformer architecture, positional encoding, tokenisation | [PDF](slides/L10_Transformers—II.pdf) |
 | 11 | Group Oral Presentations | Student presentations on landmark deep learning papers |  |
-| 12 | Natural vs Machine Intelligence | Brief history of AI and new hopes; Neuro-AI: continual learning, energy efficiency, physical world grounding | [PDF](slides/L12_Natural_vs_Aartificial_Intelligence.pdf) |
+| 12 | Natural vs Machine Intelligence | Brief history of AI and new hopes; Neuro-AI: continual learning, energy efficiency, physical world grounding | [PDF](slides/L12_Natural_vs_Artificial_Intelligence.pdf) |
 
 ## Additional materials
 
